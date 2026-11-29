@@ -1,6 +1,6 @@
 ---
 title: ""
-documentclass: article
+documentclass: report
 microtypeoptions: "patch=none"
 output:
   pdf_document:
@@ -72,16 +72,7 @@ by <- "2027/2026"
 \tableofcontents
 \newpage
 
-\clearpage
-\newgeometry{margin=0pt}
-\includepdf[
-    pages=1,
-    fitpaper=true
-]{image//ch_kg.pdf}
-\restoregeometry
-\clearpage
-
-
+\GovChapterPage{الجداول الوزارية}
 \section{رياض الاطفال}
 \subsection{التعليم الحكومي}
 ```
@@ -494,17 +485,34 @@ df <- df_original %>%
 ```
 
 
-
-```{=latex}
-\newpage
-\section{إحصاءات أعداد المدارس بحسب الوحدات الإدارية}
-\setcounter{table}{0}
-```
 ```{r, include=FALSE}
 df <- df_original
 ```
+\clearpage
+\GovChapterPage{المؤشرات العامة للمؤسسات التعليمية}
 
-```{r, child='file//school//table1.Rmd'}
+\section{أعداد المؤسسات التعليمية بحسب القضاء والناحية  ونوع العائدية  والجنس}
+\setcounter{table}{0}
+
+```{r, child='file//sum//ownership//table1.Rmd'}
 ```
-```{r, child='file//school//table2.Rmd'}
+
+\newpage
+\subsection{أعداد المؤسسات التعليمية  بحسب نوع البيئة (حضر، ريف)}
+```{r, child='file//sum//sch_env//table1.Rmd'}
 ```
+
+```{r, child='file//sum//ownership//table2.Rmd'}
+```
+
+
+```{r, child='file//sum//sch_env//table2.Rmd'}
+```
+
+\newpage
+\subsection{أعداد المؤسسات التعليمية  بحسب نوع الدوام (صباحاً، ظهراً، صباحاً وظهراً، مساءً)}
+```{r, child='file//sum//shift//table1.Rmd'}
+```
+```{r, child='file//sum//shift//table2.Rmd'}
+```
+

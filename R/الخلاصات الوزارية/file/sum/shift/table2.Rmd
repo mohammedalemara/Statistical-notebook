@@ -1,0 +1,263 @@
+```{r table2, include=FALSE}
+
+
+
+c11 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$shift == "am"), ])
+c12 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$shift == "am"), ])
+c13 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$shift == "am"), ])
+c14 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$shift == "am"), ])
+c15 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$shift == "am"), ])
+c16 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$shift == "am"), ])
+c17 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$shift == "am"), ])
+c18 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$shift == "am"), ])
+c19 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$shift == "am"), ])
+c110 <- c11 + c12 + c13 + c14 + c15 + c16 + c17 + c18 + c19
+
+
+c21 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$shift == "am"), ])
+c22 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$shift == "am"), ])
+c23 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$shift == "am"), ])
+c24 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$shift == "am"), ])
+c25 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$shift == "am"), ])
+c26 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$shift == "am"), ])
+c27 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$shift == "am"), ])
+c28 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$shift == "am"), ])
+c29 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$shift == "am"), ])
+c210 <- c21 + c22 + c23 + c24 + c25 + c26 + c27 + c28 + c29
+
+
+c31 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$shift == "am"), ])
+c32 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$shift == "am"), ])
+c33 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$shift == "am"), ])
+c34 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$shift == "am"), ])
+c35 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$shift == "am"), ])
+c36 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$shift == "am"), ])
+c37 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$shift == "am"), ])
+c38 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$shift == "am"), ])
+c39 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$shift == "am"), ])
+c310 <- c31 + c32 + c33 + c34 + c35 + c36 + c37 + c38 + c39
+
+
+c41 <- c11 + c21 + c31
+c42 <- c12 + c22 + c32
+c43 <- c13 + c23 + c33
+c44 <- c14 + c24 + c34
+c45 <- c15 + c25 + c35
+c46 <- c16 + c26 + c36
+c47 <- c17 + c27 + c37
+c48 <- c18 + c28 + c38
+c49 <- c19 + c29 + c39
+c410 <- c110 + c210 + c310
+
+c51 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$shift == "pm"), ])
+c52 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$shift == "pm"), ])
+c53 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$shift == "pm"), ])
+c54 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$shift == "pm"), ])
+c55 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$shift == "pm"), ])
+c56 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$shift == "pm"), ])
+c57 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$shift == "pm"), ])
+c58 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$shift == "pm"), ])
+c59 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$shift == "pm"), ])
+c510 <- c51 + c52 + c53 + c54 + c55 + c56 + c57 + c58 + c59
+
+
+c61 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$shift == "pm"), ])
+c62 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$shift == "pm"), ])
+c63 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$shift == "pm"), ])
+c64 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$shift == "pm"), ])
+c65 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$shift == "pm"), ])
+c66 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$shift == "pm"), ])
+c67 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$shift == "pm"), ])
+c68 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$shift == "pm"), ])
+c69 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$shift == "pm"), ])
+c610 <- c61 + c62 + c63 + c64 + c65 + c66 + c67 + c68 + c69
+
+
+c71 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$shift == "pm"), ])
+c72 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$shift == "pm"), ])
+c73 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$shift == "pm"), ])
+c74 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$shift == "pm"), ])
+c75 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$shift == "pm"), ])
+c76 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$shift == "pm"), ])
+c77 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$shift == "pm"), ])
+c78 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$shift == "pm"), ])
+c79 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$shift == "pm"), ])
+c710 <- c71 + c72 + c73 + c74 + c75 + c76 + c77 + c78 + c79
+
+c81 <- c51 + c61 + c71
+c82 <- c52 + c62 + c72
+c83 <- c53 + c63 + c73
+c84 <- c54 + c64 + c74
+c85 <- c55 + c65 + c75
+c86 <- c56 + c66 + c76
+c87 <- c57 + c67 + c77
+c88 <- c58 + c68 + c78
+c89 <- c59 + c69 + c79
+c810 <- c510 + c610 + c710
+
+
+c91 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$shift == "am-pm"), ])
+c92 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c93 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c94 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c95 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c96 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c97 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c98 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$shift == "am-pm"), ])
+c99 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$shift == "am-pm"), ])
+c910 <- c91 + c92 + c93 + c94 + c95 + c96 + c97 + c98 + c99
+
+c101 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$shift == "am-pm"), ])
+c102 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c103 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c104 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c105 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c106 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c107 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c108 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$shift == "am-pm"), ])
+c109 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$shift == "am-pm"), ])
+c1010 <- c101 + c102 + c103 + c104 + c105 + c106 + c107 + c108 + c109
+
+c111 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$shift == "am-pm"), ])
+c112 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c113 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c114 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c115 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c116 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c117 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c118 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$shift == "am-pm"), ])
+c119 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$shift == "am-pm"), ])
+c1110 <- c111 + c112 + c113 + c114 + c115 + c116 + c117 + c118 + c119
+
+c121 <- c91 + c101 + c111
+c122 <- c92 + c102 + c112
+c123 <- c93 + c103 + c113
+c124 <- c94 + c104 + c114
+c125 <- c95 + c105 + c115
+c126 <- c96 + c106 + c116
+c127 <- c97 + c107 + c117
+c128 <- c98 + c108 + c118
+c129 <- c99 + c109 + c119
+c1210 <- c910 + c1010 + c1110
+
+
+c131 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$shift == "eve"), ])
+c132 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$shift == "eve"), ])
+c133 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$shift == "eve"), ])
+c134 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$shift == "eve"), ])
+c135 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$shift == "eve"), ])
+c136 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$shift == "eve"), ])
+c137 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$shift == "eve"), ])
+c138 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$shift == "eve"), ])
+c139 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$shift == "eve"), ])
+c1310 <- c131 + c132 + c133 + c134 + c135 + c136 + c137 + c138 + c139
+
+
+c141 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$shift == "eve"), ])
+c142 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$shift == "eve"), ])
+c143 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$shift == "eve"), ])
+c144 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$shift == "eve"), ])
+c145 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$shift == "eve"), ])
+c146 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$shift == "eve"), ])
+c147 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$shift == "eve"), ])
+c148 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$shift == "eve"), ])
+c149 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$shift == "eve"), ])
+c1410 <- c141 + c142 + c143 + c144 + c145 + c146 + c147 + c148 + c149
+
+
+c151 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$shift == "eve"), ])
+c152 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$shift == "eve"), ])
+c153 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$shift == "eve"), ])
+c154 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$shift == "eve"), ])
+c155 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$shift == "eve"), ])
+c156 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$shift == "eve"), ])
+c157 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$shift == "eve"), ])
+c158 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$shift == "eve"), ])
+c159 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$shift == "eve"), ])
+c1510 <- c151 + c152 + c153 + c154 + c155 + c156 + c157 + c158 + c159
+
+
+c161 <- c131 + c141 + c151
+c162 <- c132 + c142 + c152
+c163 <- c133 + c143 + c153
+c164 <- c134 + c144 + c154
+c165 <- c135 + c145 + c155
+c166 <- c136 + c146 + c156
+c167 <- c137 + c147 + c157
+c168 <- c138 + c148 + c158
+c169 <- c139 + c149 + c159
+c1610 <- c1310 + c1410 + c1510
+
+
+c171 <- c11 + c51 + c91 + c131
+c172 <- c12 + c52 + c92 + c132
+c173 <- c13 + c53 + c93 + c133
+c174 <- c14 + c54 + c94 + c134
+c175 <- c15 + c55 + c95 + c135
+c176 <- c16 + c56 + c96 + c136
+c177 <- c17 + c57 + c97 + c137
+c178 <- c18 + c58 + c98 + c138
+c179 <- c19 + c59 + c99 + c139
+c1710 <- c110 + c510 + c910 + c1310
+
+
+c181 <- c21 + c61 + c101 + c141
+c182 <- c22 + c62 + c102 + c142
+c183 <- c23 + c63 + c103 + c143
+c184 <- c24 + c64 + c104 + c144
+c185 <- c25 + c65 + c105 + c145
+c186 <- c26 + c66 + c106 + c146
+c187 <- c27 + c67 + c107 + c147
+c188 <- c28 + c68 + c108 + c148
+c189 <- c29 + c69 + c109 + c149
+c1810 <- c210 + c610 + c1010 + c1410
+
+
+c191 <- c31 + c71 + c111 + c151
+c192 <- c32 + c72 + c112 + c152
+c193 <- c33 + c73 + c113 + c153
+c194 <- c34 + c74 + c114 + c154
+c195 <- c35 + c75 + c115 + c155
+c196 <- c36 + c76 + c116 + c156
+c197 <- c37 + c77 + c117 + c157
+c198 <- c38 + c78 + c118 + c158
+c199 <- c39 + c79 + c119 + c159
+c1910 <- c310 + c710 + c1110 + c1510
+
+
+c201 <- c171 + c181 + c191
+c202 <- c172 + c182 + c192
+c203 <- c173 + c183 + c193
+c204 <- c174 + c184 + c194
+c205 <- c175 + c185 + c195
+c206 <- c176 + c186 + c196
+c207 <- c177 + c187 + c197
+c208 <- c178 + c188 + c198
+c209 <- c179 + c189 + c199
+c2010 <- c1710 + c1810 + c1910
+
+```
+
+\begin{table}[H]
+\centering
+\Large
+%\setlength{\tabcolsep}{9pt}
+\caption{توزيع المؤسسات التعليمية حسب التصنيف ونوع الدوام والجنس في محافظة النجف الأشرف}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|r|cccc|cccc|cccc|cccc|cccc|}
+\hline
+\multicolumn{1}{|c|}{{\color[HTML]{0F3A5F} }}                                   & \multicolumn{4}{c|}{{\color[HTML]{0F3A5F} \textbf{صباحاً}}}                                                                                                                                                                                              & \multicolumn{4}{c|}{{\color[HTML]{0F3A5F} \textbf{ظهراً}}}                                                                                                                                                                                               & \multicolumn{4}{c|}{{\color[HTML]{0F3A5F} \textbf{صباحاً وظهراً}}}                                                                                                                                                                                          & \multicolumn{4}{c|}{{\color[HTML]{0F3A5F} \textbf{مساءً}}}                                                                                                                                                                                                   & \multicolumn{4}{c|}{{\color[HTML]{0F3A5F} \textbf{الإجمالي}}}                                                                                                                                                                                                \\ \cline{2-21} 
+\multicolumn{1}{|c|}{\multirow{-2}{*}{{\color[HTML]{0F3A5F} \textbf{التصنيف}}}} & \multicolumn{1}{c|}{بنون}                                         & \multicolumn{1}{c|}{بنات}                                         & \multicolumn{1}{c|}{مختلط}                                        & {\color[HTML]{1F78B4} \textbf{المجموع}}      & \multicolumn{1}{c|}{بنون}                                         & \multicolumn{1}{c|}{بنات}                                         & \multicolumn{1}{c|}{مختلط}                                        & {\color[HTML]{1F78B4} \textbf{المجموع}}      & \multicolumn{1}{c|}{بنون}                                         & \multicolumn{1}{c|}{بنات}                                          & \multicolumn{1}{c|}{مختلط}                                         & {\color[HTML]{1F78B4} \textbf{المجموع}}       & \multicolumn{1}{c|}{بنون}                                          & \multicolumn{1}{c|}{بنات}                                          & \multicolumn{1}{c|}{مختلط}                                         & {\color[HTML]{1F78B4} \textbf{المجموع}}       & \multicolumn{1}{c|}{بنون}                                          & \multicolumn{1}{c|}{بنات}                                          & \multicolumn{1}{c|}{مختلط}                                         & {\color[HTML]{1F78B4} \textbf{المجموع}}       \\ \hline
+{\color[HTML]{0F3A5F} رياض الاطفال}                                             & \multicolumn{1}{c|}{`r ad(c11)`}                                  & \multicolumn{1}{c|}{`r ad(c21)`}                                  & \multicolumn{1}{c|}{`r ad(c31)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c41)`}}  & \multicolumn{1}{c|}{`r ad(c51)`}                                  & \multicolumn{1}{c|}{`r ad(c61)`}                                  & \multicolumn{1}{c|}{`r ad(c71)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c81)`}}  & \multicolumn{1}{c|}{`r ad(c91)`}                                  & \multicolumn{1}{c|}{`r ad(c101)`}                                  & \multicolumn{1}{c|}{`r ad(c111)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c121)`}}  & \multicolumn{1}{c|}{`r ad(c131)`}                                  & \multicolumn{1}{c|}{`r ad(c141)`}                                  & \multicolumn{1}{c|}{`r ad(c151)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c161)`}}  & \multicolumn{1}{c|}{`r ad(c171)`}                                  & \multicolumn{1}{c|}{`r ad(c181)`}                                  & \multicolumn{1}{c|}{`r ad(c191)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c201)`}}  \\ \hline
+{\color[HTML]{0F3A5F} ابتدائي}                                                  & \multicolumn{1}{c|}{`r ad(c12)`}                                  & \multicolumn{1}{c|}{`r ad(c22)`}                                  & \multicolumn{1}{c|}{`r ad(c32)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c42)`}}  & \multicolumn{1}{c|}{`r ad(c52)`}                                  & \multicolumn{1}{c|}{`r ad(c62)`}                                  & \multicolumn{1}{c|}{`r ad(c72)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c82)`}}  & \multicolumn{1}{c|}{`r ad(c92)`}                                  & \multicolumn{1}{c|}{`r ad(c102)`}                                  & \multicolumn{1}{c|}{`r ad(c112)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c122)`}}  & \multicolumn{1}{c|}{`r ad(c132)`}                                  & \multicolumn{1}{c|}{`r ad(c142)`}                                  & \multicolumn{1}{c|}{`r ad(c152)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c162)`}}  & \multicolumn{1}{c|}{`r ad(c172)`}                                  & \multicolumn{1}{c|}{`r ad(c182)`}                                  & \multicolumn{1}{c|}{`r ad(c192)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c202)`}}  \\ \hline
+{\color[HTML]{0F3A5F} اساسي}                                                    & \multicolumn{1}{c|}{`r ad(c13)`}                                  & \multicolumn{1}{c|}{`r ad(c23)`}                                  & \multicolumn{1}{c|}{`r ad(c33)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c43)`}}  & \multicolumn{1}{c|}{`r ad(c53)`}                                  & \multicolumn{1}{c|}{`r ad(c63)`}                                  & \multicolumn{1}{c|}{`r ad(c73)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c83)`}}  & \multicolumn{1}{c|}{`r ad(c93)`}                                  & \multicolumn{1}{c|}{`r ad(c103)`}                                  & \multicolumn{1}{c|}{`r ad(c113)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c123)`}}  & \multicolumn{1}{c|}{`r ad(c133)`}                                  & \multicolumn{1}{c|}{`r ad(c143)`}                                  & \multicolumn{1}{c|}{`r ad(c153)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c163)`}}  & \multicolumn{1}{c|}{`r ad(c173)`}                                  & \multicolumn{1}{c|}{`r ad(c183)`}                                  & \multicolumn{1}{c|}{`r ad(c193)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c203)`}}  \\ \hline
+{\color[HTML]{0F3A5F} تكميلي}                                                   & \multicolumn{1}{c|}{`r ad(c14)`}                                  & \multicolumn{1}{c|}{`r ad(c24)`}                                  & \multicolumn{1}{c|}{`r ad(c34)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c44)`}}  & \multicolumn{1}{c|}{`r ad(c54)`}                                  & \multicolumn{1}{c|}{`r ad(c64)`}                                  & \multicolumn{1}{c|}{`r ad(c74)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c84)`}}  & \multicolumn{1}{c|}{`r ad(c94)`}                                  & \multicolumn{1}{c|}{`r ad(c104)`}                                  & \multicolumn{1}{c|}{`r ad(c114)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c124)`}}  & \multicolumn{1}{c|}{`r ad(c134)`}                                  & \multicolumn{1}{c|}{`r ad(c144)`}                                  & \multicolumn{1}{c|}{`r ad(c154)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c164)`}}  & \multicolumn{1}{c|}{`r ad(c174)`}                                  & \multicolumn{1}{c|}{`r ad(c184)`}                                  & \multicolumn{1}{c|}{`r ad(c194)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c204)`}}  \\ \hline
+{\color[HTML]{0F3A5F} يافعين}                                                   & \multicolumn{1}{c|}{`r ad(c15)`}                                  & \multicolumn{1}{c|}{`r ad(c25)`}                                  & \multicolumn{1}{c|}{`r ad(c35)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c45)`}}  & \multicolumn{1}{c|}{`r ad(c55)`}                                  & \multicolumn{1}{c|}{`r ad(c65)`}                                  & \multicolumn{1}{c|}{`r ad(c75)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c85)`}}  & \multicolumn{1}{c|}{`r ad(c95)`}                                  & \multicolumn{1}{c|}{`r ad(c105)`}                                  & \multicolumn{1}{c|}{`r ad(c115)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c125)`}}  & \multicolumn{1}{c|}{`r ad(c135)`}                                  & \multicolumn{1}{c|}{`r ad(c145)`}                                  & \multicolumn{1}{c|}{`r ad(c155)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c165)`}}  & \multicolumn{1}{c|}{`r ad(c175)`}                                  & \multicolumn{1}{c|}{`r ad(c185)`}                                  & \multicolumn{1}{c|}{`r ad(c195)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c205)`}}  \\ \hline
+{\color[HTML]{0F3A5F} مسرع}                                                     & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c16)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c26)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c36)`}}           & {\color[HTML]{1F78B4} \textbf{`r ad(c46)`}}  & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c56)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c66)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c76)`}}           & {\color[HTML]{1F78B4} \textbf{`r ad(c86)`}}  & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c96)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c106)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c116)`}}           & {\color[HTML]{1F78B4} \textbf{`r ad(c126)`}}  & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c136)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c146)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c156)`}}           & {\color[HTML]{1F78B4} \textbf{`r ad(c166)`}}  & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c176)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c186)`}}           & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} `r ad(c196)`}}           & {\color[HTML]{1F78B4} \textbf{`r ad(c206)`}}  \\ \hline
+{\color[HTML]{0F3A5F} متوسط}                                                    & \multicolumn{1}{c|}{`r ad(c17)`}                                  & \multicolumn{1}{c|}{`r ad(c27)`}                                  & \multicolumn{1}{c|}{`r ad(c37)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c47)`}}  & \multicolumn{1}{c|}{`r ad(c57)`}                                  & \multicolumn{1}{c|}{`r ad(c67)`}                                  & \multicolumn{1}{c|}{`r ad(c77)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c87)`}}  & \multicolumn{1}{c|}{`r ad(c97)`}                                  & \multicolumn{1}{c|}{`r ad(c107)`}                                  & \multicolumn{1}{c|}{`r ad(c117)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c127)`}}  & \multicolumn{1}{c|}{`r ad(c137)`}                                  & \multicolumn{1}{c|}{`r ad(c147)`}                                  & \multicolumn{1}{c|}{`r ad(c157)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c167)`}}  & \multicolumn{1}{c|}{`r ad(c177)`}                                  & \multicolumn{1}{c|}{`r ad(c187)`}                                  & \multicolumn{1}{c|}{`r ad(c197)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c207)`}}  \\ \hline
+{\color[HTML]{0F3A5F} اعدادي}                                                   & \multicolumn{1}{c|}{`r ad(c18)`}                                  & \multicolumn{1}{c|}{`r ad(c28)`}                                  & \multicolumn{1}{c|}{`r ad(c38)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c48)`}}  & \multicolumn{1}{c|}{`r ad(c58)`}                                  & \multicolumn{1}{c|}{`r ad(c68)`}                                  & \multicolumn{1}{c|}{`r ad(c78)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c88)`}}  & \multicolumn{1}{c|}{`r ad(c98)`}                                  & \multicolumn{1}{c|}{`r ad(c108)`}                                  & \multicolumn{1}{c|}{`r ad(c118)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c128)`}}  & \multicolumn{1}{c|}{`r ad(c138)`}                                  & \multicolumn{1}{c|}{`r ad(c148)`}                                  & \multicolumn{1}{c|}{`r ad(c158)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c168)`}}  & \multicolumn{1}{c|}{`r ad(c178)`}                                  & \multicolumn{1}{c|}{`r ad(c188)`}                                  & \multicolumn{1}{c|}{`r ad(c198)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c208)`}}  \\ \hline
+{\color[HTML]{0F3A5F} ثانوي}                                                    & \multicolumn{1}{c|}{`r ad(c19)`}                                  & \multicolumn{1}{c|}{`r ad(c29)`}                                  & \multicolumn{1}{c|}{`r ad(c39)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c49)`}}  & \multicolumn{1}{c|}{`r ad(c59)`}                                  & \multicolumn{1}{c|}{`r ad(c69)`}                                  & \multicolumn{1}{c|}{`r ad(c79)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c89)`}}  & \multicolumn{1}{c|}{`r ad(c99)`}                                  & \multicolumn{1}{c|}{`r ad(c109)`}                                  & \multicolumn{1}{c|}{`r ad(c119)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c129)`}}  & \multicolumn{1}{c|}{`r ad(c139)`}                                  & \multicolumn{1}{c|}{`r ad(c149)`}                                  & \multicolumn{1}{c|}{`r ad(c159)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c169)`}}  & \multicolumn{1}{c|}{`r ad(c179)`}                                  & \multicolumn{1}{c|}{`r ad(c189)`}                                  & \multicolumn{1}{c|}{`r ad(c199)`}                                  & {\color[HTML]{1F78B4} \textbf{`r ad(c209)`}}  \\ \hline
+{\color[HTML]{0F3A5F} \textbf{المجموع}}                                         & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c110)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c210)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c310)`}}} & {\color[HTML]{0F3A5F} \textbf{`r ad(c410)`}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c510)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c610)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c710)`}}} & {\color[HTML]{0F3A5F} \textbf{`r ad(c810)`}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c910)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1010)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1110)`}}} & {\color[HTML]{0F3A5F} \textbf{`r ad(c1210)`}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1310)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1410)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1510)`}}} & {\color[HTML]{0F3A5F} \textbf{`r ad(c1610)`}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1710)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1810)`}}} & \multicolumn{1}{c|}{{\color[HTML]{0F3A5F} \textbf{`r ad(c1910)`}}} & {\color[HTML]{0F3A5F} \textbf{`r ad(c2010)`}} \\ \hline
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,788 @@
+```{r table1, include=FALSE}
+
+
+
+
+# =========================
+# البنين
+# =========================
+
+c0101 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0102 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0103 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0104 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0105 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0106 <- c0101 + c0102 + c0103 + c0104 + c0105
+
+c0107 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0108 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0109 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0110 <- c0107 + c0108 + c0109
+
+c0111 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0112 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0113 <- c0111 + c0112
+
+c0114 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0115 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "gov"), ])
+
+c0116 <- c0114 + c0115
+c0117 <- c0106 + c0110 + c0113 + c0116
+
+
+# =========================
+# البنات
+# =========================
+
+c0201 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0202 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0203 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0204 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0205 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0206 <- c0201 + c0202 + c0203 + c0204 + c0205
+
+c0207 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0208 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0209 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0210 <- c0207 + c0208 + c0209
+
+c0211 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0212 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0213 <- c0211 + c0212
+
+c0214 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0215 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "gov"), ])
+
+c0216 <- c0214 + c0215
+c0217 <- c0206 + c0210 + c0213 + c0216
+
+
+# =========================
+# المختلط
+# =========================
+
+c0301 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0302 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0303 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0304 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0305 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0306 <- c0301 + c0302 + c0303 + c0304 + c0305
+
+c0307 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0308 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0309 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0310 <- c0307 + c0308 + c0309
+
+c0311 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0312 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0313 <- c0311 + c0312
+
+c0314 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0315 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "gov"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "gov"), ])
+
+c0316 <- c0314 + c0315
+c0317 <- c0306 + c0310 + c0313 + c0316
+
+
+# =========================
+# المجموع الكلي
+# =========================
+
+c0401  <- c0101 + c0201 + c0301
+c0402  <- c0102 + c0202 + c0302
+c0403  <- c0103 + c0203 + c0303
+c0404  <- c0104 + c0204 + c0304
+c0405  <- c0105 + c0205 + c0305
+c0406  <- c0106 + c0206 + c0306
+
+c0407  <- c0107 + c0207 + c0307
+c0408  <- c0108 + c0208 + c0308
+c0409  <- c0109 + c0209 + c0309
+c0410 <- c0110 + c0210 + c0310
+
+c0411 <- c0111 + c0211 + c0311
+c0412 <- c0112 + c0212 + c0312
+c0413 <- c0113 + c0213 + c0313
+
+c0414 <- c0114 + c0214 + c0314
+c0415 <- c0115 + c0215 + c0315
+c0416 <- c0116 + c0216 + c0316
+
+c0417 <- c0117 + c0217 + c0317
+
+# =========================
+# البنين - المدارس الأهلية
+# =========================
+
+c0501 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0502 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0503 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0504 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0505 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0506 <- c0501 + c0502 + c0503 + c0504 + c0505
+
+c0507 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0508 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0509 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0510 <- c0507 + c0508 + c0509
+
+c0511 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0512 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0513 <- c0511 + c0512
+
+c0514 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0515 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "priv"), ])
+
+c0516 <- c0514 + c0515
+c0517 <- c0506 + c0510 + c0513 + c0516
+
+
+# =========================
+# البنات - المدارس الأهلية
+# =========================
+
+c0601 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0602 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0603 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0604 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0605 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0606 <- c0601 + c0602 + c0603 + c0604 + c0605
+
+c0607 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0608 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0609 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0610 <- c0607 + c0608 + c0609
+
+c0611 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0612 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0613 <- c0611 + c0612
+
+c0614 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0615 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "priv"), ])
+
+c0616 <- c0614 + c0615
+c0617 <- c0606 + c0610 + c0613 + c0616
+
+
+# =========================
+# المختلط - المدارس الأهلية
+# =========================
+
+c0701 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0702 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0703 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0704 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0705 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0706 <- c0701 + c0702 + c0703 + c0704 + c0705
+
+c0707 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0708 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0709 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0710 <- c0707 + c0708 + c0709
+
+c0711 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0712 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0713 <- c0711 + c0712
+
+c0714 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0715 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "priv"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "priv"), ])
+
+c0716 <- c0714 + c0715
+c0717 <- c0706 + c0710 + c0713 + c0716
+
+
+# =========================
+# المجموع الكلي للمدارس الأهلية
+# =========================
+
+c0801  <- c0501 + c0601 + c0701
+c0802  <- c0502 + c0602 + c0702
+c0803  <- c0503 + c0603 + c0703
+c0804  <- c0504 + c0604 + c0704
+c0805  <- c0505 + c0605 + c0705
+c0806  <- c0506 + c0606 + c0706
+
+c0807  <- c0507 + c0607 + c0707
+c0808  <- c0508 + c0608 + c0708
+c0809  <- c0509 + c0609 + c0709
+c0810 <- c0510 + c0610 + c0710
+
+c0811 <- c0511 + c0611 + c0711
+c0812 <- c0512 + c0612 + c0712
+c0813 <- c0513 + c0613 + c0713
+
+c0814 <- c0514 + c0614 + c0714
+c0815 <- c0515 + c0615 + c0715
+c0816 <- c0516 + c0616 + c0716
+
+c0817 <- c0517 + c0617 + c0717
+
+# =========================
+
+# =========================
+# البنين - المدارس ذات الملكية shia
+# =========================
+
+c0901 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0902 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0903 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0904 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0905 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0906 <- c0901 + c0902 + c0903 + c0904 + c0905
+
+c0907 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0908 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0909 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "shia"), ]) +
+       nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0910 <- c0907 + c0908 + c0909
+
+c0911 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0912 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0913 <- c0911 + c0912
+
+c0914 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0915 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "boys" & df$ownership == "shia"), ])
+
+c0916 <- c0914 + c0915
+c0917 <- c0906 + c0910 + c0913 + c0916
+
+
+# =========================
+# البنات - المدارس ذات الملكية shia
+# =========================
+
+c1001 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1002 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1003 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1004 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1005 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1006 <- c1001 + c1002 + c1003 + c1004 + c1005
+
+c1007 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1008 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1009 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1010 <- c1007 + c1008 + c1009
+
+c1011 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1012 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1013 <- c1011 + c1012
+
+c1014 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1015 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "girls" & df$ownership == "shia"), ])
+
+c1016 <- c1014 + c1015
+c1017 <- c1006 + c1010 + c1013 + c1016
+
+
+# =========================
+# المختلط - المدارس ذات الملكية shia
+# =========================
+
+c1101 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "njf_c" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1102 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hyd" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1103 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "shb" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1104 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "rdw" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1105 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "nur" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1106 <- c1101 + c1102 + c1103 + c1104 + c1105
+
+c1107 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "kfa_c" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1108 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "abb" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1109 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "pri" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+        nrow(df[which(df$book_class == "sec" & df$subdistrict == "hry" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1110 <- c1107 + c1108 + c1109
+
+c1111 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "mnd_c" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1112 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "hir" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1113 <- c1111 + c1112
+
+c1114 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "msh_c" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1115 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "pri" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "shia"), ]) +
+         nrow(df[which(df$book_class == "sec" & df$subdistrict == "qds" & df$gender == "mixed" & df$ownership == "shia"), ])
+
+c1116 <- c1114 + c1115
+c1117 <- c1106 + c1110 + c1113 + c1116
+
+
+# =========================
+# المجموع الكلي للمدارس ذات الملكية shia
+# =========================
+
+c1201  <- c0901 + c1001 + c1101
+c1202  <- c0902 + c1002 + c1102
+c1203  <- c0903 + c1003 + c1103
+c1204  <- c0904 + c1004 + c1104
+c1205  <- c0905 + c1005 + c1105
+c1206  <- c0906 + c1006 + c1106
+
+c1207  <- c0907 + c1007 + c1107
+c1208  <- c0908 + c1008 + c1108
+c1209  <- c0909 + c1009 + c1109
+c1210 <- c0910 + c1010 + c1110
+
+c1211 <- c0911 + c1011 + c1111
+c1212 <- c0912 + c1012 + c1112
+c1213 <- c0913 + c1013 + c1113
+
+c1214 <- c0914 + c1014 + c1114
+c1215 <- c0915 + c1015 + c1115
+c1216 <- c0916 + c1016 + c1116
+
+c1217 <- c0917 + c1017 + c1117
+
+
+# =========================
+# المجموع العام - البنين
+# =========================
+
+c1301  <- c0101 + c0501 + c0901
+c1302  <- c0102 + c0502 + c0902
+c1303  <- c0103 + c0503 + c0903
+c1304  <- c0104 + c0504 + c0904
+c1305  <- c0105 + c0505 + c0905
+c1306  <- c0106 + c0506 + c0906
+
+c1307  <- c0107 + c0507 + c0907
+c1308  <- c0108 + c0508 + c0908
+c1309  <- c0109 + c0509 + c0909
+c1310 <- c0110 + c0510 + c0910
+
+c1311 <- c0111 + c0511 + c0911
+c1312 <- c0112 + c0512 + c0912
+c1313 <- c0113 + c0513 + c0913
+
+c1314 <- c0114 + c0514 + c0914
+c1315 <- c0115 + c0515 + c0915
+c1316 <- c0116 + c0516 + c0916
+
+c1317 <- c0117 + c0517 + c0917
+
+
+# =========================
+# المجموع العام - البنات
+# =========================
+
+c1401  <- c0201 + c0601 + c1001
+c1402  <- c0202 + c0602 + c1002
+c1403  <- c0203 + c0603 + c1003
+c1404  <- c0204 + c0604 + c1004
+c1405  <- c0205 + c0605 + c1005
+c1406  <- c0206 + c0606 + c1006
+
+c1407  <- c0207 + c0607 + c1007
+c1408  <- c0208 + c0608 + c1008
+c1409  <- c0209 + c0609 + c1009
+c1410 <- c0210 + c0610 + c1010
+
+c1411 <- c0211 + c0611 + c1011
+c1412 <- c0212 + c0612 + c1012
+c1413 <- c0213 + c0613 + c1013
+
+c1414 <- c0214 + c0614 + c1014
+c1415 <- c0215 + c0615 + c1015
+c1416 <- c0216 + c0616 + c1016
+
+c1417 <- c0217 + c0617 + c1017
+
+
+# =========================
+# المجموع العام - المختلط
+# =========================
+
+c1501  <- c0301 + c0701 + c1101
+c1502  <- c0302 + c0702 + c1102
+c1503  <- c0303 + c0703 + c1103
+c1504  <- c0304 + c0704 + c1104
+c1505  <- c0305 + c0705 + c1105
+c1506  <- c0306 + c0706 + c1106
+
+c1507  <- c0307 + c0707 + c1107
+c1508  <- c0308 + c0708 + c1108
+c1509  <- c0309 + c0709 + c1109
+c1510 <- c0310 + c0710 + c1110
+
+c1511 <- c0311 + c0711 + c1111
+c1512 <- c0312 + c0712 + c1112
+c1513 <- c0313 + c0713 + c1113
+
+c1514 <- c0314 + c0714 + c1114
+c1515 <- c0315 + c0715 + c1115
+c1516 <- c0316 + c0716 + c1116
+
+c1517 <- c0317 + c0717 + c1117
+
+
+# =========================
+# المجموع النهائي - جميع المدارس
+# =========================
+
+c1601  <- c1301 + c1401 + c1501
+c1602  <- c1302 + c1402 + c1502
+c1603  <- c1303 + c1403 + c1503
+c1604  <- c1304 + c1404 + c1504
+c1605  <- c1305 + c1405 + c1505
+c1606  <- c1306 + c1406 + c1506
+
+c1607  <- c1307 + c1407 + c1507
+c1608  <- c1308 + c1408 + c1508
+c1609  <- c1309 + c1409 + c1509
+c1610 <- c1310 + c1410 + c1510
+
+c1611 <- c1311 + c1411 + c1511
+c1612 <- c1312 + c1412 + c1512
+c1613 <- c1313 + c1413 + c1513
+
+c1614 <- c1314 + c1414 + c1514
+c1615 <- c1315 + c1415 + c1515
+c1616 <- c1316 + c1416 + c1516
+
+c1617 <- c1317 + c1417 + c1517
+
+
+```
+
+\begin{table}[H]
+\centering
+\Large
+\setlength{\tabcolsep}{9.5pt}
+%\caption{توزيع المؤسسات التعليمية حسب القضاء والناحية والعائدية والجنس في محافظة النجف الأشرف}
+\begin{tabular}{rrcccccccccccccccc}
+\rowcolor[HTML]{0F3A5F} 
+\multicolumn{1}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} }}                                  & \multicolumn{1}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} }}                                   & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{حكومية}}}                                                            & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{خاصة (أهلية)}}}                                                      & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{دينية (وقف شيعي)}}}                                                  & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{الإجمالي}}}                                                          & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              \\
+\rowcolor[HTML]{1F78B4} 
+\multicolumn{1}{c}{\multirow{-2}{*}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{القضاء}}}} & \multicolumn{1}{c}{\multirow{-2}{*}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{الناحية}}}} & {\color[HTML]{FFFFFF} \textbf{بنون}}          & {\color[HTML]{FFFFFF} \textbf{بنات}}          & {\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        & {\color[HTML]{FFFFFF} \textbf{بنون}}          & {\color[HTML]{FFFFFF} \textbf{بنات}}          & {\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        & {\color[HTML]{FFFFFF} \textbf{بنون}}          & {\color[HTML]{FFFFFF} \textbf{بنات}}          & {\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        & {\color[HTML]{FFFFFF} \textbf{بنون}}          & {\color[HTML]{FFFFFF} \textbf{بنات}}          & {\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        \\ \hline\hline
+\cellcolor[HTML]{E7EFF7}                                                                             & مركز النجف                                                                                            & `r ad(c0101)`                                 & `r ad(c0201)`                                 & `r ad(c0301)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0401)`}} & {\color[HTML]{000000} `r ad(c0501)`}          & {\color[HTML]{000000} `r ad(c0601)`}          & {\color[HTML]{000000} `r ad(c0701)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0801)`}} & {\color[HTML]{000000} `r ad(c0901)`}          & {\color[HTML]{000000} `r ad(c1001)`}          & {\color[HTML]{000000} `r ad(c1101)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1201)`}} & {\color[HTML]{000000} `r ad(c1301)`}          & {\color[HTML]{000000} `r ad(c1401)`}          & {\color[HTML]{000000} `r ad(c1501)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1601)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & الحيدرية                                                                                              & `r ad(c0102)`                                 & `r ad(c0202)`                                 & `r ad(c0302)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0402)`}} & {\color[HTML]{000000} `r ad(c0502)`}          & {\color[HTML]{000000} `r ad(c0602)`}          & {\color[HTML]{000000} `r ad(c0702)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0802)`}} & {\color[HTML]{000000} `r ad(c0902)`}          & {\color[HTML]{000000} `r ad(c1002)`}          & {\color[HTML]{000000} `r ad(c1102)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1202)`}} & {\color[HTML]{000000} `r ad(c1302)`}          & {\color[HTML]{000000} `r ad(c1402)`}          & {\color[HTML]{000000} `r ad(c1502)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1602)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & الرضوية                                                                                               & `r ad(c0103)`                                 & `r ad(c0203)`                                 & `r ad(c0303)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0403)`}} & {\color[HTML]{000000} `r ad(c0503)`}          & {\color[HTML]{000000} `r ad(c0603)`}          & {\color[HTML]{000000} `r ad(c0703)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0803)`}} & {\color[HTML]{000000} `r ad(c0903)`}          & {\color[HTML]{000000} `r ad(c1003)`}          & {\color[HTML]{000000} `r ad(c1103)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1203)`}} & {\color[HTML]{000000} `r ad(c1303)`}          & {\color[HTML]{000000} `r ad(c1403)`}          & {\color[HTML]{000000} `r ad(c1503)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1603)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & الشبكة                                                                                                & `r ad(c0104)`                                 & `r ad(c0204)`                                 & `r ad(c0304)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0404)`}} & {\color[HTML]{000000} `r ad(c0504)`}          & {\color[HTML]{000000} `r ad(c0604)`}          & {\color[HTML]{000000} `r ad(c0704)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0804)`}} & {\color[HTML]{000000} `r ad(c0904)`}          & {\color[HTML]{000000} `r ad(c1004)`}          & {\color[HTML]{000000} `r ad(c1104)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1204)`}} & {\color[HTML]{000000} `r ad(c1304)`}          & {\color[HTML]{000000} `r ad(c1404)`}          & {\color[HTML]{000000} `r ad(c1504)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1604)`}} \\
+\multirow{-5}{*}{\cellcolor[HTML]{E7EFF7}\textbf{النجف}}                                             & بانقيا (النور)                                                                                        & `r ad(c0105)`                                 & `r ad(c0205)`                                 & `r ad(c0305)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0405)`}} & {\color[HTML]{000000} `r ad(c0505)`}          & {\color[HTML]{000000} `r ad(c0605)`}          & {\color[HTML]{000000} `r ad(c0705)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0805)`}} & {\color[HTML]{000000} `r ad(c0905)`}          & {\color[HTML]{000000} `r ad(c1005)`}          & {\color[HTML]{000000} `r ad(c1105)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1205)`}} & {\color[HTML]{000000} `r ad(c1305)`}          & {\color[HTML]{000000} `r ad(c1405)`}          & {\color[HTML]{000000} `r ad(c1505)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1605)`}} \\
+\rowcolor[HTML]{D5DFE9} 
+\multicolumn{1}{l}{\cellcolor[HTML]{D5DFE9}{\color[HTML]{1F78B4} \textbf{}}}                         & {\color[HTML]{1F78B4} \textbf{إجمالي}}                                                                & {\color[HTML]{000000} \textbf{`r ad(c0106)`}} & {\color[HTML]{000000} \textbf{`r ad(c0206)`}} & {\color[HTML]{000000} \textbf{`r ad(c0306)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0406)`}} & {\color[HTML]{000000} \textbf{`r ad(c0506)`}} & {\color[HTML]{000000} \textbf{`r ad(c0606)`}} & {\color[HTML]{000000} \textbf{`r ad(c0706)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0806)`}} & {\color[HTML]{000000} \textbf{`r ad(c0906)`}} & {\color[HTML]{000000} \textbf{`r ad(c1006)`}} & {\color[HTML]{000000} \textbf{`r ad(c1106)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1206)`}} & {\color[HTML]{000000} \textbf{`r ad(c1306)`}} & {\color[HTML]{000000} \textbf{`r ad(c1406)`}} & {\color[HTML]{000000} \textbf{`r ad(c1506)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1606)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & مركز الكوفة                                                                                           & `r ad(c0107)`                                 & `r ad(c0207)`                                 & `r ad(c0307)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0407)`}} & {\color[HTML]{000000} `r ad(c0507)`}          & {\color[HTML]{000000} `r ad(c0607)`}          & {\color[HTML]{000000} `r ad(c0707)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0807)`}} & {\color[HTML]{000000} `r ad(c0907)`}          & {\color[HTML]{000000} `r ad(c1007)`}          & {\color[HTML]{000000} `r ad(c1107)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1207)`}} & {\color[HTML]{000000} `r ad(c1307)`}          & {\color[HTML]{000000} `r ad(c1407)`}          & {\color[HTML]{000000} `r ad(c1507)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1607)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & العباسية                                                                                              & `r ad(c0108)`                                 & `r ad(c0208)`                                 & `r ad(c0308)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0408)`}} & {\color[HTML]{000000} `r ad(c0508)`}          & {\color[HTML]{000000} `r ad(c0608)`}          & {\color[HTML]{000000} `r ad(c0708)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0808)`}} & {\color[HTML]{000000} `r ad(c0908)`}          & {\color[HTML]{000000} `r ad(c1008)`}          & {\color[HTML]{000000} `r ad(c1108)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1208)`}} & {\color[HTML]{000000} `r ad(c1308)`}          & {\color[HTML]{000000} `r ad(c1408)`}          & {\color[HTML]{000000} `r ad(c1508)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1608)`}} \\
+\multirow{-3}{*}{\cellcolor[HTML]{E7EFF7}\textbf{الكوفة}}                                            & الحرية                                                                                                & `r ad(c0109)`                                 & `r ad(c0209)`                                 & `r ad(c0309)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0409)`}} & {\color[HTML]{000000} `r ad(c0509)`}          & {\color[HTML]{000000} `r ad(c0609)`}          & {\color[HTML]{000000} `r ad(c0709)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0809)`}} & {\color[HTML]{000000} `r ad(c0909)`}          & {\color[HTML]{000000} `r ad(c1009)`}          & {\color[HTML]{000000} `r ad(c1109)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1209)`}} & {\color[HTML]{000000} `r ad(c1309)`}          & {\color[HTML]{000000} `r ad(c1409)`}          & {\color[HTML]{000000} `r ad(c1509)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1609)`}} \\
+\rowcolor[HTML]{D5DFE9} 
+\multicolumn{1}{l}{\cellcolor[HTML]{D5DFE9}{\color[HTML]{1F78B4} \textbf{}}}                         & {\color[HTML]{1F78B4} \textbf{إجمالي}}                                                                & {\color[HTML]{000000} \textbf{`r ad(c0110)`}} & {\color[HTML]{000000} \textbf{`r ad(c0210)`}} & {\color[HTML]{000000} \textbf{`r ad(c0310)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0410)`}} & {\color[HTML]{000000} \textbf{`r ad(c0510)`}} & {\color[HTML]{000000} \textbf{`r ad(c0610)`}} & {\color[HTML]{000000} \textbf{`r ad(c0710)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0810)`}} & {\color[HTML]{000000} \textbf{`r ad(c0910)`}} & {\color[HTML]{000000} \textbf{`r ad(c1010)`}} & {\color[HTML]{000000} \textbf{`r ad(c1110)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1210)`}} & {\color[HTML]{000000} \textbf{`r ad(c1310)`}} & {\color[HTML]{000000} \textbf{`r ad(c1410)`}} & {\color[HTML]{000000} \textbf{`r ad(c1510)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1610)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & مركز المناذرة                                                                                         & `r ad(c0111)`                                 & `r ad(c0211)`                                 & `r ad(c0311)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0411)`}} & {\color[HTML]{000000} `r ad(c0511)`}          & {\color[HTML]{000000} `r ad(c0611)`}          & {\color[HTML]{000000} `r ad(c0711)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0811)`}} & {\color[HTML]{000000} `r ad(c0911)`}          & {\color[HTML]{000000} `r ad(c1011)`}          & {\color[HTML]{000000} `r ad(c1111)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1211)`}} & {\color[HTML]{000000} `r ad(c1311)`}          & {\color[HTML]{000000} `r ad(c1411)`}          & {\color[HTML]{000000} `r ad(c1511)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1611)`}} \\
+\multirow{-2}{*}{\cellcolor[HTML]{E7EFF7}\textbf{المناذرة}}                                          & الحيرة                                                                                                & `r ad(c0112)`                                 & `r ad(c0212)`                                 & `r ad(c0312)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0412)`}} & {\color[HTML]{000000} `r ad(c0512)`}          & {\color[HTML]{000000} `r ad(c0612)`}          & {\color[HTML]{000000} `r ad(c0712)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0812)`}} & {\color[HTML]{000000} `r ad(c0912)`}          & {\color[HTML]{000000} `r ad(c1012)`}          & {\color[HTML]{000000} `r ad(c1112)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1212)`}} & {\color[HTML]{000000} `r ad(c1312)`}          & {\color[HTML]{000000} `r ad(c1412)`}          & {\color[HTML]{000000} `r ad(c1512)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1612)`}} \\
+\rowcolor[HTML]{D5DFE9} 
+\multicolumn{1}{l}{\cellcolor[HTML]{D5DFE9}{\color[HTML]{1F78B4} \textbf{}}}                         & {\color[HTML]{1F78B4} \textbf{إجمالي}}                                                                & {\color[HTML]{000000} \textbf{`r ad(c0113)`}} & {\color[HTML]{000000} \textbf{`r ad(c0213)`}} & {\color[HTML]{000000} \textbf{`r ad(c0313)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0413)`}} & {\color[HTML]{000000} \textbf{`r ad(c0513)`}} & {\color[HTML]{000000} \textbf{`r ad(c0613)`}} & {\color[HTML]{000000} \textbf{`r ad(c0713)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0813)`}} & {\color[HTML]{000000} \textbf{`r ad(c0913)`}} & {\color[HTML]{000000} \textbf{`r ad(c1013)`}} & {\color[HTML]{000000} \textbf{`r ad(c1113)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1213)`}} & {\color[HTML]{000000} \textbf{`r ad(c1313)`}} & {\color[HTML]{000000} \textbf{`r ad(c1413)`}} & {\color[HTML]{000000} \textbf{`r ad(c1513)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1613)`}} \\
+\cellcolor[HTML]{E7EFF7}                                                                             & مركز المشخاب                                                                                          & `r ad(c0114)`                                 & `r ad(c0214)`                                 & `r ad(c0314)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0414)`}} & {\color[HTML]{000000} `r ad(c0514)`}          & {\color[HTML]{000000} `r ad(c0614)`}          & {\color[HTML]{000000} `r ad(c0714)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0814)`}} & {\color[HTML]{000000} `r ad(c0914)`}          & {\color[HTML]{000000} `r ad(c1014)`}          & {\color[HTML]{000000} `r ad(c1114)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1214)`}} & {\color[HTML]{000000} `r ad(c1314)`}          & {\color[HTML]{000000} `r ad(c1414)`}          & {\color[HTML]{000000} `r ad(c1514)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1614)`}} \\
+\multirow{-2}{*}{\cellcolor[HTML]{E7EFF7}\textbf{المشخاب}}                                           & القادسية                                                                                              & `r ad(c0115)`                                 & `r ad(c0215)`                                 & `r ad(c0315)`                                 & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0415)`}} & {\color[HTML]{000000} `r ad(c0515)`}          & {\color[HTML]{000000} `r ad(c0615)`}          & {\color[HTML]{000000} `r ad(c0715)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c0815)`}} & {\color[HTML]{000000} `r ad(c0915)`}          & {\color[HTML]{000000} `r ad(c1015)`}          & {\color[HTML]{000000} `r ad(c1115)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1215)`}} & {\color[HTML]{000000} `r ad(c1315)`}          & {\color[HTML]{000000} `r ad(c1415)`}          & {\color[HTML]{000000} `r ad(c1515)`}          & \cellcolor[HTML]{E7EFF7}{\color[HTML]{000000} \textbf{`r ad(c1615)`}} \\
+\rowcolor[HTML]{D5DFE9} 
+\multicolumn{1}{l}{\cellcolor[HTML]{D5DFE9}{\color[HTML]{1F78B4} \textbf{}}}                         & {\color[HTML]{1F78B4} \textbf{إجمالي}}                                                                & {\color[HTML]{000000} \textbf{`r ad(c0116)`}} & {\color[HTML]{000000} \textbf{`r ad(c0216)`}} & {\color[HTML]{000000} \textbf{`r ad(c0316)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0416)`}} & {\color[HTML]{000000} \textbf{`r ad(c0516)`}} & {\color[HTML]{000000} \textbf{`r ad(c0616)`}} & {\color[HTML]{000000} \textbf{`r ad(c0716)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c0816)`}} & {\color[HTML]{000000} \textbf{`r ad(c0916)`}} & {\color[HTML]{000000} \textbf{`r ad(c1016)`}} & {\color[HTML]{000000} \textbf{`r ad(c1116)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1216)`}} & {\color[HTML]{000000} \textbf{`r ad(c1316)`}} & {\color[HTML]{000000} \textbf{`r ad(c1416)`}} & {\color[HTML]{000000} \textbf{`r ad(c1516)`}} & \cellcolor[HTML]{C3CED7}{\color[HTML]{000000} \textbf{`r ad(c1616)`}} \\ \hline\hline
+\rowcolor[HTML]{0F3A5F} 
+\multicolumn{2}{r}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{الإجمالي}}}                                                                                                                         & {\color[HTML]{FFFFFF} \textbf{`r ad(c0117)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0217)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0317)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0417)`}}                         & {\color[HTML]{FFFFFF} \textbf{`r ad(c0517)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0617)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0717)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c0817)`}}                         & {\color[HTML]{FFFFFF} \textbf{`r ad(c0917)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1017)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1117)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1217)`}}                         & {\color[HTML]{FFFFFF} \textbf{`r ad(c1317)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1417)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1517)`}} & {\color[HTML]{FFFFFF} \textbf{`r ad(c1617)`}}                        
+\end{tabular}
+\end{table}

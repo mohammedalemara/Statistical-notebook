@@ -2,7 +2,8 @@
 % تحميل الحزم: يجب تحميل caption قبل polyglossia
 % لأن polyglossia يفعّل دعم bidi للغة العربية.
 %==================================================
-\usepackage{xcolor}
+\PassOptionsToPackage{table,xcdraw}{xcolor}
+\usepackage{graphicx}
 \usepackage{graphicx}
 \usepackage{geometry}
 \usepackage{array}
@@ -14,18 +15,21 @@
 \usepackage{colortbl}
 \usepackage{caption}
 \usepackage{fancyhdr}
-\usepackage[table]{xcolor}
 \usepackage{lastpage}
 \usepackage{adjustbox}
 \usepackage{tikz}
 \usepackage{eso-pic}
 \usepackage{titlesec}
+\usepackage{titletoc}
 \usepackage{rotating}
+\usepackage{hhline}
+\usepackage{color}
 \usepackage{tabularray}
 \usepackage{pdfpages}
 \usepackage{hyperref} % يجب تحميله قبل polyglossia/bidi
 \usepackage{fontspec}
 \usepackage{polyglossia}
+
 % [جديد] تحميل tocloft مع إخفاء تحذير "\@starttoc has already been redefined" (غير مؤثر: يعطّل فقط
 % خطافات cfttocprehook/posthook التي لا نستخدمها، وهو ناتج عن bidi/polyglossia في قالب pandoc)
 \makeatletter
@@ -37,7 +41,7 @@
 
 \setdefaultlanguage[numerals=eastern]{arabic}
 \setotherlanguage{english}
-\newfontfamily\arabicfont[Script=Arabic]{Arial}
+\setfontfamily\arabicfont[Script=Arabic]{Arial}
 \setmainfont{Arial}
 
 %==================================================
@@ -113,6 +117,7 @@
 	\gdef\CurrentSection{#1}%
 	\gdef\CurrentSubsection{}%
 	\markright{\CurrentSection}%
+	\protected@write\@auxout{}{\string\GovAddSec{\number\value{chapter}}{#1}{\thepage}}%
 }
 
 \renewcommand{\subsectionmark}[1]{%
@@ -429,3 +434,206 @@
 % ---------- ربط الأسطر بالصفحات + عمق الفهرس ----------
 \hypersetup{linktoc=all}
 \setcounter{tocdepth}{3}
+
+
+\gappto\captionsarabic{
+	\renewcommand{\chaptername}{الفصل}
+}
+
+% رقم الفصل بالحروف
+\newcommand{\chapterword}[1]{%
+	\ifcase#1
+	\or الأول
+	\or الثاني
+	\or الثالث
+	\or الرابع
+	\or الخامس
+	\or السادس
+	\or السابع
+	\or الثامن
+	\or التاسع
+	\or العاشر
+	\fi
+}
+
+\renewcommand{\thechapter}{
+	\chapterword{\value{chapter}}
+}
+
+
+% ==================================================
+
+\titlecontents{chapter}
+[0em]
+{\addvspace{1em}\bfseries\color{black}}
+{\color{black}الفصل \thecontentslabel\ : }
+{\color{black}}
+{{\GovLeader}\color{black}\bfseries\contentspage}
+
+
+
+\makeatletter
+\@addtoreset{section}{chapter}
+\makeatother
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+
+% ترقيم الجداول والأشكال والمعادلات بأرقام (1.1) بدل «الأول.1»
+\renewcommand{\thetable}{\arabic{chapter}.\arabic{table}}
+\renewcommand{\thefigure}{\arabic{chapter}.\arabic{figure}}
+\renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}
+
+%==================================================
+% ==================================================
+% غلاف الفصل: تصميم إحصائي رسمي بألوان المستند (الأرقام فيه هندية ٠١٢٣…)
+% - لوحة كحلية مائلة جهة اليسار: أعمدة بيانية صاعدة بمحاور وسنوات + خط اتجاه
+%   + مخطط دائري بنسب + مصفوفة نقاط (مدرّج تكراري) + أرقام شفافة في الخلفية
+% - جهة اليمين: ترويسة رسمية + شارة رقم الفصل + عنوان الفصل
+%   + جدول «أقسام الفصل» بأسطر بيضاء (رقم القسم، العنوان، خط منقّط، الصفحة)
+% - أقسام الفصل تُقرأ تلقائياً من عناوين \section داخل الفصل (تحتاج ترجمتين متتاليتين)
+% الاستخدام في الـ Rmd كما هو:  \GovChapterPage{عنوان الفصل}
+% ==================================================
+\usetikzlibrary{shadings,arrows.meta}
+\newcommand{\GovChapterLogoHeight}{2.6cm}   % للتوافق مع الإصدارات السابقة
+\newcommand{\GovChapterPalette}{1}          % للتوافق مع الإصدارات السابقة (غير مستخدم)
+
+% ---------- تحويل الأرقام الإنجليزية إلى هندية: \GovHindi{نص أو عدّاد} ----------
+\ExplSyntaxOn
+\tl_new:N \l__gov_hindi_tl
+\NewDocumentCommand{\GovHindi}{m}{%
+	\tl_set:Nx \l__gov_hindi_tl {#1}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {0}{٠}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {1}{١}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {2}{٢}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {3}{٣}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {4}{٤}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {5}{٥}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {6}{٦}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {7}{٧}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {8}{٨}%
+	\tl_replace_all:Nnn \l__gov_hindi_tl {9}{٩}%
+	\tl_use:N \l__gov_hindi_tl
+}
+% نص التذييل: كل رقم/سنة يُكتب من اليسار لليمين داخل نفسه، وترتيب السنوات من اليمين إلى اليسار (٢٠٢٦ ثم ٢٠٢٧)
+\tl_new:N \l__gov_years_tl
+\NewDocumentCommand{\GovYears}{m}{%
+	\tl_set:Nx \l__gov_years_tl {#1}%
+	\regex_replace_all:nnN { (\d+) } { \c{LR} \cB\{ \c{GovHindi} \cB\{ \1 \cE\} \cE\} } \l__gov_years_tl
+	\tl_use:N \l__gov_years_tl
+}
+\ExplSyntaxOff
+
+% ---------- تخزين أقسام كل فصل (يُكتب في ملف aux ويُقرأ في الترجمة التالية) ----------
+\newcounter{GovIdx}
+\newcommand{\GovAddSec}[3]{%
+	\ifcsname GovSecs@#1\endcsname\else\expandafter\gdef\csname GovSecs@#1\endcsname{}\fi
+	\expandafter\gappto\csname GovSecs@#1\endcsname{\GovSecItem{#2}{#3}}%
+}
+\newcommand{\GovSecItem}[2]{}
+\newcommand{\GovSecItemCount}[2]{\stepcounter{GovIdx}}
+\newlength{\GovTWl}
+% صف واحد: رقم القسم + العنوان + خط منقّط + رقم الصفحة (أسطر بيضاء)
+\newcommand{\GovSecItemDraw}[2]{%
+	\stepcounter{GovIdx}%
+	\edef\GovI{\number\value{GovIdx}}%
+	\pgfmathtruncatemacro{\GovCol}{ifthenelse(\GovI-1>=\GovRows,1,0)}%
+	\pgfmathtruncatemacro{\GovRow}{mod(\GovI-1,\GovRows)}%
+	\pgfmathsetmacro{\GovXoff}{\GovCol*(\GovColW+0.8)}%
+	\pgfmathsetmacro{\GovYoff}{(\GovRow+0.5)*0.95}%
+	\pgfmathsetlength{\GovTWl}{(\GovColW-3.1)*1cm}%
+	\colorlet{GovBand}{white}
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(-\GovXoff,-\GovYoff)}]
+			\draw[GovBlue, dotted, line width=1.1pt] ({-\GovColW+1.0},-0.08) -- (-1.55,-0.08);
+			\fill[GovDeep] (-1.25,-0.36) rectangle (0,0.36);
+			\fill[GovBlue] (-0.10,-0.36) rectangle (0,0.36);
+			\node[text=white, font=\normalsize\bfseries, inner sep=0pt] at (-0.64,0) {\LR{\GovHindi{\arabic{chapter}.\arabic{GovIdx}}}};
+			\node[anchor=east, fill=GovBand, inner xsep=4pt, inner ysep=2pt, text=GovSlate, font=\large\bfseries] at (-1.40,0) {\adjustbox{max width=\GovTWl}{\RL{#1}}};
+			\node[anchor=west, fill=GovBand, inner xsep=4pt, inner ysep=2pt, text=GovDeep, font=\large\bfseries] at ({-\GovColW+0.05},0) {\GovHindi{#2}};
+	\end{scope}\end{scope}%
+}
+
+% ---------- الغلاف ----------
+\newcommand{\GovChapterBody}[1]{%
+	\xdef\GovChLabel{\thechapter}%
+	\gdef\GovChTitle{#1}%
+	\global\GovTintfalse   % إخفاء خلفية الرأس والتذييل لهذه الصفحة فقط
+	\setcounter{GovIdx}{0}%
+	\let\GovSecItem\GovSecItemCount
+	\ifcsname GovSecs@\number\value{chapter}\endcsname\csname GovSecs@\number\value{chapter}\endcsname\fi
+	\xdef\GovN{\number\value{GovIdx}}%
+	\setcounter{GovIdx}{0}%
+	\pgfmathtruncatemacro{\GovRows}{ifthenelse(\GovN>7,ceil(\GovN/2),\GovN)}%
+	\pgfmathsetmacro{\GovColW}{ifthenelse(\GovN>7,(25.7-0.8)/2,25.7)}%
+	\let\GovSecItem\GovSecItemDraw
+	\newgeometry{margin=0pt,nohead,nofoot}%
+	\thispagestyle{empty}%
+	\noindent
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
+		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
+		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		% ================= المحتوى (يمين) =================
+		% شارة رقم الفصل
+		\fill[GovDeep] (25.3,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
+		\fill[GovBlue] (27.5,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
+		\node[text=white, font=\fontsize{46}{50}\selectfont\bfseries, inner sep=0pt] at (26.4,{\GCH-3.4}) {\GovHindi{\arabic{chapter}}};
+		\node[anchor=east, text=GovDeep, font=\fontsize{46}{54}\selectfont\bfseries, inner sep=0pt] at (24.9,{\GCH-3.4}) {\RL{\chaptername\ \GovChLabel}};
+		% عنوان الفصل
+		\node[anchor=north east, text=GovBlue, font=\fontsize{30}{40}\selectfont\bfseries, inner sep=0pt, text width=25.7cm, align=right](GCT) at (27.7,{\GCH-5.15}){\RL{\GovChTitle}};
+		% أقسام الفصل
+		\ifnum\GovN>0
+		\node[anchor=north east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at ([yshift=-0.7cm]GCT.south east){\RL{أقسام الفصل}};
+		\draw[GovSilver, line width=0.7pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-25.7,0);
+		\draw[GovBlue, line width=2.2pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-2.4,0);
+		\coordinate (GovLT) at ([yshift=-0.55cm]GovLbl.south east);
+		\GovSecsList
+		\fi
+		% تذييل
+		\draw[GovSilver, line width=0.7pt] (0,1.75) -- (\GCW,1.75);
+		\draw[GovDeep, line width=2.2pt] (25.0,1.75) -- (27.7,1.75);
+		\node[anchor=north east, text=GovGray, font=\normalsize\bfseries, inner sep=0pt] at (27.7,1.5) {\RL{\GovYears{\FooterRightNote}}};
+	\end{tikzpicture}%
+	\restoregeometry
+	\global\GovTinttrue%
+}
+\newcommand{\GovSecsList}{\ifcsname GovSecs@\number\value{chapter}\endcsname\csname GovSecs@\number\value{chapter}\endcsname\fi}
+
+% الطريقة الأولى: أمر مستقل (يزيد عدّاد الفصل ويضيفه للفهرس)
+\newcommand{\GovChapterPage}[1]{%
+	\clearpage
+	\refstepcounter{chapter}%
+	\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+	\GovChapterBody{#1}%
+}
+
+%==================================================
+% قوائم المحتويات والجداول والأشكال: بدون رأس ولا تذييل ولا خلفية الأشرطة
+%==================================================
+\makeatletter
+\fancypagestyle{GovBare}{%
+	\fancyhf{}%
+	\renewcommand{\headrulewidth}{0pt}%
+	\renewcommand{\footrulewidth}{0pt}%
+	% الخطان المخصصان (headrule/footrule) يُرسمان دون اعتبار للسماكة، لذا يُفرَّغان هنا
+	\renewcommand{\headrule}{}%
+	\renewcommand{\footrule}{}%
+}
+% يطبَّق داخل مجموعة: كل صفحات القائمة بلا رأس/تذييل، ثم تعود الصفحات التالية لوضعها الطبيعي
+\newcommand{\GovBare}[1]{%
+	\begingroup
+	\let\ps@plain\ps@GovBare   % الصفحة الأولى من القائمة تستخدم plain
+	\pagestyle{GovBare}%
+	\global\GovTintfalse
+	#1%
+	\clearpage
+	\global\GovTinttrue
+	\endgroup
+}
+\AtBeginDocument{%
+	\let\GovTocOrig\tableofcontents
+	\let\GovLotOrig\listoftables
+	\let\GovLofOrig\listoffigures
+	\renewcommand{\tableofcontents}{\GovBare{\GovTocOrig}}%
+	\renewcommand{\listoftables}{\GovBare{\GovLotOrig}}%
+	\renewcommand{\listoffigures}{\GovBare{\GovLofOrig}}%
+}
+\makeatother

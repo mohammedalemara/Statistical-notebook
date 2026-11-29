@@ -1,0 +1,260 @@
+```{r table4, include=FALSE}
+
+
+# =========================
+# البنين - حكومي
+# =========================
+c11 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$ownership == "gov"), ])
+c12 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$ownership == "gov"), ])
+c13 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$ownership == "gov"), ])
+c14 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$ownership == "gov"), ])
+c15 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$ownership == "gov"), ])
+c16 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$ownership == "gov"), ])
+c17 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$ownership == "gov"), ])
+c18 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$ownership == "gov"), ])
+c19 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$ownership == "gov"), ])
+c110 <- c11 + c12 + c13 + c14 + c15 + c16 + c17 + c18 + c19
+
+# =========================
+# البنات - حكومي
+# =========================
+c21 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$ownership == "gov"), ])
+c22 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$ownership == "gov"), ])
+c23 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$ownership == "gov"), ])
+c24 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$ownership == "gov"), ])
+c25 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$ownership == "gov"), ])
+c26 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$ownership == "gov"), ])
+c27 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$ownership == "gov"), ])
+c28 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$ownership == "gov"), ])
+c29 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$ownership == "gov"), ])
+c210 <- c21 + c22 + c23 + c24 + c25 + c26 + c27 + c28 + c29
+
+# =========================
+# المختلط - حكومي
+# =========================
+c31 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$ownership == "gov"), ])
+c32 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c33 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c34 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c35 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c36 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c37 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c38 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$ownership == "gov"), ])
+c39 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$ownership == "gov"), ])
+c310 <- c31 + c32 + c33 + c34 + c35 + c36 + c37 + c38 + c39
+
+# =========================
+# المجموع - حكومي
+# =========================
+c41 <- c11 + c21 + c31
+c42 <- c12 + c22 + c32
+c43 <- c13 + c23 + c33
+c44 <- c14 + c24 + c34
+c45 <- c15 + c25 + c35
+c46 <- c16 + c26 + c36
+c47 <- c17 + c27 + c37
+c48 <- c18 + c28 + c38
+c49 <- c19 + c29 + c39
+c410 <- c110 + c210 + c310
+
+# =========================
+# البنين - أهلي
+# =========================
+c51 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$ownership == "priv"), ])
+c52 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$ownership == "priv"), ])
+c53 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$ownership == "priv"), ])
+c54 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$ownership == "priv"), ])
+c55 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$ownership == "priv"), ])
+c56 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$ownership == "priv"), ])
+c57 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$ownership == "priv"), ])
+c58 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$ownership == "priv"), ])
+c59 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$ownership == "priv"), ])
+c510 <- c51 + c52 + c53 + c54 + c55 + c56 + c57 + c58 + c59
+
+# =========================
+# البنات - أهلي
+# =========================
+c61 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$ownership == "priv"), ])
+c62 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$ownership == "priv"), ])
+c63 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$ownership == "priv"), ])
+c64 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$ownership == "priv"), ])
+c65 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$ownership == "priv"), ])
+c66 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$ownership == "priv"), ])
+c67 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$ownership == "priv"), ])
+c68 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$ownership == "priv"), ])
+c69 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$ownership == "priv"), ])
+c610 <- c61 + c62 + c63 + c64 + c65 + c66 + c67 + c68 + c69
+
+# =========================
+# المختلط - أهلي
+# =========================
+c71 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$ownership == "priv"), ])
+c72 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c73 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c74 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c75 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c76 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c77 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c78 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$ownership == "priv"), ])
+c79 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$ownership == "priv"), ])
+c710 <- c71 + c72 + c73 + c74 + c75 + c76 + c77 + c78 + c79
+
+# =========================
+# المجموع - أهلي
+# =========================
+c81 <- c51 + c61 + c71
+c82 <- c52 + c62 + c72
+c83 <- c53 + c63 + c73
+c84 <- c54 + c64 + c74
+c85 <- c55 + c65 + c75
+c86 <- c56 + c66 + c76
+c87 <- c57 + c67 + c77
+c88 <- c58 + c68 + c78
+c89 <- c59 + c69 + c79
+c810 <- c510 + c610 + c710
+
+# =========================
+# البنين - شيعي
+# =========================
+c91 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "boys" & df$ownership == "shia"), ])
+c92 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "boys" & df$ownership == "shia"), ])
+c93 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "boys" & df$ownership == "shia"), ])
+c94 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "boys" & df$ownership == "shia"), ])
+c95 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "boys" & df$ownership == "shia"), ])
+c96 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "boys" & df$ownership == "shia"), ])
+c97 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "boys" & df$ownership == "shia"), ])
+c98 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "boys" & df$ownership == "shia"), ])
+c99 <- nrow(df[which(df$sch_class == "high"  & df$gender == "boys" & df$ownership == "shia"), ])
+c910 <- c91 + c92 + c93 + c94 + c95 + c96 + c97 + c98 + c99
+
+# =========================
+# البنات - شيعي
+# =========================
+c101 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "girls" & df$ownership == "shia"), ])
+c102 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "girls" & df$ownership == "shia"), ])
+c103 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "girls" & df$ownership == "shia"), ])
+c104 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "girls" & df$ownership == "shia"), ])
+c105 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "girls" & df$ownership == "shia"), ])
+c106 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "girls" & df$ownership == "shia"), ])
+c107 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "girls" & df$ownership == "shia"), ])
+c108 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "girls" & df$ownership == "shia"), ])
+c109 <- nrow(df[which(df$sch_class == "high"  & df$gender == "girls" & df$ownership == "shia"), ])
+c1010 <- c101 + c102 + c103 + c104 + c105 + c106 + c107 + c108 + c109
+
+# =========================
+# المختلط - شيعي
+# =========================
+c111 <- nrow(df[which(df$sch_class == "kg"    & df$gender == "mixed" & df$ownership == "shia"), ])
+c112 <- nrow(df[which(df$sch_class == "pri"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c113 <- nrow(df[which(df$sch_class == "bas"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c114 <- nrow(df[which(df$sch_class == "sup"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c115 <- nrow(df[which(df$sch_class == "yth"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c116 <- nrow(df[which(df$sch_class == "acc"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c117 <- nrow(df[which(df$sch_class == "mid"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c118 <- nrow(df[which(df$sch_class == "sec"   & df$gender == "mixed" & df$ownership == "shia"), ])
+c119 <- nrow(df[which(df$sch_class == "high"  & df$gender == "mixed" & df$ownership == "shia"), ])
+c1110 <- c111 + c112 + c113 + c114 + c115 + c116 + c117 + c118 + c119
+
+# =========================
+# المجموع - شيعي
+# =========================
+c121 <- c91 + c101 + c111
+c122 <- c92 + c102 + c112
+c123 <- c93 + c103 + c113
+c124 <- c94 + c104 + c114
+c125 <- c95 + c105 + c115
+c126 <- c96 + c106 + c116
+c127 <- c97 + c107 + c117
+c128 <- c98 + c108 + c118
+c129 <- c99 + c109 + c119
+c1210 <- c910 + c1010 + c1110
+
+# =========================
+# إجمالي البنين (حكومي + أهلي + شيعي)
+# =========================
+c131 <- c11 + c51 + c91
+c132 <- c12 + c52 + c92
+c133 <- c13 + c53 + c93
+c134 <- c14 + c54 + c94
+c135 <- c15 + c55 + c95
+c136 <- c16 + c56 + c96
+c137 <- c17 + c57 + c97
+c138 <- c18 + c58 + c98
+c139 <- c19 + c59 + c99
+c1310 <- c110 + c510 + c910
+
+# =========================
+# إجمالي البنات (حكومي + أهلي + شيعي)
+# =========================
+c141 <- c21 + c61 + c101
+c142 <- c22 + c62 + c102
+c143 <- c23 + c63 + c103
+c144 <- c24 + c64 + c104
+c145 <- c25 + c65 + c105
+c146 <- c26 + c66 + c106
+c147 <- c27 + c67 + c107
+c148 <- c28 + c68 + c108
+c149 <- c29 + c69 + c109
+c1410 <- c210 + c610 + c1010
+
+# =========================
+# إجمالي المختلط (حكومي + أهلي + شيعي)
+# =========================
+c151 <- c31 + c71 + c111
+c152 <- c32 + c72 + c112
+c153 <- c33 + c73 + c113
+c154 <- c34 + c74 + c114
+c155 <- c35 + c75 + c115
+c156 <- c36 + c76 + c116
+c157 <- c37 + c77 + c117
+c158 <- c38 + c78 + c118
+c159 <- c39 + c79 + c119
+c1510 <- c310 + c710 + c1110
+
+# =========================
+# الإجمالي الكلي (بنين + بنات + مختلط)
+# =========================
+c161 <- c131 + c141 + c151
+c162 <- c132 + c142 + c152
+c163 <- c133 + c143 + c153
+c164 <- c134 + c144 + c154
+c165 <- c135 + c145 + c155
+c166 <- c136 + c146 + c156
+c167 <- c137 + c147 + c157
+c168 <- c138 + c148 + c158
+c169 <- c139 + c149 + c159
+c1610 <- c1310 + c1410 + c1510
+
+# =========================
+
+
+```
+
+\begin{table}[H]
+\centering
+\Large
+\setlength{\tabcolsep}{11.2pt}
+%\caption{توزيع المؤسسات التعليمية حسب التصنيف والعائدية والجنس في محافظة النجف الأشرف}
+\begin{tabular}{
+>{\columncolor[HTML]{E7EFF7}}r ccc
+>{\columncolor[HTML]{E7EFF7}}c ccc
+>{\columncolor[HTML]{E7EFF7}}c ccc
+>{\columncolor[HTML]{E7EFF7}}c ccc
+>{\columncolor[HTML]{E7EFF7}}c }
+\multicolumn{1}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} }}                                   & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{حكومية}}}                                                                                                                                 & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}             & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{خاصة (أهلية)}}}                                                                                                                           & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}             & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{دينية (وقف شيعي)}}}                                                                                                                         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              & \multicolumn{3}{c}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{الإجمالي}}}                                                                                                                                  & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{}}              \\
+\multicolumn{1}{c}{\multirow{-2}{*}{\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{التصنيف}}}} & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنون}}         & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنات}}         & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{مختلط}}        & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}       & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنون}}         & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنات}}         & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{مختلط}}        & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}       & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنون}}         & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنات}}          & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنون}}          & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{بنات}}          & \cellcolor[HTML]{1F78B4}{\color[HTML]{FFFFFF} \textbf{مختلط}}         & \cellcolor[HTML]{1A659A}{\color[HTML]{FFFFFF} \textbf{إجمالي}}        \\ \hline\hline
+رياض الاطفال                                                                                          & `r ad(c11)`                                                          & `r ad(c21)`                                                          & `r ad(c31)`                                                          & \textbf{`r ad(c41)`}                                                 & `r ad(c51)`                                                          & `r ad(c61)`                                                          & `r ad(c71)`                                                          & \textbf{`r ad(c81)`}                                                 & `r ad(c91)`                                                          & `r ad(c101)`                                                          & `r ad(c111)`                                                          & \textbf{`r ad(c121)`}                                                 & `r ad(c131)`                                                          & `r ad(c141)`                                                          & `r ad(c151)`                                                          & \textbf{`r ad(c161)`}                                                 \\
+ابتدائي                                                                                               & `r ad(c12)`                                                          & `r ad(c22)`                                                          & `r ad(c32)`                                                          & \textbf{`r ad(c42)`}                                                 & `r ad(c52)`                                                          & `r ad(c62)`                                                          & `r ad(c72)`                                                          & \textbf{`r ad(c82)`}                                                 & `r ad(c92)`                                                          & `r ad(c102)`                                                          & `r ad(c112)`                                                          & \textbf{`r ad(c122)`}                                                 & `r ad(c132)`                                                          & `r ad(c142)`                                                          & `r ad(c152)`                                                          & \textbf{`r ad(c162)`}                                                 \\
+اساسي                                                                                                 & `r ad(c13)`                                                          & `r ad(c23)`                                                          & `r ad(c33)`                                                          & \textbf{`r ad(c43)`}                                                 & `r ad(c53)`                                                          & `r ad(c63)`                                                          & `r ad(c73)`                                                          & \textbf{`r ad(c83)`}                                                 & `r ad(c93)`                                                          & `r ad(c103)`                                                          & `r ad(c113)`                                                          & \textbf{`r ad(c123)`}                                                 & `r ad(c133)`                                                          & `r ad(c143)`                                                          & `r ad(c153)`                                                          & \textbf{`r ad(c163)`}                                                 \\
+تكميلي                                                                                                & `r ad(c14)`                                                          & `r ad(c24)`                                                          & `r ad(c34)`                                                          & \textbf{`r ad(c44)`}                                                 & `r ad(c54)`                                                          & `r ad(c64)`                                                          & `r ad(c74)`                                                          & \textbf{`r ad(c84)`}                                                 & `r ad(c94)`                                                          & `r ad(c104)`                                                          & `r ad(c114)`                                                          & \textbf{`r ad(c124)`}                                                 & `r ad(c134)`                                                          & `r ad(c144)`                                                          & `r ad(c154)`                                                          & \textbf{`r ad(c164)`}                                                 \\
+يافعين                                                                                                & `r ad(c15)`                                                          & `r ad(c25)`                                                          & `r ad(c35)`                                                          & \textbf{`r ad(c45)`}                                                 & `r ad(c55)`                                                          & `r ad(c65)`                                                          & `r ad(c75)`                                                          & \textbf{`r ad(c85)`}                                                 & `r ad(c95)`                                                          & `r ad(c105)`                                                          & `r ad(c115)`                                                          & \textbf{`r ad(c125)`}                                                 & `r ad(c135)`                                                          & `r ad(c145)`                                                          & `r ad(c155)`                                                          & \textbf{`r ad(c165)`}                                                 \\
+مسرع                                                                                                  & `r ad(c16)`                                                          & `r ad(c26)`                                                          & `r ad(c36)`                                                          & \textbf{`r ad(c46)`}                                                 & `r ad(c56)`                                                          & `r ad(c66)`                                                          & `r ad(c76)`                                                          & \textbf{`r ad(c86)`}                                                 & `r ad(c96)`                                                          & `r ad(c106)`                                                          & `r ad(c116)`                                                          & \textbf{`r ad(c126)`}                                                 & `r ad(c136)`                                                          & `r ad(c146)`                                                          & `r ad(c156)`                                                          & \textbf{`r ad(c166)`}                                                 \\
+\textbf{متوسط *}                                                                                      & `r ad(c17)`                                                          & `r ad(c27)`                                                          & `r ad(c37)`                                                          & \textbf{`r ad(c47)`}                                                 & `r ad(c57)`                                                          & `r ad(c67)`                                                          & `r ad(c77)`                                                          & \textbf{`r ad(c87)`}                                                 & `r ad(c97)`                                                          & `r ad(c107)`                                                          & `r ad(c117)`                                                          & \textbf{`r ad(c127)`}                                                 & `r ad(c137)`                                                          & `r ad(c147)`                                                          & `r ad(c157)`                                                          & \textbf{`r ad(c167)`}                                                 \\
+\textbf{اعدادي *}                                                                                     & `r ad(c18)`                                                          & `r ad(c28)`                                                          & `r ad(c38)`                                                          & \textbf{`r ad(c48)`}                                                 & `r ad(c58)`                                                          & `r ad(c68)`                                                          & `r ad(c78)`                                                          & \textbf{`r ad(c88)`}                                                 & `r ad(c98)`                                                          & `r ad(c108)`                                                          & `r ad(c118)`                                                          & \textbf{`r ad(c128)`}                                                 & `r ad(c138)`                                                          & `r ad(c148)`                                                          & `r ad(c158)`                                                          & \textbf{`r ad(c168)`}                                                 \\
+\textbf{ثانوي *}                                                                                      & `r ad(c19)`                                                          & `r ad(c29)`                                                          & `r ad(c39)`                                                          & \textbf{`r ad(c49)`}                                                 & `r ad(c59)`                                                          & `r ad(c69)`                                                          & `r ad(c79)`                                                          & \textbf{`r ad(c89)`}                                                 & `r ad(c99)`                                                          & `r ad(c109)`                                                          & `r ad(c119)`                                                          & \textbf{`r ad(c129)`}                                                 & `r ad(c139)`                                                          & `r ad(c149)`                                                          & `r ad(c159)`                                                          & \textbf{`r ad(c169)`}                                                 \\
+\cellcolor[HTML]{D5DFE9}{\color[HTML]{1A659A} \textbf{إجمالي الثانوي *}}                              & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c17+c18+c19)`}                 & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c27+c28+c29)`}                 & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c37+c38+c39)`}                 & \cellcolor[HTML]{C3CED7}\textbf{`r ad(c47+c48+c49)`}                 & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c57+c58+c59)`}                 & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c67+c68+c69)`}                 & \cellcolor[HTML]{D5DFE9}\textbf{`r ad(c57+c58+c59)`}                 & \cellcolor[HTML]{C3CED7}                                             & \cellcolor[HTML]{D5DFE9}\textbf{}                                    & \cellcolor[HTML]{D5DFE9}\textbf{}                                     & \cellcolor[HTML]{D5DFE9}\textbf{}                                     & \cellcolor[HTML]{C3CED7}                                              & \cellcolor[HTML]{D5DFE9}\textbf{}                                     & \cellcolor[HTML]{D5DFE9}\textbf{}                                     & \cellcolor[HTML]{D5DFE9}\textbf{}                                     & \cellcolor[HTML]{C3CED7}                                              \\
+المهني                                                                                                &                                                                      &                                                                      &                                                                      & \textbf{}                                                            &                                                                      &                                                                      &                                                                      & \textbf{}                                                            &                                                                      &                                                                       &                                                                       & \textbf{}                                                             &                                                                       &                                                                       &                                                                       & \textbf{}                                                             \\
+المعاهد                                                                                               &                                                                      &                                                                      &                                                                      & \textbf{}                                                            &                                                                      &                                                                      &                                                                      & \textbf{}                                                            &                                                                      &                                                                       &                                                                       & \textbf{}                                                             &                                                                       &                                                                       &                                                                       & \textbf{}                                                             \\ \hline\hline
+\cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{الإجمالي}}                                      & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c110)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c210)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c310)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c410)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c510)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c610)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c710)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c810)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c910)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1010)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1110)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1210)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1310)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1410)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1510)`}} & \cellcolor[HTML]{0F3A5F}{\color[HTML]{FFFFFF} \textbf{`r ad(c1610)`}}
+\end{tabular}
+\end{table}
