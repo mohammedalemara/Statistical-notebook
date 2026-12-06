@@ -1,4 +1,4 @@
-```{r table4, include=FALSE}
+```{r ch1_sch_calss_ownership_gender, include=FALSE}
 
 
 # =========================

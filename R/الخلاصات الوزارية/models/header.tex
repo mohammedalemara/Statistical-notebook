@@ -116,13 +116,13 @@
 \renewcommand{\sectionmark}[1]{%
 	\gdef\CurrentSection{#1}%
 	\gdef\CurrentSubsection{}%
-	\markright{\CurrentSection}%
+	\markright{\chaptername\ \thechapter\ - \CurrentSection}%   % [معدّل] الفصل - القسم
 	\protected@write\@auxout{}{\string\GovAddSec{\number\value{chapter}}{#1}{\thepage}}%
 }
 
 \renewcommand{\subsectionmark}[1]{%
 	\gdef\CurrentSubsection{#1}%
-	\markright{\CurrentSection\ - \CurrentSubsection}%
+	\markright{\chaptername\ \thechapter\ - \CurrentSection\ - \CurrentSubsection}%   % [معدّل]
 }
 
 \makeatother
@@ -134,7 +134,7 @@
 % مثال: \renewcommand{\FooterNote}{تقرير العام الدراسي}
 \newcommand{\FooterNote}{}
 % نص الطرف الآخر من التذييل (غيّره أو اجعله فارغاً {})
-\newcommand{\FooterRightNote}{الكتاب السنوي للاحصاءات التعليمية 2026/2027}
+\newcommand{\FooterRightNote}{الإحصاء السنوي للعام الدراسي 2026/2027}
 % شعار وزارة التربية في منتصف الرأس: ضع الصورة بجانب ملف الـ Rmd باسم moe_logo.png
 % (إن لم توجد الصورة فلا يظهر شيء ولا يحدث خطأ). لتغيير الاسم أو الحجم:
 % \renewcommand{\GovLogoFile}{اسم_آخر.png}   \setlength{\GovLogoHeight}{1cm}
@@ -193,10 +193,10 @@
 \newcommand{\GovHeadLeft}{%
 	\protected@edef\GovTmpMark{\rightmark}%
 	\ifx\GovTmpMark\@empty\else
-	\GovHeadMid{\adjustbox{max width=0.30\headwidth}{%
+	\GovHeadMid{\adjustbox{max width=0.36\headwidth}{%   % [معدّل] كان 0.30
 			\tikz[baseline=(GovHL.base)]{%
 				\node[fill=white, draw=GovDeep, line width=0.7pt, text=GovDeep,
-				inner xsep=11pt, inner ysep=4.5pt, font=\normalsize\bfseries](GovHL){\RL{\nouppercase{\rightmark}}};
+				inner xsep=11pt, inner ysep=4.5pt, font=\large\bfseries](GovHL){\RL{\nouppercase{\rightmark}}};
 				\fill[GovBlue] (GovHL.north west) rectangle ([xshift=3.5pt]GovHL.south west);}}}%
 	\fi
 }
@@ -440,24 +440,24 @@
 	\renewcommand{\chaptername}{الفصل}
 }
 
-% رقم الفصل بالحروف
+% رقم الفصل بالحروف (علامات % تمنع المسافات الزائدة نهاية الأسطر)
 \newcommand{\chapterword}[1]{%
-	\ifcase#1
-	\or الأول
-	\or الثاني
-	\or الثالث
-	\or الرابع
-	\or الخامس
-	\or السادس
-	\or السابع
-	\or الثامن
-	\or التاسع
-	\or العاشر
-	\fi
+	\ifcase#1%
+	\or الأول%
+	\or الثاني%
+	\or الثالث%
+	\or الرابع%
+	\or الخامس%
+	\or السادس%
+	\or السابع%
+	\or الثامن%
+	\or التاسع%
+	\or العاشر%
+	\fi%
 }
 
-\renewcommand{\thechapter}{
-	\chapterword{\value{chapter}}
+\renewcommand{\thechapter}{%
+	\chapterword{\value{chapter}}%
 }
 
 

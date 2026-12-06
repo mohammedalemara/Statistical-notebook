@@ -72,9 +72,8 @@ by <- "2027/2026"
 \tableofcontents
 \newpage
 
-\GovChapterPage{الجداول الوزارية}
-\section{رياض الاطفال}
-\subsection{التعليم الحكومي}
+\GovChapterPage{رياض الاطفال}
+\section{التعليم الحكومي}
 ```
 ```{r, include=FALSE}
 df <- df_original %>%filter(book_class == "kg", ownership == "gov")
@@ -103,7 +102,7 @@ df <- df_original %>%filter(book_class == "kg", ownership == "gov")
 
 ```{=latex}
 \newpage
-\subsection{التعليم الاهلي}
+\section{التعليم الاهلي}
 \setcounter{table}{0}
 ```
 
@@ -136,8 +135,8 @@ df <- df_original %>%filter(book_class == "kg", ownership == "priv")
 
 ```{=latex}
 \newpage
-\section{التعليم الابتدائي}
-\subsection{التعليم الحكومي}
+\GovChapterPage{الابتدائي}
+\section{التعليم الحكومي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -178,7 +177,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "pri",ownership ==
 
 ```{=latex}
 \newpage
-\subsection{التعليم الاهلي}
+\section{التعليم الاهلي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -218,7 +217,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "pri", ownership =
 
 ```{=latex}
 \newpage
-\section{مدارس اليافعين}
+\GovChapterPage{مدارس اليافعين}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -247,7 +246,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "yth")
 
 ```{=latex}
 \newpage
-\section{مدارس التعليم المسرع}
+\GovChapterPage{مدارس التعليم المسرع}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -271,7 +270,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "acc")
 
 ```{=latex}
 \newpage
-\section{التربية الخاصة}
+\GovChapterPage{التربية الخاصة}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -289,8 +288,8 @@ df <- df_original %>%filter(special_cls_btu == "1")
 
 ```{=latex}
 \newpage
-\section{التعليم الثانوي}
-\subsection{التعليم الحكومي}
+\GovChapterPage{الثانوي}
+\section{التعليم الحكومي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -337,7 +336,7 @@ df <- df_original %>%filter(book_class == "sec", ownership == "gov")
 
 ```{=latex}
 \newpage
-\subsection{التعليم الأهلي}
+\section{التعليم الأهلي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -384,7 +383,7 @@ df <- df_original %>%filter(book_class == "sec", ownership == "priv")
 
 
 \newpage
-\subsection{مدارس المتميزين}
+\section{مدارس المتميزين}
 \setcounter{table}{0}
 
 ```{r, include=FALSE}
@@ -434,7 +433,7 @@ df <- df_original %>%
 ```
 
 \newpage
-\subsection{مدارس المتفوقين}
+\section{مدارس المتفوقين}
 \setcounter{table}{0}
 
 ```{r, include=FALSE}

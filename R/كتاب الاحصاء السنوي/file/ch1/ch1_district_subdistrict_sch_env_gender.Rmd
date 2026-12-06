@@ -1,4 +1,4 @@
-```{r table2, include=FALSE}
+```{r ch1_district_subdistrict_sch_env_gender, include=FALSE}
 
 
 c0101 <- nrow(df[which(df$book_class == "kg"  & df$subdistrict == "njf_c" & df$gender == "boys" & df$sch_env == "urb"), ]) +
