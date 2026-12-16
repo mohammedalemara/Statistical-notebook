@@ -358,7 +358,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "bas")
 
 ```{=latex}
 \newpage
-\GovChapterPage{الثانوي}
+\GovChapterPage{التعليم الثانوي}
 \section{الحكومي}
 \setcounter{table}{0}
 ```
@@ -467,8 +467,7 @@ df <- df_original %>%
   filter(
     book_class == "sec",
     ownership == "gov",
-    sch_stat_no %in% c(1401389, 1401390, 1401533, 1401534, 1401697, 1401698, 1401416, 1401417, 1401479, 
-                       1401694, 1401436, 1401437)
+    sch_stat_no %in% c(1401534, 1401751)
       
   )
 ```
@@ -606,6 +605,11 @@ df <- df_original %>%filter(book_class == "sec", ownership == "priv")
 ```{r, child='file//sec//table18.Rmd'}
 ```
 
+\clearpage
+\GovChapterPage{التعليم المهني}
+
+\clearpage
+\GovChapterPage{المعاهد}
 
 
 ```{r, include=FALSE}

@@ -127,7 +127,8 @@
 	\GovTocWriteSec{#1}%   % [جديد] تسجيل القسم لقائمة المحتويات المصممة
 	\gdef\CurrentSubsection{}%
 	% [معدّل] لا يغيّر القسم علامة الرأس: الرأس يعرض الفصل وعنوانه فقط (تُضبط في \GovChapterPage)
-	\protected@write\@auxout{}{\string\GovAddSec{\number\value{chapter}}{#1}{\thepage}}%
+	% [معدّل] تسجيل القسم لغلاف الفصل («محاور الفصل») مع مرساة الرابط
+	\begingroup\edef\x{\endgroup\noexpand\GovWriteSecL{\number\value{chapter}}{\ifdefined\GovSecHref\GovSecHref\fi}}\x{#1}%
 }
 
 \renewcommand{\subsectionmark}[1]{%
@@ -539,10 +540,7 @@
 
 % ---------- تخزين أقسام كل فصل (يُكتب في ملف aux ويُقرأ في الترجمة التالية) ----------
 \newcounter{GovIdx}
-\newcommand{\GovAddSec}[3]{%
-	\ifcsname GovSecs@#1\endcsname\else\expandafter\gdef\csname GovSecs@#1\endcsname{}\fi
-	\expandafter\gappto\csname GovSecs@#1\endcsname{\GovSecItem{#2}{#3}}%
-}
+\newcommand{\GovAddSec}[3]{}   % [معدّل] صيغة قديمة: تُتجاهل (حلّ محلها \GovAddSecL)
 \newcommand{\GovSecItem}[2]{}
 \newcommand{\GovSecItemCount}[2]{\stepcounter{GovIdx}}
 \newlength{\GovTWl}
@@ -683,101 +681,711 @@
 	\fi
 }
 \newcommand{\GovTabsList}{\ifcsname GovTabs@\number\value{chapter}\endcsname\csname GovTabs@\number\value{chapter}\endcsname\fi}
-% تذييل صفحة الغلاف وصفحات التكملة
-\newcommand{\GovCoverFoot}{%
-	\draw[GovSilver, line width=0.7pt] (0,1.75) -- (\GCW,1.75);
-	\draw[GovDeep, line width=2.2pt] (25.0,1.75) -- (27.7,1.75);
-	\node[anchor=north east, text=GovGray, font=\normalsize\bfseries, inner sep=0pt] at (27.7,1.5) {\RL{\GovYears{\FooterRightNote}}};
+% ==================================================
+% [معدّل] غلاف الفصل (الإصدار الثالث)
+% - سطر تمهيدي + «الفصل الأول» بلونين + عنوان الفصل + وصف اختياري
+% - محاور الفصل بأسلوب «مسار زمني» (افتراضي) أو «بطاقات»
+% - رسمة رئيسية مختلفة لكل فصل (حلقة، أعمدة، منحنيات، أقواس شعاعية) بلا أرقام
+% - صورة اختيارية داخل الحلقة، ظلال ناعمة، خلفية منحنية فاتحة، أعمدة سفلية متلاشية
+% الاستخدام:
+%   \GovChapterPage{العنوان}
+%   \GovChapterPage[وصف قصير]{العنوان}
+%   \GovChapterPage[وصف قصير][image/صورة.jpg]{العنوان}
+% - المحاور تُقرأ من ملف aux (تحتاج ترجمتين متتاليتين)، وكل محور رابط قابل للنقر
+% ==================================================
+\usetikzlibrary{calc}
+% ---------- خيارات قابلة للتعديل ----------
+\newif\ifGovChSecs   \GovChSecstrue    % محاور الفصل: \GovChSecsfalse لإخفائها
+\newif\ifGovChArt    \GovChArttrue     % الرسوم الإحصائية: \GovChArtfalse لإخفائها
+\newif\ifGovChShadow \GovChShadowtrue  % الظلال الناعمة: \GovChShadowfalse لإيقافها
+\newcommand{\GovChSecStyle}{timeline}  % أسلوب المحاور: timeline (مسار زمني) أو tiles (بطاقات)
+\newcommand{\GovChArtStyle}{auto}      % الرسمة الرئيسية: auto (حسب رقم الفصل) أو 1 أو 2 أو 3 أو 4
+\newcommand{\GovChKicker}{}   % سطر صغير اختياري فوق اسم الفصل (فارغ = مخفي)
+\newcommand{\GovChLogoH}{1.9cm}        % ارتفاع الشعار في ترويسة الغلاف
+\newcommand{\GovChContentL}{13.6}      % بداية منطقة النص من اليسار (سم)
+\colorlet{GovChWordColor}{GovSilver}   % لون كلمة «الفصل»
+\colorlet{GovChNumColor}{GovDeep}      % لون «الأول، الثاني...»
+
+% ---------- بيانات من ملف aux ----------
+\makeatletter
+\newcommand{\GovChStart}[2]{}   % (للتوافق مع ملف aux سابق)
+\newcommand{\GovAddSecL}[4]{%
+	\ifcsname GovSecsL@#1\endcsname\else\expandafter\gdef\csname GovSecsL@#1\endcsname{}\fi
+	\expandafter\gappto\csname GovSecsL@#1\endcsname{\GovChSecItem{#2}{#3}{#4}}%
+}
+\newcommand{\GovWriteSecL}[3]{\protected@write\@auxout{}{\string\GovAddSecL{#1}{#3}{\thepage}{#2}}}
+\makeatother
+\newcommand{\GovChSecItem}[3]{}
+\newcommand{\GovChSecsList}{\ifcsname GovSecsL@\number\value{chapter}\endcsname\csname GovSecsL@\number\value{chapter}\endcsname\fi}
+\newcounter{GovChSecN}
+\newcommand{\GovChSecCount}[3]{\stepcounter{GovChSecN}}
+\def\GovChDesc{}
+\def\GovChImg{}
+
+% ---------- ظلال ناعمة (طبقات شفافة متدرجة، بلا حزم إضافية) ----------
+% \GovShadowRect{x1}{y1}{x2}{y2}{نصف قطر الزوايا}   \GovShadowCircle{x}{y}{r}
+\newcommand{\GovShadowRect}[5]{%
+	\ifGovChShadow
+	\foreach \GovSi in {1,...,7}{%
+		\fill[GovDeep, opacity=0.022, rounded corners=#5]
+		({#1-0.045*\GovSi+0.06},{#2-0.045*\GovSi-0.1}) rectangle ({#3+0.045*\GovSi+0.06},{#4+0.045*\GovSi-0.1});}%
+	\fi
+}
+\newcommand{\GovShadowCircle}[3]{%
+	\ifGovChShadow
+	\foreach \GovSi in {1,...,8}{\fill[GovDeep, opacity=0.012] ({#1+0.06},{#2-0.12}) circle ({#3+0.05*\GovSi});}%
+	\fi
 }
 
+% ---------- رموز صغيرة بيضاء (تتناوب: أعمدة، دائري، خط) ----------
+\newcommand{\GovGlyphBars}{%
+	\fill[white] (-0.15,-0.13) rectangle (-0.07,0.0);
+	\fill[white] (-0.04,-0.13) rectangle (0.04,0.13);
+	\fill[white] (0.07,-0.13) rectangle (0.15,0.06);
+}
+\newcommand{\GovGlyphPie}{%
+	\draw[white, line width=0.9pt] (0,0) circle (0.13);
+	\fill[white] (0,0) -- (90:0.13) arc (90:-30:0.13) -- cycle;
+}
+\newcommand{\GovGlyphLine}{%
+	\draw[white, line width=1pt, line join=round, line cap=round] (-0.15,-0.1) -- (-0.05,0.0) -- (0.03,-0.05) -- (0.15,0.11);
+}
+\newcommand{\GovGlyph}[1]{\ifcase#1\GovGlyphBars\or\GovGlyphPie\or\GovGlyphLine\fi}
+
+% ---------- سطر محور ----------
+\newcommand{\GovChSecDraw}[3]{%
+	\stepcounter{GovIdx}%
+	\edef\GovI{\number\value{GovIdx}}%
+	\ifnum\GovI>\GovChCap\relax\else
+	\pgfmathtruncatemacro{\GovCol}{floor((\GovI-1)/\GovChRows)}%
+	\pgfmathtruncatemacro{\GovRow}{mod(\GovI-1,\GovChRows)}%
+	\pgfmathtruncatemacro{\GovGl}{mod(\GovI-1,3)}%
+	\pgfmathsetmacro{\GovXoff}{\GovCol*(\GovChColW+\GovChColGap)}%
+	\pgfmathsetmacro{\GovYoff}{(\GovRow+0.5)*\GovChRowH}%
+	\ifnum\GovI=\GovChCap\relax\ifnum\value{GovChSecN}>\GovChCap\relax\def\GovChMore{1}\fi\fi
+	\ifcase\GovGl\colorlet{GovNodeC}{GovDeep}\or\colorlet{GovNodeC}{GovBlue}\or\colorlet{GovNodeC}{GovMid}\fi
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(-\GovXoff,-\GovYoff)}]
+			\ifx\GovChSecStyleX\GovStyleTiles
+			% ---- بطاقة ----
+			\ifGovChShadow\fill[GovTrack!80, rounded corners=5pt] ({-\GovChColW+0.05},-0.49) rectangle (0.05,0.35);\fi
+			\filldraw[fill=white, draw=GovTrack, line width=0.6pt, rounded corners=5pt] (-\GovChColW,-0.42) rectangle (0,0.42);
+			\ifx\GovChMore\relax
+			\fill[GovNodeC, rounded corners=4pt] (-0.82,-0.28) rectangle (-0.18,0.28);
+			\begin{scope}[shift={(-0.5,0)}]\GovGlyph{\GovGl}\end{scope}
+			\pgfmathsetlength{\GovTWl}{(\GovChColW-1.35)*1cm}%
+			\node[anchor=east, text=GovSlate, font=\GovChSecFont, inner sep=0pt] at (-1.0,0) {\adjustbox{max width=\GovTWl}{\RL{#1}}};
+			\GovRowLink{#3}{\GovChColW cm}{0.42cm}
+			\else
+			\foreach \GovQ in {0,1,2}{\fill[GovBlue] ({-0.3-\GovQ*0.2},0) circle (0.055);}
+			\node[anchor=east, text=GovGray, font=\GovChSecFont, inner sep=0pt] at (-1.0,0) {\RL{ومحاور أخرى}};
+			\fi
+			\else
+			% ---- مسار زمني ----
+			\ifx\GovChMore\relax
+			\filldraw[fill=GovNodeC, draw=white, line width=1.6pt] (-0.3,0) circle (0.29);
+			\begin{scope}[shift={(-0.3,0)}]\GovGlyph{\GovGl}\end{scope}
+			\pgfmathsetlength{\GovTWl}{(\GovChColW-1.15)*1cm}%
+			\node[anchor=east, text=GovSlate, font=\GovChSecFont, inner sep=0pt] at (-1.02,0) {\adjustbox{max width=\GovTWl}{\RL{#1}}};
+			\GovRowLink{#3}{\GovChColW cm}{0.36cm}
+			\else
+			\filldraw[fill=white, draw=GovBlue, line width=1.2pt] (-0.3,0) circle (0.2);
+			\node[anchor=east, text=GovGray, font=\GovChSecFont, inner sep=0pt] at (-1.02,0) {\RL{ومحاور أخرى}};
+			\fi
+			\fi
+			\let\GovChMore\relax
+	\end{scope}\end{scope}%
+	\fi
+}
+\let\GovChMore\relax
+\edef\GovStyleTiles{tiles}
+\newcommand{\GovChSecFont}{\large\bfseries}
+
+% ---------- الرسوم الرئيسية (تُرسم حول نقطة الأصل، نصف قطرها نحو 3.3 سم) ----------
+% 1) حلقة بيانية
+\newcommand{\GovArtDonut}{%
+	\GovShadowCircle{0}{0}{3.1}
+	\fill[GovDeep] (88:3.1) arc (88:-28:3.1) -- (-28:1.95) arc (-28:88:1.95) -- cycle;
+	\fill[GovBlue] (-32:3.1) arc (-32:-138:3.1) -- (-138:1.95) arc (-138:-32:1.95) -- cycle;
+	\fill[GovMid!70] (-142:3.1) arc (-142:-212:3.1) -- (-212:1.95) arc (-212:-142:1.95) -- cycle;
+	\fill[GovSilver] (-216:3.3) arc (-216:-268:3.3) -- (-268:1.95) arc (-268:-216:1.95) -- cycle;
+	\fill[white] (0,0) circle (1.6);
+	\fill[GovDeep] (-0.7,-0.6) rectangle (-0.32,0.05);
+	\fill[GovBlue] (-0.19,-0.6) rectangle (0.19,0.55);
+	\fill[GovMid!70] (0.32,-0.6) rectangle (0.7,0.25);
+	\draw[GovSlate, line width=1pt] (-0.85,-0.62) -- (0.85,-0.62);
+}
+% 2) أعمدة داخل قرص
+\newcommand{\GovArtBars}{%
+	\GovShadowCircle{0}{0}{3.15}
+	\fill[white] (0,0) circle (3.15);
+	\draw[GovTrack, line width=1pt] (0,0) circle (3.15);
+	\begin{scope}
+		\clip (0,0) circle (3.1);
+		\foreach \GovG in {-1.0,-0.2,0.6,1.4}{\draw[GovTrack, dashed, line width=0.6pt] (-3,\GovG) -- (3,\GovG);}
+	\end{scope}
+	\foreach \GovH/\GovX/\GovC in {2.2/1.6/GovSilver,1.6/0.8/GovMid!70,2.9/0/GovBlue,2.4/-0.8/GovMid!70,3.5/-1.6/GovDeep}{%
+		\fill[\GovC, rounded corners=3pt] ({\GovX-0.3},-1.8) rectangle ({\GovX+0.3},{-1.8+\GovH});}
+	\draw[GovSlate, line width=1.1pt] (-2.2,-1.8) -- (2.2,-1.8);
+	\draw[GovBlue, line width=1.4pt, line join=round, -{Stealth[length=7pt]}] (1.6,0.75) -- (0.8,0.15) -- (0,1.45) -- (-0.8,1.0) -- (-1.75,2.15);
+}
+% 3) منحنيات بيانية
+\newcommand{\GovArtCurves}{%
+	\GovShadowCircle{0}{0}{3.15}
+	\fill[white] (0,0) circle (3.15);
+	\draw[GovTrack, line width=1pt] (0,0) circle (3.15);
+	\begin{scope}
+		\clip (0,0) circle (3.1);
+		\foreach \GovG in {-1.6,-0.8,0,0.8,1.6}{\draw[GovTrack, line width=0.5pt] (\GovG,-3) -- (\GovG,3);}
+		\fill[GovBlue, opacity=0.15] plot[smooth, tension=0.7] coordinates {(2.4,-0.9) (1.6,-0.3) (0.8,-0.6) (0,0.4) (-0.8,0.1) (-1.6,1.2) (-2.4,1.5)} -- (-2.4,-1.7) -- (2.4,-1.7) -- cycle;
+		\draw[GovBlue, line width=1.8pt] plot[smooth, tension=0.7] coordinates {(2.4,-0.9) (1.6,-0.3) (0.8,-0.6) (0,0.4) (-0.8,0.1) (-1.6,1.2) (-2.4,1.5)};
+		\draw[GovDeep, line width=1.4pt, dashed] plot[smooth, tension=0.7] coordinates {(2.4,-1.4) (1.6,-1.1) (0.8,-0.9) (0,-0.5) (-0.8,-0.6) (-1.6,-0.1) (-2.4,0.2)};
+	\end{scope}
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.7) -- (2.4,-1.7);
+	\draw[GovSilver, dashed, line width=0.8pt] (-1.6,1.2) -- (-1.6,-1.7);
+	\foreach \GovP in {(1.6,-0.3),(0,0.4),(-0.8,0.1)}{\filldraw[fill=white, draw=GovBlue, line width=1.1pt] \GovP circle (0.1);}
+	\filldraw[fill=GovDeep, draw=white, line width=1.6pt] (-1.6,1.2) circle (0.17);
+}
+% 4) أقواس شعاعية
+\newcommand{\GovArtRadial}{%
+	\GovShadowCircle{0}{0}{3.15}
+	\fill[white] (0,0) circle (3.25);
+	\foreach \GovR/\GovA/\GovC in {2.85/300/GovDeep,2.3/235/GovBlue,1.75/170/GovMid!70,1.2/110/GovSilver}{%
+		\draw[GovLight, line width=10pt] (0,0) circle (\GovR);
+		\draw[\GovC, line width=10pt, line cap=round] (90:\GovR) arc (90:{90-\GovA}:\GovR);}
+	\fill[GovDeep] (0,0) circle (0.32);
+	\fill[white] (0,0) -- (90:0.2) arc (90:-40:0.2) -- cycle;
+}
+% صورة دائرية داخل حلقة ملوّنة
+\newcommand{\GovArtImage}{%
+	\GovShadowCircle{0}{0}{3.2}
+	\fill[GovDeep] (88:3.2) arc (88:-28:3.2) -- (-28:2.75) arc (-28:88:2.75) -- cycle;
+	\fill[GovBlue] (-32:3.2) arc (-32:-138:3.2) -- (-138:2.75) arc (-138:-32:2.75) -- cycle;
+	\fill[GovMid!70] (-142:3.2) arc (-142:-212:3.2) -- (-212:2.75) arc (-212:-142:2.75) -- cycle;
+	\fill[GovSilver] (-216:3.2) arc (-216:-268:3.2) -- (-268:2.75) arc (-268:-216:2.75) -- cycle;
+	\begin{scope}
+		\clip (0,0) circle (2.6);
+		\node[inner sep=0pt] at (0,0) {\includegraphics[width=5.4cm,height=5.4cm,keepaspectratio=false]{\GovChImg}};
+	\end{scope}
+	\draw[white, line width=2pt] (0,0) circle (2.6);
+}
+
+\makeatletter
+% ==================================================
+% [جديد] رسوم خاصة بنوع كل فصل (تُختار تلقائياً من عنوان الفصل)
+%   رياض الأطفال ← مكعبات حروف وكرة وبالون     | الابتدائي ← مبنى مدرسة وعَلَم
+%   اليافعين ← درجات صاعدة وكتاب مفتوح          | المسرّع ← عدّاد سرعة وأسهم حركة
+%   التربية الخاصة ← قطع أحجية وقلب              | الأساسي ← كتب مكدّسة وكرة أرضية وقلم
+%   الثانوي ← قبعة تخرج وشهادة                   | إحصاءات عامة ← عدسة مكبرة فوق أعمدة
+%   المهني ← تروس ومفتاح ربط وبرغي               | المعاهد ← مبنى بأعمدة وذرّة وكتاب
+% لاختيار الرسمة يدوياً: \GovChapterPage<kg>{العنوان}  (kg, pri, yth, acc, special, bas, sec, voc, inst, sum)
+% لإيقاف الاختيار التلقائي: \GovChAutoThemefalse
+% ==================================================
+\newif\ifGovChAutoTheme \GovChAutoThemetrue
+\def\GovChThemeX{}
+\ExplSyntaxOn
+\tl_new:N \l__gov_title_tl
+\tl_new:N \g__gov_theme_tl
+\cs_new_protected:Npn \__gov_try:nn #1#2
+{
+	\tl_if_empty:NT \g__gov_theme_tl
+	{ \tl_if_in:NnT \l__gov_title_tl {#1} { \tl_gset:Nn \g__gov_theme_tl {#2} } }
+}
+% \GovDetectTheme{عنوان الفصل}: يضبط \GovChThemeX حسب كلمات العنوان
+\NewDocumentCommand{\GovDetectTheme}{m}
+{
+	\tl_set:Nn \l__gov_title_tl {#1}
+	\tl_gclear:N \g__gov_theme_tl
+	\__gov_try:nn {رياض} {kg}
+	\__gov_try:nn {الحضان} {kg}
+	\__gov_try:nn {ابتدائي} {pri}
+	\__gov_try:nn {يافع} {yth}
+	\__gov_try:nn {مسرع} {acc}
+	\__gov_try:nn {خاصة} {special}
+	\__gov_try:nn {اساسي} {bas}
+	\__gov_try:nn {أساسي} {bas}
+	\__gov_try:nn {ثانوي} {sec}
+	\__gov_try:nn {اعدادي} {sec}
+	\__gov_try:nn {إعدادي} {sec}
+	\__gov_try:nn {متوسط} {sec}
+	\__gov_try:nn {مهني} {voc}
+	\__gov_try:nn {مهندي} {voc}
+	\__gov_try:nn {صناعي} {voc}
+	\__gov_try:nn {معاهد} {inst}
+	\__gov_try:nn {معهد} {inst}
+	\__gov_try:nn {عامة} {sum}
+	\__gov_try:nn {خلاص} {sum}
+	\cs_gset:Npx \GovChThemeX { \tl_use:N \g__gov_theme_tl }
+}
+\ExplSyntaxOff
+
+% إطار الرسمة: قرص أبيض بظل + دائرة داخلية فاتحة
+\newcommand{\GovThemeFrame}{%
+	\GovShadowCircle{0}{0}{3.15}
+	\fill[white] (0,0) circle (3.15);
+	\draw[GovTrack, line width=1pt] (0,0) circle (3.15);
+	\fill[GovTint] (0,0) circle (2.8);
+}
+% مكعب ثلاثي الأبعاد مع حرف: #1 x، #2 y، #3 الضلع، #4 اللون، #5 الحرف
+\newcommand{\GovCube}[5]{%
+	\fill[#4!75!black] ({#1+#3},#2) -- ({#1+1.3*#3},{#2+0.28*#3}) -- ({#1+1.3*#3},{#2+1.28*#3}) -- ({#1+#3},{#2+#3}) -- cycle;
+	\fill[#4!55!white] (#1,{#2+#3}) -- ({#1+0.3*#3},{#2+1.28*#3}) -- ({#1+1.3*#3},{#2+1.28*#3}) -- ({#1+#3},{#2+#3}) -- cycle;
+	\fill[#4] (#1,#2) rectangle ({#1+#3},{#2+#3});
+	\draw[white, line width=1pt] ({#1+0.1*#3},{#2+0.1*#3}) rectangle ({#1+0.9*#3},{#2+0.9*#3});
+	\node[text=white, font=\fontsize{19}{19}\selectfont\bfseries, inner sep=0pt] at ({#1+0.5*#3},{#2+0.47*#3}) {\RL{#5}};
+}
+\newcommand{\GovStar}[3]{% #1 x، #2 y، #3 اللون
+	\fill[#3] ($(#1,#2)+(90:0.34)$) -- ($(#1,#2)+(126:0.14)$) -- ($(#1,#2)+(162:0.34)$) -- ($(#1,#2)+(198:0.14)$) -- ($(#1,#2)+(234:0.34)$) -- ($(#1,#2)+(270:0.14)$) -- ($(#1,#2)+(306:0.34)$) -- ($(#1,#2)+(342:0.14)$) -- ($(#1,#2)+(18:0.34)$) -- ($(#1,#2)+(54:0.14)$) -- cycle;
+}
+
+% ---------- رياض الأطفال ----------
+\newcommand{\GovTheme@kg}{%
+	\GovThemeFrame
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.7) -- (2.4,-1.7);
+	\GovCube{-1.85}{-1.7}{1.1}{GovDeep}{أ}
+	\GovCube{-0.7}{-1.7}{1.1}{GovBlue}{ب}
+	\GovCube{-1.27}{-0.6}{1.1}{GovMid}{ت}
+	% كرة
+	\fill[GovBlue] (1.45,-1.13) circle (0.57);
+	\draw[white, line width=1.6pt] (1.45,-1.13) ++(-0.57,0) arc (180:360:0.57 and 0.2);
+	\draw[white, line width=1.6pt] (1.45,-0.56) arc (90:270:0.2 and 0.57);
+	\fill[white, opacity=0.45] (1.25,-0.85) circle (0.1);
+	% بالون
+	\draw[GovSlate, line width=0.8pt] (1.15,0.62) .. controls (1.35,0.2) and (0.95,-0.1) .. (1.15,-0.5);
+	\fill[GovMid!80] (1.15,1.35) ellipse (0.55 and 0.7);
+	\fill[GovMid!80] (1.15,0.62) -- (1.05,0.52) -- (1.25,0.52) -- cycle;
+	\fill[white, opacity=0.5] (0.98,1.6) ellipse (0.1 and 0.18);
+	% نجوم
+	\GovStar{-1.85}{1.6}{GovBlue}
+	\GovStar{0.1}{1.95}{GovSilver}
+	\GovStar{2.1}{0.35}{GovDeep}
+}
+% ---------- الابتدائي ----------
+\newcommand{\GovTheme@pri}{%
+	\GovThemeFrame
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.7) -- (2.4,-1.7);
+	\fill[white] (-1.9,-1.7) rectangle (1.3,0.25);
+	\draw[GovDeep, line width=1.2pt] (-1.9,-1.7) rectangle (1.3,0.25);
+	\fill[GovDeep] (-2.2,0.2) -- (-0.3,1.35) -- (1.6,0.2) -- cycle;
+	\fill[white] (-0.3,0.62) circle (0.27);
+	\draw[GovDeep, line width=1pt] (-0.3,0.62) -- (-0.3,0.78) (-0.3,0.62) -- (-0.18,0.58);
+	\fill[GovBlue, rounded corners=4pt] (-0.65,-1.7) rectangle (0.05,-0.75);
+	\fill[white] (-0.12,-1.25) circle (0.05);
+	\foreach \GovWx in {-1.65,0.5}{\foreach \GovWy in {-1.4,-0.55}{%
+			\fill[GovMid!70] (\GovWx,\GovWy) rectangle ({\GovWx+0.5},{\GovWy+0.45});
+			\draw[white, line width=0.8pt] ({\GovWx+0.25},\GovWy) -- ({\GovWx+0.25},{\GovWy+0.45}) (\GovWx,{\GovWy+0.225}) -- ({\GovWx+0.5},{\GovWy+0.225});}}
+	% عَلَم
+	\draw[GovSlate, line width=1.4pt] (1.9,-1.7) -- (1.9,1.75);
+	\fill[GovSlate] (1.9,1.8) circle (0.07);
+	\fill[GovBlue] (1.9,1.7) .. controls (2.15,1.85) and (2.3,1.55) .. (2.55,1.68) -- (2.55,1.12) .. controls (2.3,1.0) and (2.15,1.3) .. (1.9,1.15) -- cycle;
+	% سحابة
+	\fill[white] (-1.6,1.75) circle (0.3) (-1.25,1.85) circle (0.38) (-0.9,1.72) circle (0.28);
+	\fill[white] (-1.6,1.45) rectangle (-0.9,1.72);
+}
+% ---------- اليافعين ----------
+\newcommand{\GovTheme@yth}{%
+	\GovThemeFrame
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.7) -- (2.4,-1.7);
+	\foreach \GovI/\GovC in {0/GovSilver,1/GovMid!70,2/GovBlue,3/GovDeep}{%
+		\fill[\GovC] ({1.9-0.95*(\GovI+1)},-1.7) rectangle ({1.9-0.95*\GovI},{-1.7+0.55*(\GovI+1)});}
+	% كتاب مفتوح فوق أعلى درجة
+	\fill[GovDeep!20] (-1.42,0.62) -- (-2.3,0.85) -- (-2.3,1.52) -- (-1.42,1.3) -- (-0.54,1.52) -- (-0.54,0.85) -- cycle;
+	\filldraw[fill=white, draw=GovDeep, line width=1.1pt, line join=round] (-1.42,0.72) -- (-2.2,0.92) -- (-2.2,1.62) -- (-1.42,1.42) -- cycle;
+	\filldraw[fill=white, draw=GovDeep, line width=1.1pt, line join=round] (-1.42,0.72) -- (-0.64,0.92) -- (-0.64,1.62) -- (-1.42,1.42) -- cycle;
+	\foreach \GovQ in {0.15,0.3,0.45}{%
+		\draw[GovSilver, line width=0.8pt] (-2.05,{0.95+\GovQ}) -- (-1.57,{0.83+\GovQ}) (-0.79,{0.95+\GovQ}) -- (-1.27,{0.83+\GovQ});}
+	% سهم الصعود
+	\draw[GovBlue, line width=1.8pt, dashed, -{Stealth[length=9pt]}] (1.75,-0.55) .. controls (1.55,1.0) and (0.55,1.75) .. (-0.35,1.55);
+	\GovStar{-1.42}{2.05}{GovBlue}
+	\GovStar{1.95}{1.0}{GovSilver}
+}
+% ---------- التعليم المسرّع ----------
+\newcommand{\GovTheme@acc}{%
+	\GovThemeFrame
+	\begin{scope}[shift={(0,-0.45)}]
+		\draw[GovLight, line width=14pt] (200:1.95) arc (200:-20:1.95);
+		\draw[GovSilver, line width=14pt] (200:1.95) arc (200:145:1.95);
+		\draw[GovMid!70, line width=14pt] (143:1.95) arc (143:90:1.95);
+		\draw[GovBlue, line width=14pt] (88:1.95) arc (88:35:1.95);
+		\draw[GovDeep, line width=14pt] (33:1.95) arc (33:-20:1.95);
+		\foreach \GovA in {200,180,...,-20}{\draw[GovSlate, line width=1pt] (\GovA:1.45) -- (\GovA:1.62);}
+		\draw[GovDeep, line width=3pt, line cap=round] (0,0) -- (22:1.45);
+		\fill[GovDeep] (0,0) circle (0.22);
+		\fill[white] (0,0) circle (0.08);
+	\end{scope}
+	% أسهم حركة (باتجاه القراءة)
+	\foreach \GovX/\GovO in {0.75/0.35,0.25/0.65,-0.25/1}{%
+		\draw[GovBlue, opacity=\GovO, line width=2.6pt, line cap=round, line join=round] ({\GovX},-1.55) -- ({\GovX-0.32},-1.85) -- ({\GovX},-2.15);}
+	\foreach \GovY/\GovLen in {-1.65/0.9,-1.85/1.3,-2.05/0.7}{%
+		\draw[GovSilver, line width=1.6pt, line cap=round] (1.1,\GovY) -- ({1.1+\GovLen},\GovY);}
+}
+% ---------- التربية الخاصة ----------
+\newcommand{\GovTheme@special}{%
+	\GovThemeFrame
+	\begin{scope}[shift={(-0.25,-0.3)}]
+		\fill[GovDeep] (-1.5,0) rectangle (0,1.5);
+		\fill[GovBlue] (0,0) rectangle (1.5,1.5);
+		\fill[GovMid!70] (-1.5,-1.5) rectangle (0,0);
+		\fill[GovSilver] (0,-1.5) rectangle (1.5,0);
+		\draw[white, line width=2.4pt] (0,-1.5) -- (0,1.5) (-1.5,0) -- (1.5,0);
+		\filldraw[fill=GovDeep, draw=white, line width=2pt] (0,0.75) circle (0.3);
+		\filldraw[fill=GovBlue, draw=white, line width=2pt] (0.75,0) circle (0.3);
+		\filldraw[fill=GovSilver, draw=white, line width=2pt] (0,-0.75) circle (0.3);
+		\filldraw[fill=GovMid!70, draw=white, line width=2pt] (-0.75,0) circle (0.3);
+		\draw[white, line width=2.4pt] (-1.5,-1.5) rectangle (1.5,1.5);
+	\end{scope}
+	% قلب داخل شارة
+	\begin{scope}[shift={(1.55,1.55)}]
+		\GovShadowCircle{0}{0}{0.62}
+		\fill[white] (0,0) circle (0.62);
+		\draw[GovTrack, line width=0.8pt] (0,0) circle (0.62);
+		\fill[GovBlue] (0,-0.33) .. controls (-0.55,0.02) and (-0.38,0.5) .. (0,0.25) .. controls (0.38,0.5) and (0.55,0.02) .. (0,-0.33);
+	\end{scope}
+	\GovStar{-1.95}{1.6}{GovBlue}
+	\GovStar{2.05}{-1.2}{GovSilver}
+}
+% ---------- التعليم الأساسي ----------
+\newcommand{\GovTheme@bas}{%
+	\GovThemeFrame
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.7) -- (2.4,-1.7);
+	\foreach \GovI/\GovC/\GovSh in {0/GovDeep/0,1/GovBlue/0.15,2/GovMid!70/-0.1,3/GovSilver/0.08}{%
+		\begin{scope}[shift={(\GovSh,{-1.7+\GovI*0.5})}]
+			\fill[\GovC, rounded corners=3pt] (-1.95,0) rectangle (1.05,0.48);
+			\fill[white] (0.85,0.07) rectangle (1.05,0.41);
+			\draw[white, line width=1.2pt] (-1.7,0) -- (-1.7,0.48) (-1.5,0) -- (-1.5,0.48);
+	\end{scope}}
+	% كرة أرضية
+	\begin{scope}[shift={(-0.45,0.95)}]
+		\draw[GovSlate, line width=1.4pt] (-0.35,-0.7) -- (0.35,-0.7);
+		\draw[GovSlate, line width=1.4pt] (0,-0.7) -- (0,-0.55);
+		\draw[GovSlate, line width=1.2pt] (-0.62,-0.25) arc (200:340:0.66);
+		\fill[GovBlue] (0,0.05) circle (0.55);
+		\draw[white, line width=0.9pt] (0,0.05) ellipse (0.22 and 0.55) (0,0.05) ellipse (0.55 and 0.2) (-0.55,0.05) -- (0.55,0.05);
+		\fill[GovMid!60] (-0.25,0.3) .. controls (0,0.45) and (0.15,0.2) .. (0.05,0.1) .. controls (-0.1,0.0) and (-0.3,0.12) .. cycle;
+	\end{scope}
+	% قلم
+	\begin{scope}[shift={(1.75,-1.7)}, rotate=78]
+		\fill[GovSilver, rounded corners=2pt] (-0.35,-0.17) rectangle (0.05,0.17);
+		\fill[GovBlue] (0,-0.17) rectangle (2.6,0.17);
+		\draw[white, line width=0.7pt] (0,0) -- (2.6,0);
+		\fill[GovLight] (2.6,-0.17) -- (3.05,0) -- (2.6,0.17) -- cycle;
+		\fill[GovDeep] (2.9,-0.06) -- (3.05,0) -- (2.9,0.06) -- cycle;
+	\end{scope}
+}
+% ---------- الثانوي ----------
+\newcommand{\GovTheme@sec}{%
+	\GovThemeFrame
+	\begin{scope}[shift={(0,0.35)}]
+		\fill[GovDeep!80!black] (-1.15,0.45) -- (-1.15,-0.45) .. controls (-0.6,-0.85) and (0.6,-0.85) .. (1.15,-0.45) -- (1.15,0.45) -- cycle;
+		\fill[GovDeep] (0,1.45) -- (2.05,0.75) -- (0,0.05) -- (-2.05,0.75) -- cycle;
+		\draw[GovBlue, line width=0.8pt] (0,1.3) -- (1.7,0.75) -- (0,0.2) -- (-1.7,0.75) -- cycle;
+		\draw[GovBlue, line width=1.5pt] (0,0.75) -- (1.55,0.5) -- (1.55,-0.35);
+		\fill[GovBlue] (1.45,-0.35) -- (1.65,-0.35) -- (1.75,-0.85) -- (1.35,-0.85) -- cycle;
+		\fill[GovBlue] (0,0.75) circle (0.12);
+	\end{scope}
+	% شهادة ملفوفة
+	\begin{scope}[shift={(-0.3,-1.55)}, rotate=-8]
+		\filldraw[fill=white, draw=GovDeep, line width=1.1pt] (-1.4,-0.28) rectangle (1.4,0.28);
+		\filldraw[fill=GovLight, draw=GovDeep, line width=1.1pt] (-1.4,0) ellipse (0.13 and 0.28);
+		\filldraw[fill=GovLight, draw=GovDeep, line width=1.1pt] (1.4,0) ellipse (0.13 and 0.28);
+		\fill[GovBlue] (0.1,-0.28) rectangle (0.32,0.28);
+		\fill[GovBlue] (0.21,-0.28) -- (0.02,-0.62) -- (0.15,-0.6) -- (0.21,-0.4) -- (0.27,-0.6) -- (0.4,-0.62) -- cycle;
+	\end{scope}
+	\GovStar{-1.9}{1.85}{GovBlue}
+	\GovStar{2.15}{1.7}{GovSilver}
+}
+% ترس: #1 x، #2 y، #3 نصف القطر، #4 عدد الأسنان، #5 اللون، #6 زاوية البداية
+\newcommand{\GovGear}[6]{%
+	\foreach \GovTi in {1,...,#4}{%
+		\fill[#5, rotate around={{#6+\GovTi*360/#4}:(#1,#2)}, rounded corners=1pt] ({#1+#3-0.08},{#2-0.2*#3}) rectangle ({#1+1.3*#3},{#2+0.2*#3});}
+	\fill[#5] (#1,#2) circle (#3);
+	\fill[GovTint] (#1,#2) circle ({0.42*#3});
+	\draw[white, opacity=0.5, line width=1pt] (#1,#2) circle ({0.72*#3});
+}
+% ---------- التعليم المهني ----------
+\newcommand{\GovTheme@voc}{%
+	\GovThemeFrame
+	\GovGear{-0.55}{-0.2}{1.2}{10}{GovDeep}{0}
+	\GovGear{1.15}{1.15}{0.72}{8}{GovBlue}{11}
+	% مفتاح ربط
+	\begin{scope}[shift={(0.55,-1.25)}, rotate=28]
+		\fill[GovMid!75, rounded corners=3pt] (-1.55,-0.17) rectangle (0.95,0.17);
+		\fill[GovMid!75] (1.22,0) circle (0.44);
+		\fill[GovTint] (1.3,-0.15) rectangle (1.75,0.15);
+		\fill[GovMid!75] (-1.6,0) circle (0.3);
+		\fill[GovTint] (-1.6,0) circle (0.13);
+		\draw[white, line width=0.8pt] (-1.1,0) -- (0.6,0);
+	\end{scope}
+	% برغي
+	\begin{scope}[shift={(-1.75,1.35)}]
+		\fill[GovSilver] (-0.3,0) -- (-0.15,0.26) -- (0.15,0.26) -- (0.3,0) -- (0.15,-0.26) -- (-0.15,-0.26) -- cycle;
+		\fill[GovTint] (0,0) circle (0.11);
+	\end{scope}
+	\GovStar{-1.95}{-1.55}{GovSilver}
+	\GovStar{-0.2}{2.05}{GovBlue}
+}
+% ---------- المعاهد ----------
+\newcommand{\GovTheme@inst}{%
+	\GovThemeFrame
+	\draw[GovSlate, line width=1.1pt] (-2.4,-1.75) -- (2.4,-1.75);
+	\fill[GovSilver] (-2.0,-1.75) rectangle (1.6,-1.55);
+	\fill[GovMid!70] (-1.85,-1.55) rectangle (1.45,-1.37);
+	\foreach \GovX in {-1.45,-0.75,-0.05,0.65}{%
+		\fill[GovBlue] (\GovX,-1.37) rectangle ({\GovX+0.4},0.15);
+		\fill[GovBlue!70!white] ({\GovX-0.07},0.15) rectangle ({\GovX+0.47},0.3);
+		\draw[white, line width=0.6pt] ({\GovX+0.2},-1.25) -- ({\GovX+0.2},0.05);}
+	\fill[GovDeep] (-1.85,0.3) rectangle (1.45,0.62);
+	\fill[GovDeep] (-2.0,0.62) -- (-0.2,1.55) -- (1.6,0.62) -- cycle;
+	\fill[GovTint] (-0.2,0.98) circle (0.2);
+	\fill[GovDeep] (-0.2,0.98) circle (0.08);
+	\begin{scope}[shift={(1.75,1.45)}]
+		\foreach \GovA in {0,60,120}{\draw[GovBlue, line width=1.1pt, rotate=\GovA] (0,0) ellipse (0.55 and 0.2);}
+		\fill[GovDeep] (0,0) circle (0.09);
+	\end{scope}
+	\begin{scope}[shift={(2.0,-1.0)}]
+		\fill[GovMid!75, rounded corners=2pt] (-0.42,-0.55) rectangle (0.42,0.4);
+		\fill[white] (-0.3,-0.55) rectangle (0.42,-0.43);
+		\draw[white, line width=0.8pt] (-0.2,0.15) -- (0.25,0.15) (-0.2,-0.05) -- (0.15,-0.05);
+	\end{scope}
+	\GovStar{-1.95}{1.6}{GovBlue}
+}
+% ---------- إحصاءات عامة ----------
+\newcommand{\GovTheme@sum}{%
+	\GovThemeFrame
+	\begin{scope}
+		\clip (0,0) circle (2.75);
+		\foreach \GovG in {-1.0,-0.2,0.6,1.4}{\draw[GovTrack, dashed, line width=0.6pt] (-3,\GovG) -- (3,\GovG);}
+	\end{scope}
+	\foreach \GovH/\GovX/\GovC in {1.6/1.6/GovSilver,2.3/0.8/GovMid!70,1.9/0/GovBlue,2.9/-0.8/GovMid!70,3.3/-1.6/GovDeep}{%
+		\fill[\GovC, rounded corners=3pt] ({\GovX-0.3},-1.8) rectangle ({\GovX+0.3},{-1.8+\GovH});}
+	\draw[GovSlate, line width=1.1pt] (-2.2,-1.8) -- (2.2,-1.8);
+	% عدسة مكبرة
+	\draw[GovDeep, line width=7pt, line cap=round] ($(0.55,0.45)+(-45:1.05)$) -- ($(0.55,0.45)+(-45:1.95)$);
+	\fill[white, opacity=0.55] (0.55,0.45) circle (1.0);
+	\draw[GovDeep, line width=3.5pt] (0.55,0.45) circle (1.0);
+	\draw[GovBlue, line width=1.6pt, line join=round, line cap=round] (1.2,0.2) -- (0.85,0.55) -- (0.5,0.35) -- (0.15,0.85);
+	\draw[white, line width=2pt, line cap=round] (0.0,0.95) arc (150:115:0.8);
+}
+\makeatother
+
 % ---------- الغلاف ----------
+\makeatletter
 \newcommand{\GovChapterBody}[1]{%
 	\xdef\GovChLabel{\thechapter}%
 	\gdef\GovChTitle{#1}%
 	\global\GovTintfalse   % إخفاء خلفية الرأس والتذييل لهذه الصفحة فقط
-	% عدّ جداول الفصل وعناوين أقسامها
-	\setcounter{GovIdx}{0}\setcounter{GovSecN}{0}%
-	\let\GovTabItem\GovTabItemCount
-	\let\GovTabSec\GovTabSecCount
-	\GovTabsList
-	\xdef\GovN{\number\value{GovIdx}}%
-	\setcounter{GovIdx}{0}\setcounter{GovPgCur}{0}\setcounter{GovPgMax}{0}%
 	\newgeometry{margin=0pt,nohead,nofoot}%
 	\thispagestyle{empty}%
-	\noindent
-	\begin{tikzpicture}[x=1cm, y=1cm]
-		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
-		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
-		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
-		\let\GCHfull\GCH   % حافة الورقة العليا
-		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % [جديد] المحتوى يبدأ تحت هامش التجليد
-		% ================= المحتوى (يمين) =================
-		% شارة رقم الفصل
-		\fill[GovDeep] (25.3,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
-		\fill[GovBlue] (27.5,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
-		\node[text=white, font=\fontsize{46}{50}\selectfont\bfseries, inner sep=0pt] at (26.4,{\GCH-3.4}) {\GovHindi{\arabic{chapter}}};
-		% [معدّل] اسم الفصل ملاصق لشارة الرقم بمسافة \GovChNumGap فقط (بلا فراغات زائدة حول النص)
-		\node[anchor=east, text=GovDeep, font=\fontsize{46}{54}\selectfont\bfseries, inner sep=0pt] at ({25.3-\GovChNumGap},{\GCH-3.4}) {\RL{\ignorespaces\chaptername\ \GovChLabel\unskip}};
-		% عنوان الفصل
-		\node[anchor=north east, text=GovBlue, font=\fontsize{30}{40}\selectfont\bfseries, inner sep=0pt, text width=25.7cm, align=right](GCT) at (27.7,{\GCH-5.15}){\RL{\GovChTitle}};
-		% جداول الفصل
-		\ifnum\GovN>0
-		\node[anchor=north east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at ([yshift=-0.7cm]GCT.south east){\RL{جداول الفصل}};
-		\draw[GovSilver, line width=0.7pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-25.7,0);
-		\draw[GovBlue, line width=2.2pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-2.4,0);
-		\coordinate (GovLT) at ([yshift=-0.55cm]GovLbl.south east);
-		% عدد الأسطر التي تتسع لها صفحة الغلاف (CapA) وكل صفحة تكملة (CapB)
-		\path (GovLT); \pgfgetlastxy{\GovLx}{\GovLy}%
-		\pgfmathtruncatemacro{\GovTmpCap}{max(0,floor((\GovLy/28.45274-2.15)/\GovRowH))}%
-		\xdef\GovCapA{\GovTmpCap}%
-		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-\GovContTop-2.15)/\GovRowH))}%
-		\xdef\GovCapB{\GovTmpCap}%
-		\let\GovTabItem\GovTabItemDraw
-		\let\GovTabSec\GovTabSecDraw
-		\GovTabsList
-		\fi
-		\GovCoverFoot
-	\end{tikzpicture}%
-	% صفحات التكملة إن لم تتسع صفحة الغلاف لكل الجداول
-	\ifnum\GovN>0
-	\let\GovTabItem\GovTabItemDraw
-	\let\GovTabSec\GovTabSecDraw
-	\loop\ifnum\value{GovPgCur}<\value{GovPgMax}%
-	\stepcounter{GovPgCur}%
-	\setcounter{GovIdx}{0}%
-	\clearpage
-	\thispagestyle{empty}%
-	\noindent
-	\begin{tikzpicture}[x=1cm, y=1cm]
-		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
-		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
-		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
-		\let\GCHfull\GCH   % حافة الورقة العليا
-		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % [جديد] المحتوى يبدأ تحت هامش التجليد
-		\fill[GovDeep] (27.5,{\GCH-1.95}) rectangle (27.7,{\GCH-1.05});
-		\node[anchor=east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at (27.3,{\GCH-1.5}){\RL{\chaptername\ \GovChLabel\ \textbullet\ جداول الفصل (تابع)}};
-		\draw[GovSilver, line width=0.7pt] (27.7,{\GCH-2.15}) -- ++(-25.7,0);
-		\draw[GovBlue, line width=2.2pt] (27.7,{\GCH-2.15}) -- ++(-2.4,0);
-		\coordinate (GovLT) at (27.7,{\GCH-\GovContTop});
-		\GovTabsList
-		\GovCoverFoot
-	\end{tikzpicture}%
-	\repeat
+	\setcounter{GovChSecN}{0}%
+	\begingroup\let\GovChSecItem\GovChSecCount\GovChSecsList\endgroup
+	\edef\GovChSecStyleX{\GovChSecStyle}%
+	% اختيار الرسمة الرئيسية
+	\edef\GovTmpAuto{auto}\edef\GovTmpA{\GovChArtStyle}%
+	\ifx\GovTmpA\GovTmpAuto
+	\edef\GovArtN{\number\numexpr\value{chapter}-1-4*((\value{chapter}-1)/4)\relax}%
+	\ifnum\GovArtN<0 \edef\GovArtN{\number\numexpr\GovArtN+4\relax}\fi
+	\else
+	\edef\GovArtN{\number\numexpr\GovChArtStyle-1\relax}%
 	\fi
+	\noindent
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
+		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
+		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		\let\GCHfull\GCH   % حافة الورقة العليا
+		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % المحتوى يبدأ تحت هامش التجليد
+		\pgfmathsetmacro{\GovL}{\GovChContentL}
+		\pgfmathsetmacro{\GovR}{\GCW-2.0}
+		\pgfmathsetmacro{\GovW}{\GovR-\GovL}
+		\ifGovChArt
+		% ================= الرسوم الإحصائية (بلا أرقام) =================
+		% خلفية منحنية فاتحة توحّد الجهة اليسرى
+		\fill[GovTint] (0,\GCHfull) -- (11.4,\GCHfull) .. controls (13.6,15.5) and (10.2,10.5) .. (12.2,6.6) .. controls (13.0,5.0) and (7.0,4.6) .. (0,6.0) -- cycle;
+		\draw[GovLight, line width=1.2pt] (11.4,\GCHfull) .. controls (13.6,15.5) and (10.2,10.5) .. (12.2,6.6);
+		% شبكة نقاط خفيفة
+		\foreach \GovGx in {0,...,13}{\foreach \GovGy in {0,...,7}{%
+				\fill[GovTrack] ({0.9+\GovGx*0.42},{\GCH-0.6-\GovGy*0.42}) circle (0.035);}}
+		% ---- الأساس: أعمدة متلاشية نحو الأعلى + خط اتجاه صاعد مع اتجاه القراءة ----
+		\foreach \GovH [count=\GovC] in {3.4,3.6,3.0,3.3,2.7,2.9,2.4,2.6,2.2,2.3,1.9,2.1,1.7,1.8,1.5,1.6,1.3,1.4,1.2,1.25,1.0,1.1,0.95}{%
+			\shade[top color=white, bottom color=GovLight] ({(\GovC-1)*1.24+1.4},0.45) rectangle ({(\GovC-1)*1.24+2.25},{0.45+\GovH});}
+		\fill[GovBlue, opacity=0.08] plot[smooth, tension=0.6] coordinates {(\GCW,1.5) (27,1.9) (24.5,1.7) (22,2.3) (19.5,2.1) (17,2.7) (14.5,2.5) (12,3.3) (9.5,3.05) (7,3.9) (4.5,3.65) (1.6,4.7)} -- (1.6,0.45) -- (\GCW,0.45) -- cycle;
+		\draw[GovBlue, opacity=0.75, line width=1.6pt, -{Stealth[length=10pt,width=8pt]}] plot[smooth, tension=0.6] coordinates {(\GCW,1.5) (27,1.9) (24.5,1.7) (22,2.3) (19.5,2.1) (17,2.7) (14.5,2.5) (12,3.3) (9.5,3.05) (7,3.9) (4.5,3.65) (1.6,4.7)};
+		\foreach \GovP in {(27,1.9),(22,2.3),(17,2.7),(12,3.3),(7,3.9)}{%
+			\filldraw[fill=white, draw=GovDeep, line width=1.1pt] \GovP circle (0.1);}
+		\fill[GovBlue] (0,0.37) rectangle (\GCW,0.45);
+		\fill[GovDeep] (0,0) rectangle (\GCW,0.3);
+		% ---- الرسمة الرئيسية مع مدار وأسهم دوران ----
+		\begin{scope}[shift={(5.6,11.6)}]
+			\draw[GovSilver, dashed, line width=0.8pt] (0,0) circle (3.75);
+			\fill[GovBlue] (35:3.75) circle (0.16);
+			\fill[GovDeep] (215:3.75) circle (0.11);
+			\fill[GovMid] (-60:3.75) circle (0.08);
+			\draw[GovBlue, line width=1.6pt, -{Stealth[length=8pt]}] (105:4.25) arc (105:160:4.25);
+			\draw[GovMid, line width=1.6pt, -{Stealth[length=8pt]}] (-75:4.25) arc (-75:-20:4.25);
+			\ifx\GovChImg\@empty
+			\ifcsname GovTheme@\GovChThemeX\endcsname
+			\csname GovTheme@\GovChThemeX\endcsname   % رسمة خاصة بنوع الفصل
+			\else
+			\ifcase\GovArtN\GovArtDonut\or\GovArtBars\or\GovArtCurves\or\GovArtRadial\fi
+			\fi
+			\else
+			\GovArtImage
+			\fi
+		\end{scope}
+		% ---- بطاقة لوحة بيانات: مخطط خطي ----
+		\begin{scope}[shift={(7.6,{\GCH-4.3})}]
+			\GovShadowRect{0}{0}{4.2}{2.7}{4pt}
+			\filldraw[fill=white, draw=GovTrack, line width=0.6pt, rounded corners=4pt] (0,0) rectangle (4.2,2.7);
+			\begin{scope}\clip[rounded corners=4pt] (0,0) rectangle (4.2,2.7);\fill[GovDeep] (0,2.6) rectangle (4.2,2.7);\end{scope}
+			\draw[GovSilver, line width=2.2pt, line cap=round] (3.85,2.25) -- (2.6,2.25);
+			\draw[GovTrack, line width=2.2pt, line cap=round] (3.85,1.92) -- (3.1,1.92);
+			\fill[GovBlue, opacity=0.15] (0.35,0.35) -- (0.9,0.8) -- (1.5,0.65) -- (2.1,1.25) -- (2.7,1.05) -- (3.3,1.6) -- (3.85,1.45) -- (3.85,0.35) -- cycle;
+			\draw[GovBlue, line width=1.3pt, line join=round] (0.35,0.35) -- (0.9,0.8) -- (1.5,0.65) -- (2.1,1.25) -- (2.7,1.05) -- (3.3,1.6) -- (3.85,1.45);
+			\foreach \GovP in {(0.9,0.8),(2.1,1.25),(3.3,1.6)}{\filldraw[fill=white, draw=GovDeep, line width=0.9pt] \GovP circle (0.075);}
+			\draw[GovSilver, line width=0.6pt] (0.3,0.3) -- (3.9,0.3);
+		\end{scope}
+		% ---- بطاقة لوحة بيانات: أشرطة أفقية ----
+		\begin{scope}[shift={(1.0,6.55)}]
+			\GovShadowRect{0}{0}{4.2}{2.2}{4pt}
+			\filldraw[fill=white, draw=GovTrack, line width=0.6pt, rounded corners=4pt] (0,0) rectangle (4.2,2.2);
+			\begin{scope}\clip[rounded corners=4pt] (0,0) rectangle (4.2,2.2);\fill[GovBlue] (0,0) rectangle (0.1,2.2);\end{scope}
+			\foreach \GovLen/\GovCol [count=\GovC] in {3.0/GovDeep,2.2/GovBlue,1.5/GovMid!70}{%
+				\fill[GovSilver] (0.45,{2.2-\GovC*0.55}) circle (0.08);
+				\fill[GovLight, rounded corners=1.5pt] (0.75,{2.2-\GovC*0.55-0.09}) rectangle (3.85,{2.2-\GovC*0.55+0.09});
+				\fill[\GovCol, rounded corners=1.5pt] (0.75,{2.2-\GovC*0.55-0.09}) rectangle ({0.75+\GovLen},{2.2-\GovC*0.55+0.09});}
+		\end{scope}
+		% ---- فقاعات (مخطط انتشار) ----
+		\fill[GovBlue, opacity=0.18] (10.4,8.4) circle (0.6);
+		\fill[GovDeep, opacity=0.25] (11.3,9.6) circle (0.28);
+		\fill[GovBlue, opacity=0.12] (11.0,7.1) circle (0.8);
+		\fill[GovMid, opacity=0.3] (9.6,9.5) circle (0.18);
+		\fill[GovBlue, opacity=0.22] (1.3,9.9) circle (0.35);
+		\fill[GovDeep, opacity=0.18] (1.9,14.3) circle (0.22);
+		\fill[GovBlue, opacity=0.15] (11.2,12.9) circle (0.4);
+		\fi
+		% ================= النص (يمين) =================
+		% ---- الترويسة الرسمية مع الشعار ----
+		\pgfmathsetmacro{\GovHy}{\GCH-0.45-0.5*\GovChLogoH/1cm}
+		\IfFileExists{\GovLogoFile}{%
+			\node[anchor=north east, inner sep=0pt](GovCL) at (\GovR,{\GCH-0.45}) {\includegraphics[height=\GovChLogoH]{\GovLogoFile}};
+			\draw[GovSilver, line width=0.8pt] ([xshift=-0.45cm,yshift=-0.1cm]GovCL.north west) -- ([xshift=-0.45cm,yshift=0.1cm]GovCL.south west);
+			\coordinate (GovCHx) at ([xshift=-0.9cm]GovCL.west);
+		}{%
+			\coordinate (GovCHx) at (\GovR,\GovHy);
+		}
+		\node[anchor=east, align=center, inner sep=0pt, font=\bfseries](GovCH) at (GovCHx) {%
+			\fontsize{10}{13}\selectfont\color{GovGray}\RL{جمهورية العراق\ \textbullet\ وزارة التربية}\\[1pt]
+			\fontsize{13}{16}\selectfont\color{GovDeep}\RL{المديرية العامة للتربية في محافظة النجف الاشرف}\\[1pt]
+			\fontsize{10}{13}\selectfont\color{GovBlue}\RL{قسم التخطيط التربوي\ \textbullet\ شعبة الاحصاء}};
+		\draw[GovTrack, line width=0.7pt] (\GovL,{\GCH-2.95}) -- (\GovR,{\GCH-2.95});
+		% ---- السطر التمهيدي ----
+		\pgfmathsetmacro{\GovNameY}{\GCH-3.75}
+		\edef\GovTmpK{\GovChKicker}%
+		\ifx\GovTmpK\@empty\else
+		\node[anchor=north east, text=GovBlue, font=\large\bfseries, inner sep=0pt](GovKk) at ({\GovR-0.6},{\GCH-3.4}) {\RL{\GovChKicker}};
+		\draw[GovBlue, line width=1.4pt] ([xshift=-0.3cm]GovKk.west) -- ++(-1.2,0);
+		\fill[GovBlue] ([xshift=-1.6cm]GovKk.west) circle (0.06);
+		\pgfmathsetmacro{\GovNameY}{\GCH-4.2}
+		\fi
+		% ---- اسم الفصل بلونين ----
+		\node[anchor=north east, font=\fontsize{46}{54}\selectfont\bfseries, inner sep=0pt](GovCN) at ({\GovR-0.6},\GovNameY) {\RL{{\color{GovChWordColor}\chaptername}\ {\color{GovChNumColor}\GovChLabel}}};
+		\path ([yshift=-0.35cm]GovCN.south east) coordinate (GovRule);
+		\fill[GovDeep] (GovRule) rectangle ++(-2.2,-0.14);
+		\fill[GovBlue] ([xshift=-2.35cm]GovRule) rectangle ++(-1.2,-0.14);
+		\fill[GovSilver] ([xshift=-3.7cm]GovRule) rectangle ++(-0.6,-0.14);
+		% ---- عنوان الفصل + الوصف ----
+		\pgfmathsetmacro{\GovTitW}{\GovW-0.6}
+		\node[anchor=north east, text=GovBlue, font=\fontsize{23}{31}\selectfont\bfseries, inner sep=0pt, text width=\GovTitW cm, align=right](GCT) at ([yshift=-0.5cm]GovRule) {\RL{\GovChTitle}};
+		\ifx\GovChDesc\@empty
+		\coordinate (GovTxtEnd) at (GCT.south east);
+		\else
+		\node[anchor=north east, text=GovGray, font=\large, inner sep=0pt, text width=\GovTitW cm, align=right](GovDs) at ([yshift=-0.4cm]GCT.south east) {\RL{\GovChDesc}};
+		\coordinate (GovTxtEnd) at (GovDs.south east);
+		\fi
+		% شريط عمودي بطول النص
+		\path (GovCN.north); \pgfgetlastxy{\GovAx}{\GovAy}%
+		\path (GovTxtEnd); \pgfgetlastxy{\GovBx}{\GovBy}%
+		\pgfmathsetmacro{\GovTopY}{\GovAy/28.45274+0.1}
+		\pgfmathsetmacro{\GovBotY}{\GovBy/28.45274-0.1}
+		\fill[GovBlue] ({\GovR-0.22},\GovTopY) rectangle (\GovR,\GovBotY);
+		\fill[GovDeep] ({\GovR-0.22},\GovTopY) rectangle (\GovR,{\GovTopY-1.3});
+		\pgfmathsetmacro{\GovY}{\GovBotY-0.55}
+		% ---- محاور الفصل ----
+		\ifGovChSecs\ifnum\value{GovChSecN}>0
+		\ifx\GovChSecStyleX\GovStyleTiles
+		\def\GovChRowH{1.08}\def\GovChColGap{0.35}\def\GovChPad{0.0}%
+		\else
+		\def\GovChRowH{0.84}\def\GovChColGap{0.6}\def\GovChPad{0.6}%
+		\fi
+		\pgfmathsetmacro{\GovListTop}{\GovY-1.2}
+		\pgfmathtruncatemacro{\GovMaxRows}{max(1,floor((\GovListTop-0.3-3.3)/\GovChRowH))}%
+		\pgfmathsetmacro{\GovInW}{\GovW-2*\GovChPad}%
+		\ifnum\value{GovChSecN}>\GovMaxRows\relax
+		\pgfmathtruncatemacro{\GovChRows}{min(\GovMaxRows,ceil(\value{GovChSecN}/2))}%
+		\pgfmathsetmacro{\GovChColW}{(\GovInW-\GovChColGap)/2}%
+		\def\GovChSecFont{\normalsize\bfseries}%
+		\def\GovChNCol{2}%
+		\else
+		\edef\GovChRows{\number\value{GovChSecN}}%
+		\pgfmathsetmacro{\GovChColW}{\GovInW}%
+		\def\GovChNCol{1}%
+		\fi
+		\pgfmathtruncatemacro{\GovChCap}{\GovChNCol*\GovChRows}%
+		\pgfmathsetmacro{\GovCardB}{\GovListTop-\GovChRows*\GovChRowH-0.3}
+		\ifx\GovChSecStyleX\GovStyleTiles\else
+		% بطاقة خلفية مع ظل
+		\GovShadowRect{\GovL}{\GovCardB}{\GovR}{\GovY}{6pt}
+		\fill[GovTint, rounded corners=6pt] (\GovL,\GovCardB) rectangle (\GovR,\GovY);
+		\begin{scope}
+			\clip[rounded corners=6pt] (\GovL,\GovCardB) rectangle (\GovR,\GovY);
+			\fill[GovDeep] ({\GovR-0.22},\GovCardB) rectangle (\GovR,\GovY);
+		\end{scope}
+		\fi
+		% عنوان المحاور مع رمز قائمة
+		\begin{scope}[shift={({\GovR-0.85},{\GovY-0.6})}]
+			\fill[GovBlue, rounded corners=3pt] (-0.3,-0.3) rectangle (0.3,0.3);
+			\foreach \GovQ in {-0.13,0,0.13}{\draw[white, line width=1.1pt, line cap=round] (-0.16,\GovQ) -- (0.16,\GovQ);}
+		\end{scope}
+		\node[anchor=east, text=GovDeep, font=\Large\bfseries, inner sep=0pt] at ({\GovR-1.4},{\GovY-0.6}) {\RL{محاور الفصل}};
+		\draw[GovSilver, line width=0.6pt] ({\GovR-0.5},{\GovY-1.05}) -- ({\GovL+0.4},{\GovY-1.05});
+		\coordinate (GovLT) at ({\GovR-\GovChPad},\GovListTop);
+		% خطوط المسار الزمني (لكل عمود)
+		\ifx\GovChSecStyleX\GovStyleTiles\else
+		\pgfmathtruncatemacro{\GovShown}{min(\GovChCap,\value{GovChSecN})}%
+		\foreach \GovCc in {1,...,\GovChNCol}{%
+			\pgfmathtruncatemacro{\GovInCol}{max(0,min(\GovChRows,\GovShown-(\GovCc-1)*\GovChRows))}%
+			\ifnum\GovInCol>1
+			\draw[GovSilver, line width=1.4pt] ([shift={({-(\GovCc-1)*(\GovChColW+\GovChColGap)-0.3},{-0.5*\GovChRowH})}]GovLT) -- ++(0,{-(\GovInCol-1)*\GovChRowH});
+			\fi}
+		\fi
+		\setcounter{GovIdx}{0}%
+		\let\GovChSecItem\GovChSecDraw
+		\GovChSecsList
+		\fi\fi
+	\end{tikzpicture}%
 	\restoregeometry
 	\global\GovTinttrue%
+	\gdef\GovChDesc{}\gdef\GovChImg{}%
 }
+\makeatother
 \newcommand{\GovSecsList}{\ifcsname GovSecs@\number\value{chapter}\endcsname\csname GovSecs@\number\value{chapter}\endcsname\fi}
 
 % الطريقة الأولى: أمر مستقل (يزيد عدّاد الفصل ويضيفه للفهرس)
-\newcommand{\GovChapterPage}[1]{%
+% [معدّل] \GovChapterPage[وصف اختياري][صورة اختيارية]{عنوان الفصل}
+% [معدّل] \GovChapterPage<نوع الرسمة>[وصف][صورة]{العنوان} — الثلاثة الأولى اختيارية
+\NewDocumentCommand{\GovChapterPage}{D<>{} O{} O{} m}{%
 	\clearpage
 	\refstepcounter{chapter}%
 	\gdef\CurrentSection{}\gdef\CurrentSubsection{}%   % [جديد] تصفير القسم السابق حتى لا يبقى «الوقف الشيعي» في الفصول التالية
-	\markright{\chaptername\ \thechapter\ - #1}%        % [جديد] علامة الرأس = الفصل وعنوانه فقط (لا تتغير بالأقسام)
-	\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
-	\GovTocWriteCh{#1}%   % [جديد] تسجيل الفصل لقائمة المحتويات المصممة
-	\GovChapterBody{#1}%
+	\markright{\chaptername\ \thechapter\ - #4}%        % [جديد] علامة الرأس = الفصل وعنوانه فقط (لا تتغير بالأقسام)
+	\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#4}%
+	\GovTocWriteCh{#4}%   % [جديد] تسجيل الفصل لقائمة المحتويات المصممة
+	\ifx\relax#1\relax
+	\ifGovChAutoTheme\GovDetectTheme{#4}\else\gdef\GovChThemeX{}\fi
+	\else\gdef\GovChThemeX{#1}\fi
+	\gdef\GovChDesc{#2}%
+	\gdef\GovChImg{}%
+	\ifx\relax#3\relax\else\IfFileExists{#3}{\gdef\GovChImg{#3}}{}\fi
+	\GovChapterBody{#4}%
 }
 
 %==================================================
@@ -911,6 +1519,16 @@
 	\fi
 	\fi
 }
+% [معدّل] رأس قائمة المحتويات: تدرّج لوني فقط من ألوان خلفية الغلاف (بلا أشكال)
+% الألوان من اليسار إلى اليمين (غيّرها كما تشاء)
+\colorlet{GovBandL}{GovLight!55!GovTrack}   % أزرق رمادي فاتح (لون أعمدة الغلاف)
+\colorlet{GovBandM}{GovLight}               % أزرق فاتح
+\colorlet{GovBandR}{GovTint}                % أبيض مزرق (جهة العنوان)
+% يرسم الشريط من الارتفاع #1 حتى حافة الورقة العليا
+\newcommand{\GovTocBand}[1]{%
+	\pgfmathsetmacro{\GovBandY}{#1}%
+	\shade[left color=GovBandL, middle color=GovBandM, right color=GovBandR] (0,\GovBandY) rectangle (\GCW,\GCHfull);
+}
 % صفحة واحدة من القائمة (الصفحة الأولى بترويسة كبيرة، والبقية بترويسة «تابع»)
 \newcommand{\GovTocOnePage}{%
 	\setcounter{GovIdx}{0}%
@@ -928,19 +1546,20 @@
 		\ifnum\value{GovPgCur}=0
 		% ترويسة كبيرة
 		% [معدّل] خلفية متدرجة من ألوان الجدول: كحلي (جهة العنوان) ← أزرق متوسط ← أزرق
-		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-2.0}) rectangle (\GCW,\GCHfull);   % [معدّل] متصلة حتى حافة الورقة
+		\GovTocBand{\GCH-2.0}   % [معدّل] بتصميم خلفية الغلاف بدل التدرج
 		\fill[GovBlue] (0,{\GCH-2.0}) rectangle (\GCW,{\GCH-2.25});
-		\fill[GovMid] ({\GovTocR-3.2},{\GCH-2.0}) rectangle (\GovTocR,{\GCH-2.25});
-		\node[anchor=east, text=white, font=\fontsize{36}{42}\selectfont\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-1.0}) {\RL{\contentsname}};
+		\fill[GovDeep] ({\GovTocR-3.2},{\GCH-2.0}) rectangle (\GovTocR,{\GCH-2.25});
+		\node[anchor=east, text=GovDeep, font=\fontsize{36}{42}\selectfont\bfseries, inner sep=0pt](GovTocT) at (\GovTocR,{\GCH-0.95}) {\RL{\contentsname}};
 		\coordinate (GovLT) at (\GovTocR,{\GCH-2.85});
 		% عدد الأسطر في الصفحة الأولى وفي صفحات التكملة
 		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-2.85-1.3)/\GovRowH))}\xdef\GovCapA{\GovTmpCap}%
 		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-2.5-1.3)/\GovRowH))}\xdef\GovCapB{\GovTmpCap}%
 		\else
 		% ترويسة صفحات التكملة
-		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-1.6}) rectangle (\GCW,\GCHfull);
+		\GovTocBand{\GCH-1.6}
 		\fill[GovBlue] (0,{\GCH-1.6}) rectangle (\GCW,{\GCH-1.8});
-		\node[anchor=east, text=white, font=\LARGE\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-0.8}) {\RL{\contentsname\ (تابع)}};
+		\fill[GovDeep] ({\GovTocR-3.2},{\GCH-1.6}) rectangle (\GovTocR,{\GCH-1.8});
+		\node[anchor=east, text=GovDeep, font=\LARGE\bfseries, inner sep=0pt](GovTocT) at (\GovTocR,{\GCH-0.8}) {\RL{\contentsname\ (تابع)}};
 		\coordinate (GovLT) at (\GovTocR,{\GCH-2.5});
 		\fi
 		\GovTocList
