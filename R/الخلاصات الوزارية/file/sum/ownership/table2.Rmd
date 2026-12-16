@@ -234,7 +234,7 @@ c1610 <- c1310 + c1410 + c1510
 \centering
 \Large
 \setlength{\tabcolsep}{11pt}
-\caption{توزيع المؤسسات التعليمية حسب التصنيف والعائدية والجنس في محافظة النجف الأشرف}
+%\caption{توزيع المؤسسات التعليمية حسب التصنيف والعائدية والجنس في محافظة النجف الأشرف}
 \begin{tabular}{
 >{\columncolor[HTML]{E7EFF7}}r ccc
 >{\columncolor[HTML]{E7EFF7}}c ccc

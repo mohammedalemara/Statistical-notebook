@@ -659,7 +659,8 @@
 	\let\GovTocOrig\tableofcontents
 	\let\GovLotOrig\listoftables
 	\let\GovLofOrig\listoffigures
-	\renewcommand{\tableofcontents}{\GovBare{\GovTocOrig}}%
+	% [معدّل] قائمة المحتويات بالتصميم الجديد (للعودة إلى القائمة القديمة: \GovBare{\GovTocOrig})
+	\renewcommand{\tableofcontents}{\GovTocPage}%
 	\renewcommand{\listoftables}{\GovBare{\GovLotOrig}}%
 	\renewcommand{\listoffigures}{\GovBare{\GovLofOrig}}%
 }
@@ -818,4 +819,232 @@
 	{\Huge\color{GovGray}صَدَقَ اللهُ العَلِيُّ العَظيمُ\par}%
 	\vspace{4pt}%
 	{\Large\color{GovGray}#2\par}%
+}
+
+%==================================================
+% [جديد] قائمة المحتويات المصممة (بألوان جداول المستند)
+% - رأس متدرج (كحلي ← أزرق) + صف لكل فصل بخلية كحلية للاسم + أقسام بشارات + أقسام فرعية مُزاحة
+% - كل سطر رابط قابل للنقر، وما لا يتسع يكمل في صفحات «(تابع)»
+% - تُقرأ تلقائياً من مدخلات قائمة المحتويات (\addcontentsline) عبر ملف aux: تحتاج ترجمتين متتاليتين
+%==================================================
+% ---------- الألوان (من جداول المستند) ----------
+\definecolor{GovMid}{HTML}{1A659A}     % أزرق متوسط: أعمدة «إجمالي»
+\definecolor{GovCell}{HTML}{C3CED7}    % خلايا الإجمالي الفرعي
+\colorlet{GovTocChBg}{GovTrack}        % خلفية صف الفصل (D5DFE9)؛ للأفتح: GovLight
+\colorlet{GovTocGradL}{GovBlue}        % تدرج رأس القائمة: اليسار
+\colorlet{GovTocGradM}{GovMid}         % الوسط
+\colorlet{GovTocGradR}{GovDeep}        % اليمين (جهة العنوان)
+% ---------- المقاسات والخطوط ----------
+\newlength{\GovTocSideMargin}
+\setlength{\GovTocSideMargin}{2cm}     % هامش اليمين واليسار (مثل واجهة الفصل)
+\newcommand{\GovTocRowH}{0.9}          % ارتفاع السطر (سم)
+\newcommand{\GovTocChNumFont}{\Large\bfseries}     % «الفصل الأول» في صف الفصل
+\newcommand{\GovTocSecNumFont}{\Large\bfseries}    % رقم القسم داخل الشارة
+\newcommand{\GovTocSubNumFont}{\Large\bfseries}    % رقم القسم الفرعي
+\newcommand{\GovTocPageFont}{\GovTocChNumFont}     % أرقام الصفحات (بحجم خط الفصول)
+\newcommand{\GovTocChTitleFont}{\Large\bfseries}   % عنوان الفصل
+\newcommand{\GovTocSecTitleFont}{\Large\bfseries}  % عنوان القسم
+\newcommand{\GovTocSubTitleFont}{\Large\bfseries}  % عنوان القسم الفرعي
+\newcommand{\GovTocChLabelPad}{0.35cm}             % المسافة داخل مربع «الفصل ...» من كل جهة
+\newif\ifGovTocSubs                    % إظهار الأقسام الفرعية: \GovTocSubsfalse لإخفائها
+\GovTocSubstrue
+% طريقة كتابة الأرقام: \RL مثل تسميات الجداول (إن ظهرت مقلوبة غيّرها إلى \LR)
+\newcommand{\GovTocNumFmt}[1]{\RL{\GovHindi{#1}}}
+
+% ---------- جمع المدخلات: كل \addcontentsline{toc} للفصل/القسم/القسم الفرعي يُسجَّل في aux ----------
+\newcommand{\GovTocList}{}
+\newcommand{\GovTocAddE}[4]{\gappto\GovTocList{\GovTocE{#1}{#2}{#3}{#4}}}
+\newcommand{\GovTocE}[4]{\ifcsname GovTocE#1\endcsname\csname GovTocE#1\endcsname{#2}{#3}{#4}\fi}
+\makeatletter
+\newcommand{\GovTocWriteE}[3]{% #1 المستوى (c/s/u)، #2 المدخل، #3 المرساة
+	\protected@write\@auxout{}{\string\GovTocAddE{#1}{#2}{\thepage}{#3}}}
+\let\GovTocOldACL\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+	\GovTocOldACL{#1}{#2}{#3}%
+	\edef\GovTocTmpA{#1}\def\GovTocTmpB{toc}%
+	\ifx\GovTocTmpA\GovTocTmpB
+	\edef\GovTocTmpL{#2}%
+	\edef\GovTocHref{\ifdefined\@currentHref\@currentHref\fi}%
+	\def\GovTocTmpB{chapter}\ifx\GovTocTmpL\GovTocTmpB\GovTocWriteE{c}{#3}{\GovTocHref}\fi
+	\def\GovTocTmpB{section}\ifx\GovTocTmpL\GovTocTmpB\GovTocWriteE{s}{#3}{\GovTocHref}\fi
+	\def\GovTocTmpB{subsection}\ifx\GovTocTmpL\GovTocTmpB\GovTocWriteE{u}{#3}{\GovTocHref}\fi
+	\fi
+}
+\makeatother
+% يفصل المدخل «\numberline{الرقم}العنوان»: \GovTocNum = الرقم (فارغ إن لم يكن مرقّماً)
+\newcommand{\GovTocSplit}[1]{%
+	\gdef\GovTocNum{}%
+	\setbox0\hbox{\def\numberline##1{\gdef\GovTocNum{##1}}#1}%
+}
+\newcommand{\GovTocTitle}[1]{{\def\numberline##1{}#1}}
+
+% ---------- توزيع الأسطر على الصفحات ----------
+\newcounter{GovTocIdx}
+\newcounter{GovTocPgCur}
+\newcounter{GovTocPgMax}
+\newlength{\GovTocTWl}
+\newlength{\GovTocChLabelWd}
+\newif\ifGovTocDrawIt
+\def\GovTocCapA{1000}\def\GovTocCapB{1000}
+\newcommand{\GovTocSlotToPR}{%
+	\edef\GovTocS{\number\value{GovTocIdx}}%
+	\ifnum\GovTocS<\GovTocCapA\relax
+	\def\GovTocPg{0}\let\GovTocRow\GovTocS\edef\GovTocLastRow{\number\numexpr\GovTocCapA-1\relax}%
+	\else
+	\pgfmathtruncatemacro{\GovTocPg}{1+floor((\GovTocS-\GovTocCapA)/\GovTocCapB)}%
+	\pgfmathtruncatemacro{\GovTocRow}{mod(\GovTocS-\GovTocCapA,\GovTocCapB)}%
+	\edef\GovTocLastRow{\number\numexpr\GovTocCapB-1\relax}%
+	\fi
+}
+% يحجز سطراً (#1=1 لصف فصل: لا يُترك وحده في آخر الصفحة)
+\newcommand{\GovTocTake}[1]{%
+	\GovTocSlotToPR
+	\ifnum#1=1 \ifnum\GovTocRow=\GovTocLastRow\relax \stepcounter{GovTocIdx}\GovTocSlotToPR\fi\fi
+	\stepcounter{GovTocIdx}%
+	\ifnum\GovTocPg>\value{GovTocPgMax}\setcounter{GovTocPgMax}{\GovTocPg}\fi
+	\ifnum\GovTocPg=\value{GovTocPgCur}\GovTocDrawIttrue\else\GovTocDrawItfalse\fi
+	\pgfmathsetmacro{\GovTocYoff}{(\GovTocRow+0.5)*\GovTocRowH}%
+	\pgfmathsetmacro{\GovTocHalf}{0.40*\GovTocRowH}%
+}
+% رابط يغطي السطر كاملاً (XeTeX يحتاج \XeTeXLinkBox لجعل المساحة قابلة للنقر)
+\newcommand{\GovTocLinkBox}[1]{\ifdefined\XeTeXLinkBox\XeTeXLinkBox{#1}\else#1\fi}
+\newcommand{\GovTocRowLink}[1]{%
+	\ifdefined\hyperlink\ifx\relax#1\relax\else
+	\node[inner sep=0pt, anchor=east] at (0,0) {\hypersetup{pdfborder={0 0 0}}\hyperlink{#1}{\GovTocLinkBox{\rule[-\GovTocHalf cm]{0pt}{2\dimexpr\GovTocHalf cm\relax}\hspace*{\GovTocW cm}}}};%
+	\fi\fi
+}
+
+% ---------- رسم الأسطر ----------
+% صف الفصل: خلفية رمادية مزرقة + خلية كحلية «الفصل ...» بعرض موحّد + خلية رقم الصفحة
+\newcommand{\GovTocDrawC}[3]{%
+	\GovTocSplit{#1}%
+	\GovTocTake{1}%
+	\ifGovTocDrawIt
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovTocYoff)}]
+			\fill[GovTocChBg] (-\GovTocW,-\GovTocHalf) rectangle (0,\GovTocHalf);
+			\fill[GovCell] (-\GovTocW,-\GovTocHalf) rectangle ({-\GovTocW+1.4},\GovTocHalf);
+			\fill[GovBlue] (-0.12,-\GovTocHalf) rectangle (0,\GovTocHalf);
+			\ifx\GovTocNum\empty
+			\coordinate (GovTC) at (0,0);
+			\pgfmathsetlength{\GovTocTWl}{(\GovTocW-2.5)*1cm}%
+			\else
+			\node[anchor=east, fill=GovDeep, text=white, font=\GovTocChNumFont, inner sep=0pt, minimum height={2*\GovTocHalf cm}, minimum width=\GovTocChLabelWd, align=center](GovTC) at (-0.12,0) {\RL{\chaptername\ \GovTocNum}};
+			\fill[GovMid] ([xshift=-0.1cm]GovTC.north west) rectangle (GovTC.south west);
+			\pgfmathsetlength{\GovTocTWl}{\GovTocW*1cm-\GovTocChLabelWd-2.5cm}%
+			\fi
+			\node[anchor=east, text=GovDeep, font=\GovTocChTitleFont, inner sep=0pt] at ([xshift=-0.45cm]GovTC.west) {\adjustbox{max width=\GovTocTWl}{\RL{\GovTocTitle{#1}}}};
+			\node[text=GovDeep, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovTocNumFmt{#2}};
+			\GovTocRowLink{#3}
+	\end{scope}\end{scope}%
+	\fi
+}
+% صف القسم: شارة بلون أعمدة الإجمالي + العنوان + خط منقّط + خلية فاتحة لرقم الصفحة
+\newcommand{\GovTocDrawS}[3]{%
+	\GovTocSplit{#1}%
+	\GovTocTake{0}%
+	\ifGovTocDrawIt
+	\pgfmathsetlength{\GovTocTWl}{(\GovTocW-5)*1cm}%
+	\pgfmathsetmacro{\GovTocHb}{0.92*\GovTocHalf}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovTocYoff)}]
+			\draw[GovSilver, dotted, line width=1.1pt] ({-\GovTocW+1.6},-0.08) -- (-2.6,-0.08);
+			\ifx\GovTocNum\empty\else
+			\fill[GovMid] (-2.25,-\GovTocHb) rectangle (-0.45,\GovTocHb);
+			\fill[GovBlue] (-0.55,-\GovTocHb) rectangle (-0.45,\GovTocHb);
+			\node[text=white, font=\GovTocSecNumFont, inner sep=0pt] at (-1.38,0) {\GovTocNumFmt{\GovTocNum}};
+			\fi
+			\node[anchor=east, fill=white, inner xsep=4pt, inner ysep=1pt, text=GovSlate, font=\GovTocSecTitleFont] at (-2.4,0) {\adjustbox{max width=\GovTocTWl}{\RL{\GovTocTitle{#1}}}};
+			\fill[GovLight] (-\GovTocW,-\GovTocHb) rectangle ({-\GovTocW+1.4},\GovTocHb);
+			\node[text=GovDeep, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovTocNumFmt{#2}};
+			\GovTocRowLink{#3}
+	\end{scope}\end{scope}%
+	\fi
+}
+% صف القسم الفرعي: مُزاح، تظليل متناوب خفيف، رقم أزرق + عنوان رمادي
+\newcommand{\GovTocDrawU}[3]{%
+	\ifGovTocSubs
+	\GovTocSplit{#1}%
+	\GovTocTake{0}%
+	\ifGovTocDrawIt
+	\pgfmathtruncatemacro{\GovTocOdd}{mod(\GovTocRow,2)}%
+	\ifnum\GovTocOdd=1 \colorlet{GovTocRowBg}{GovTint}\else\colorlet{GovTocRowBg}{white}\fi
+	\pgfmathsetlength{\GovTocTWl}{(\GovTocW-6.5)*1cm}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovTocYoff)}]
+			\fill[GovTocRowBg] (-\GovTocW,-\GovTocHalf) rectangle (0,\GovTocHalf);
+			\draw[GovSilver, dotted, line width=1.1pt] ({-\GovTocW+1.6},-0.08) -- (-3.2,-0.08);
+			\draw[GovBlue!50, line width=1pt] (-1.38,{\GovTocHalf}) -- (-1.38,0) -- (-2.2,0);
+			\node[anchor=east, fill=GovTocRowBg, inner xsep=3pt, inner ysep=1pt, text=GovBlue, font=\GovTocSubNumFont](GovSN) at (-2.3,0) {\GovTocNumFmt{\GovTocNum}};
+			\node[anchor=east, fill=GovTocRowBg, inner xsep=4pt, inner ysep=1pt, text=GovGray, font=\GovTocSubTitleFont] at ([xshift=-0.1cm]GovSN.west) {\adjustbox{max width=\GovTocTWl}{\RL{\GovTocTitle{#1}}}};
+			\node[text=GovGray, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovTocNumFmt{#2}};
+			\GovTocRowLink{#3}
+	\end{scope}\end{scope}%
+	\fi
+	\fi
+}
+% قياس أطول «الفصل ...» لتوحيد عرض المربعات
+\newcommand{\GovTocMeasureC}[3]{%
+	\GovTocSplit{#1}%
+	\ifx\GovTocNum\empty\else
+	\settowidth{\dimen0}{\GovTocChNumFont\RL{\chaptername\ \GovTocNum}}%
+	\ifdim\dimen0>\GovTocChLabelWd\global\GovTocChLabelWd=\dimen0\fi
+	\fi
+}
+\newcommand{\GovTocGobbleThree}[3]{}
+
+% ---------- صفحة واحدة من القائمة ----------
+\newcommand{\GovTocOnePage}{%
+	\setcounter{GovTocIdx}{0}%
+	\thispagestyle{empty}%
+	\noindent
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
+		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
+		\pgfmathsetmacro{\GovTocM}{\GovTocSideMargin/28.45274}
+		\pgfmathsetmacro{\GovTocR}{\GCW-\GovTocM}
+		\pgfmathsetmacro{\GovTocW}{\GCW-2*\GovTocM}
+		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		\ifnum\value{GovTocPgCur}=0
+		% رأس الصفحة الأولى: خلفية متدرجة + شريط أزرق
+		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-2.0}) rectangle (\GCW,\GCH);
+		\fill[GovBlue] (0,{\GCH-2.0}) rectangle (\GCW,{\GCH-2.25});
+		\fill[GovMid] ({\GovTocR-3.2},{\GCH-2.0}) rectangle (\GovTocR,{\GCH-2.25});
+		\node[anchor=east, text=white, font=\fontsize{36}{42}\selectfont\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-1.0}) {\RL{\contentsname}};
+		\coordinate (GovLT) at (\GovTocR,{\GCH-2.85});
+		\pgfmathtruncatemacro{\GovTocTmpCap}{max(1,floor((\GCH-2.85-1.3)/\GovTocRowH))}\xdef\GovTocCapA{\GovTocTmpCap}%
+		\pgfmathtruncatemacro{\GovTocTmpCap}{max(1,floor((\GCH-2.5-1.3)/\GovTocRowH))}\xdef\GovTocCapB{\GovTocTmpCap}%
+		\else
+		% رأس صفحات التكملة
+		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-1.6}) rectangle (\GCW,\GCH);
+		\fill[GovBlue] (0,{\GCH-1.6}) rectangle (\GCW,{\GCH-1.8});
+		\node[anchor=east, text=white, font=\LARGE\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-0.8}) {\RL{\contentsname\ (تابع)}};
+		\coordinate (GovLT) at (\GovTocR,{\GCH-2.5});
+		\fi
+		\GovTocList
+		% تذييل: شريط أزرق ثم كحلي
+		\fill[GovBlue] (0,0.45) rectangle (\GCW,0.62);
+		\fill[GovDeep] (0,0) rectangle (\GCW,0.45);
+	\end{tikzpicture}%
+}
+\newcommand{\GovTocPage}{%
+	\clearpage
+	\begingroup
+	\global\GovTintfalse
+	% قياس أطول اسم فصل
+	\global\GovTocChLabelWd=0pt
+	\begingroup\let\GovTocEc\GovTocMeasureC\let\GovTocEs\GovTocGobbleThree\let\GovTocEu\GovTocGobbleThree\GovTocList\endgroup
+	\global\advance\GovTocChLabelWd by 2\dimexpr\GovTocChLabelPad\relax
+	\let\GovTocEc\GovTocDrawC
+	\let\GovTocEs\GovTocDrawS
+	\let\GovTocEu\GovTocDrawU
+	\setcounter{GovTocPgCur}{0}\setcounter{GovTocPgMax}{0}%
+	\newgeometry{margin=0pt,nohead,nofoot}%
+	\GovTocOnePage
+	\loop\ifnum\value{GovTocPgCur}<\value{GovTocPgMax}%
+	\stepcounter{GovTocPgCur}%
+	\clearpage
+	\GovTocOnePage
+	\repeat
+	\clearpage
+	\restoregeometry
+	\global\GovTinttrue
+	\endgroup
 }

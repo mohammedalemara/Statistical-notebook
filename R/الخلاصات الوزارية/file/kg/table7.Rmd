@@ -1,24 +1,25 @@
 ```{r table7, include=FALSE}
+c11 <- nrow(df[which(df$floors == "f1"),])
+c21 <- nrow(df[which(df$floors == "f2"),])
+c31 <- nrow(df[which(df$floors == "f3"),])
+c41 <- c11 + c21 + c31
 
-
-c11 <- sum(as.numeric(df$staff_train_male_train), na.rm = TRUE)
-c12 <- sum(as.numeric(df$staff_train_female_train), na.rm = TRUE)
-c13 <- sum(as.numeric(df$staff_train_total_train_calc), na.rm = TRUE)
-
+c51 <- nrow(df[which(df$capacity == "c6"),])
+c61 <- nrow(df[which(df$capacity == "c9"),])
+c71 <- nrow(df[which(df$capacity == "c12"),])
+c81 <- nrow(df[which(df$capacity == "c18"),])
+c91 <- nrow(df[which(df$capacity == "c24"),])
+c101 <- c51 + c61 + c71 + c81 + c91
 ```
 
-```{=latex}
 \begin{table}[H]
 \centering
 \Large
-\caption[]{عدد اعضاء الهيئة التعليمية المشاركين في الدورات التدريبية للعام السابق}
-\begin{tabular}{|c|c|}
+\caption{عدد الابنية المدرسية حسب عدد الطوابق وعدد الصفوف}
+\begin{tabular}{|cccc|cccccc|}
 \hline
-الجنس   & عدد المعلمات \\ \hline
-ذكور    & `r ad(c11)`  \\ \hline
-اناث    & `r ad(c12)`  \\ \hline
-المجموع & `r ad(c13)`  \\ \hline
+\multicolumn{4}{|c|}{عدد الابنية حسب عدد الطوابق}                                                                     & \multicolumn{6}{c|}{عدد الابنية حسب عدد الصفوف}                                                                                                                                                     \\ \hline
+\multicolumn{1}{|c|}{طابق واحد}   & \multicolumn{1}{c|}{طابقين}      & \multicolumn{1}{c|}{ثلاثة طوابق} & المجموع     & \multicolumn{1}{c|}{`r ad(6)` صف} & \multicolumn{1}{c|}{`r ad(9)` صف} & \multicolumn{1}{c|}{`r ad(12)` صف} & \multicolumn{1}{c|}{`r ad(18)` صف} & \multicolumn{1}{c|}{`r ad(24)` صف} & المجموع      \\ \hline
+\multicolumn{1}{|c|}{`r ad(c11)`} & \multicolumn{1}{c|}{`r ad(c21)`} & \multicolumn{1}{c|}{`r ad(c31)`} & `r ad(c41)` & \multicolumn{1}{c|}{`r ad(c51)`}  & \multicolumn{1}{c|}{`r ad(c61)`}  & \multicolumn{1}{c|}{`r ad(c71)`}   & \multicolumn{1}{c|}{`r ad(c81)`}   & \multicolumn{1}{c|}{`r ad(c91)`}   & `r ad(c101)` \\ \hline
 \end{tabular}%
 \end{table}
-```
-

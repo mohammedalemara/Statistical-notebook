@@ -1,0 +1,28 @@
+```{r table1, include=FALSE}
+
+```
+
+
+
+
+
+
+
+
+```{=latex}
+\begin{table}[H]
+\centering
+\Large
+\caption{عدد المدارس والتلاميذ والطلبة الموجودين وعدد اعضاء الهيئة التعليمية والتدريسية واستقلالية المدرسة ومدارس الفتح الجديد}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|c|cccc|ccc|ccc|ccc|ccc|ccc|ccc|cc|}
+\hline
+درجة    & \multicolumn{4}{c|}{عدد المدارس}                                                            & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد التلاميذ المقبولين\\ الجدد في الصف\\ الاول الابتدائي\end{tabular}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة الجدد المقبولين\\ في الصف الاول المتوسط\end{tabular}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد التلامذة الموجودين\\ في المرحلة الابتدائية\end{tabular}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد التلامذة الموجودين\\ في المرحلة المتوسطة\end{tabular}} & \multicolumn{3}{c|}{عدد اعضاء الهيئة التعليمية}                 & \multicolumn{3}{c|}{عدد اعضاء الهيئة التدريسية}                 & \multicolumn{2}{c|}{استقلالية المدرسة} \\ \hline
+المدرسة & \multicolumn{1}{c|}{بنون} & \multicolumn{1}{c|}{بنات} & \multicolumn{1}{c|}{مختلطة} & مجموع & \multicolumn{1}{c|}{بنون}                    & \multicolumn{1}{c|}{بنات}                    & مجموع                   & \multicolumn{1}{c|}{بنين}                  & \multicolumn{1}{c|}{بنات}                  & مجموع                 & \multicolumn{1}{c|}{بنين}                 & \multicolumn{1}{c|}{بنات}                & مجموع                & \multicolumn{1}{c|}{بنين}                & \multicolumn{1}{c|}{بنات}                & مجموع               & \multicolumn{1}{c|}{ذكور} & \multicolumn{1}{c|}{اناث} & المجموع & \multicolumn{1}{c|}{ذكور} & \multicolumn{1}{c|}{اناث} & المجموع & \multicolumn{1}{c|}{اصلية}    & ضيف    \\ \hline
+حضر     & \multicolumn{1}{c|}{12}   & \multicolumn{1}{c|}{5}    & \multicolumn{1}{c|}{3}      & 20    & \multicolumn{1}{c|}{475}                     & \multicolumn{1}{c|}{211}                     & 686                     & \multicolumn{1}{c|}{713}                   & \multicolumn{1}{c|}{275}                   & 988                   & \multicolumn{1}{c|}{2366}                 & \multicolumn{1}{c|}{1285}                & 3651                 & \multicolumn{1}{c|}{1975}                & \multicolumn{1}{c|}{555}                 & 2530                & \multicolumn{1}{c|}{68}   & \multicolumn{1}{c|}{106}  & 174     & \multicolumn{1}{c|}{52}   & \multicolumn{1}{c|}{83}   & 135     & \multicolumn{1}{c|}{16}       & 4      \\ \hline
+ريف     & \multicolumn{1}{c|}{1}    & \multicolumn{1}{c|}{2}    & \multicolumn{1}{c|}{0}      & 3     & \multicolumn{1}{c|}{139}                     & \multicolumn{1}{c|}{160}                     & 299                     & \multicolumn{1}{c|}{161}                   & \multicolumn{1}{c|}{284}                   & 445                   & \multicolumn{1}{c|}{834}                  & \multicolumn{1}{c|}{943}                 & 1777                 & \multicolumn{1}{c|}{236}                 & \multicolumn{1}{c|}{676}                 & 912                 & \multicolumn{1}{c|}{19}   & \multicolumn{1}{c|}{53}   & 72      & \multicolumn{1}{c|}{0}    & \multicolumn{1}{c|}{0}    & 0       & \multicolumn{1}{c|}{1}        & 2      \\ \hline
+المجموع & \multicolumn{1}{c|}{13}   & \multicolumn{1}{c|}{7}    & \multicolumn{1}{c|}{3}      & 23    & \multicolumn{1}{c|}{614}                     & \multicolumn{1}{c|}{371}                     & 985                     & \multicolumn{1}{c|}{874}                   & \multicolumn{1}{c|}{559}                   & 1433                  & \multicolumn{1}{c|}{3200}                 & \multicolumn{1}{c|}{2228}                & 5428                 & \multicolumn{1}{c|}{2211}                & \multicolumn{1}{c|}{1231}                & 3442                & \multicolumn{1}{c|}{87}   & \multicolumn{1}{c|}{159}  & 246     & \multicolumn{1}{c|}{52}   & \multicolumn{1}{c|}{83}   & 135     & \multicolumn{1}{c|}{17}       & 6      \\ \hline
+\end{tabular}%
+}
+\end{table}
+```

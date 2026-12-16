@@ -1,59 +1,306 @@
 ```{r table6, include=FALSE}
 
-c11 <- sum(as.numeric(df$drop_stg7_boys),  na.rm = TRUE)
-c21 <- sum(as.numeric(df$drop_stg7_girls), na.rm = TRUE)
-c31 <- c11 + c21
+##############################################################
+# التاركون
+##############################################################
 
-c12 <- sum(as.numeric(df$drop_stg8_boys),  na.rm = TRUE)
-c22 <- sum(as.numeric(df$drop_stg8_girls), na.rm = TRUE)
-c32 <- c12 + c22
+c0101 <- sum(as.numeric(df$drop_stg7_boys),  na.rm = TRUE)
+c0201 <- sum(as.numeric(df$drop_stg7_girls), na.rm = TRUE)
+c0301 <- c0101 + c0201
 
-c13 <- sum(as.numeric(df$drop_stg9_boys),  na.rm = TRUE)
-c23 <- sum(as.numeric(df$drop_stg9_girls), na.rm = TRUE)
-c33 <- c13 + c23
+c0102 <- sum(as.numeric(df$drop_stg8_boys),  na.rm = TRUE)
+c0202 <- sum(as.numeric(df$drop_stg8_girls), na.rm = TRUE)
+c0302 <- c0102 + c0202
 
-c14 <- sum(as.numeric(df$drop_stg10sci_boys),  na.rm = TRUE)
-c24 <- sum(as.numeric(df$drop_stg10sci_girls), na.rm = TRUE)
-c34 <- c14 + c24
+c0103 <- sum(as.numeric(df$drop_stg9_boys),  na.rm = TRUE)
+c0203 <- sum(as.numeric(df$drop_stg9_girls), na.rm = TRUE)
+c0303 <- c0103 + c0203
 
-c15 <- sum(as.numeric(df$drop_stg10art_boys),  na.rm = TRUE)
-c25 <- sum(as.numeric(df$drop_stg10art_girls), na.rm = TRUE)
-c35 <- c15 + c25
+c0104 <- sum(as.numeric(df$drop_stg10sci_boys),  na.rm = TRUE)
+c0204 <- sum(as.numeric(df$drop_stg10sci_girls), na.rm = TRUE)
+c0304 <- c0104 + c0204
 
-c16 <- "—"
-c26 <- "—"
-c36 <- "—"
+c0105 <- sum(as.numeric(df$drop_stg10art_boys),  na.rm = TRUE)
+c0205 <- sum(as.numeric(df$drop_stg10art_girls), na.rm = TRUE)
+c0305 <- c0105 + c0205
 
-c17 <- sum(as.numeric(df$drop_stg11sci_boys),  na.rm = TRUE)
-c27 <- sum(as.numeric(df$drop_stg11sci_girls), na.rm = TRUE)
-c37 <- c17 + c27
+c0106 <- "—"
+c0206 <- "—"
+c0306 <- "—"
 
-c18 <- sum(as.numeric(df$drop_stg11art_boys),  na.rm = TRUE)
-c28 <- sum(as.numeric(df$drop_stg11art_girls), na.rm = TRUE)
-c38 <- c18 + c28
+c0107 <- sum(as.numeric(df$drop_stg11sci_boys),  na.rm = TRUE)
+c0207 <- sum(as.numeric(df$drop_stg11sci_girls), na.rm = TRUE)
+c0307 <- c0107 + c0207
 
-c19 <- "—"
-c29 <- "—"
-c39 <- "—"
+c0108 <- sum(as.numeric(df$drop_stg11art_boys),  na.rm = TRUE)
+c0208 <- sum(as.numeric(df$drop_stg11art_girls), na.rm = TRUE)
+c0308 <- c0108 + c0208
 
-c110 <- sum(as.numeric(df$drop_stg12sci_boys),  na.rm = TRUE)
-c210 <- sum(as.numeric(df$drop_stg12sci_girls), na.rm = TRUE)
-c310 <- c110 + c210
+c0109 <- "—"
+c0209 <- "—"
+c0309 <- "—"
 
-c111 <- sum(as.numeric(df$drop_stg12art_boys),  na.rm = TRUE)
-c211 <- sum(as.numeric(df$drop_stg12art_girls), na.rm = TRUE)
-c311 <- c111 + c211
+c0110 <- sum(as.numeric(df$drop_stg12sci_boys),  na.rm = TRUE)
+c0210 <- sum(as.numeric(df$drop_stg12sci_girls), na.rm = TRUE)
+c0310 <- c0110 + c0210
 
-c112 <- "—"
-c212 <- "—"
-c312 <- "—"
+c0111 <- sum(as.numeric(df$drop_stg12art_boys),  na.rm = TRUE)
+c0211 <- sum(as.numeric(df$drop_stg12art_girls), na.rm = TRUE)
+c0311 <- c0111 + c0211
 
-c113 <- c11 + c12 + c13 + c14 + c15 + c17 + c18 + c110 + c111
-c213 <- c21 + c22 + c23 + c24 + c25 + c27 + c28 + c210 + c211
-c313 <- c113 + c213
+c0112 <- "—"
+c0212 <- "—"
+c0312 <- "—"
+
+c0113 <- c0101 + c0102 + c0103 + c0104 + c0105 + c0107 + c0108 + c0110 + c0111
+c0213 <- c0201 + c0202 + c0203 + c0204 + c0205 + c0207 + c0208 + c0210 + c0211
+c0313 <- c0113 + c0213
 
 
 ##############################################################
+# الناجحون
+##############################################################
+
+c0401 <- sum(as.numeric(df$pass_stg7_boys),  na.rm = TRUE)
+c0501 <- sum(as.numeric(df$pass_stg7_girls), na.rm = TRUE)
+c0601 <- c0401 + c0501
+
+c0402 <- sum(as.numeric(df$pass_stg8_boys),  na.rm = TRUE)
+c0502 <- sum(as.numeric(df$pass_stg8_girls), na.rm = TRUE)
+c0602 <- c0402 + c0502
+
+c0403 <- sum(as.numeric(df$pass_stg9_boys),  na.rm = TRUE)
+c0503 <- sum(as.numeric(df$pass_stg9_girls), na.rm = TRUE)
+c0603 <- c0403 + c0503
+
+c0404 <- sum(as.numeric(df$pass_stg10sci_boys),  na.rm = TRUE)
+c0504 <- sum(as.numeric(df$pass_stg10sci_girls), na.rm = TRUE)
+c0604 <- c0404 + c0504
+
+c0405 <- sum(as.numeric(df$pass_stg10art_boys),  na.rm = TRUE)
+c0505 <- sum(as.numeric(df$pass_stg10art_girls), na.rm = TRUE)
+c0605 <- c0405 + c0505
+
+c0406 <- "—"
+c0506 <- "—"
+c0606 <- "—"
+
+c0407 <- sum(as.numeric(df$pass_stg11sci_boys),  na.rm = TRUE)
+c0507 <- sum(as.numeric(df$pass_stg11sci_girls), na.rm = TRUE)
+c0607 <- c0407 + c0507
+
+c0408 <- sum(as.numeric(df$pass_stg11art_boys),  na.rm = TRUE)
+c0508 <- sum(as.numeric(df$pass_stg11art_girls), na.rm = TRUE)
+c0608 <- c0408 + c0508
+
+c0409 <- "—"
+c0509 <- "—"
+c0609 <- "—"
+
+c0410 <- sum(as.numeric(df$pass_stg12sci_boys),  na.rm = TRUE)
+c0510 <- sum(as.numeric(df$pass_stg12sci_girls), na.rm = TRUE)
+c0610 <- c0410 + c0510
+
+c0411 <- sum(as.numeric(df$pass_stg12art_boys),  na.rm = TRUE)
+c0511 <- sum(as.numeric(df$pass_stg12art_girls), na.rm = TRUE)
+c0611 <- c0411 + c0511
+
+c0412 <- "—"
+c0512 <- "—"
+c0612 <- "—"
+
+c0413 <- c0401 + c0402 + c0403 + c0404 + c0405 + c0407 + c0408 + c0410 + c0411
+c0513 <- c0501 + c0502 + c0503 + c0504 + c0505 + c0507 + c0508 + c0510 + c0511
+c0613 <- c0413 + c0513
+
+
+##############################################################
+# الراسبون - الفشل في الامتحان
+##############################################################
+
+c0701 <- sum(as.numeric(df$fail_stg7_boys),  na.rm = TRUE)
+c0801 <- sum(as.numeric(df$fail_stg7_girls), na.rm = TRUE)
+
+c0702 <- sum(as.numeric(df$fail_stg8_boys),  na.rm = TRUE)
+c0802 <- sum(as.numeric(df$fail_stg8_girls), na.rm = TRUE)
+
+c0703 <- sum(as.numeric(df$fail_stg9_boys),  na.rm = TRUE)
+c0803 <- sum(as.numeric(df$fail_stg9_girls), na.rm = TRUE)
+
+c0704 <- sum(as.numeric(df$fail_stg10sci_boys),  na.rm = TRUE)
+c0804 <- sum(as.numeric(df$fail_stg10sci_girls), na.rm = TRUE)
+
+c0705 <- sum(as.numeric(df$fail_stg10art_boys),  na.rm = TRUE)
+c0805 <- sum(as.numeric(df$fail_stg10art_girls), na.rm = TRUE)
+
+c0706 <- "—"
+c0806 <- "—"
+
+c0707 <- sum(as.numeric(df$fail_stg11sci_boys),  na.rm = TRUE)
+c0807 <- sum(as.numeric(df$fail_stg11sci_girls), na.rm = TRUE)
+
+c0708 <- sum(as.numeric(df$fail_stg11art_boys),  na.rm = TRUE)
+c0808 <- sum(as.numeric(df$fail_stg11art_girls), na.rm = TRUE)
+
+c0709 <- "—"
+c0809 <- "—"
+
+c0710 <- sum(as.numeric(df$fail_stg12sci_boys),  na.rm = TRUE)
+c0810 <- sum(as.numeric(df$fail_stg12sci_girls), na.rm = TRUE)
+
+c0711 <- sum(as.numeric(df$fail_stg12art_boys),  na.rm = TRUE)
+c0811 <- sum(as.numeric(df$fail_stg12art_girls), na.rm = TRUE)
+
+c0712 <- "—"
+c0812 <- "—"
+
+c0713 <- c0701 + c0702 + c0703 + c0704 + c0705 + c0707 + c0708 + c0710 + c0711
+c0813 <- c0801 + c0802 + c0803 + c0804 + c0805 + c0807 + c0808 + c0810 + c0811
+
+
+##############################################################
+# الراسبون - تجاوز أيام الغياب
+##############################################################
+
+c0901 <- sum(as.numeric(df$limit_stg7_boys),  na.rm = TRUE)
+c1001 <- sum(as.numeric(df$limit_stg7_girls), na.rm = TRUE)
+
+c0902 <- sum(as.numeric(df$limit_stg8_boys),  na.rm = TRUE)
+c1002 <- sum(as.numeric(df$limit_stg8_girls), na.rm = TRUE)
+
+c0903 <- sum(as.numeric(df$limit_stg9_boys),  na.rm = TRUE)
+c1003 <- sum(as.numeric(df$limit_stg9_girls), na.rm = TRUE)
+
+c0904 <- sum(as.numeric(df$limit_stg10sci_boys),  na.rm = TRUE)
+c1004 <- sum(as.numeric(df$limit_stg10sci_girls), na.rm = TRUE)
+
+c0905 <- sum(as.numeric(df$limit_stg10art_boys),  na.rm = TRUE)
+c1005 <- sum(as.numeric(df$limit_stg10art_girls), na.rm = TRUE)
+
+c0906 <- "—"
+c1006 <- "—"
+
+c0907 <- sum(as.numeric(df$limit_stg11sci_boys),  na.rm = TRUE)
+c1007 <- sum(as.numeric(df$limit_stg11sci_girls), na.rm = TRUE)
+
+c0908 <- sum(as.numeric(df$limit_stg11art_boys),  na.rm = TRUE)
+c1008 <- sum(as.numeric(df$limit_stg11art_girls), na.rm = TRUE)
+
+c0909 <- "—"
+c1009 <- "—"
+
+c0910 <- sum(as.numeric(df$limit_stg12sci_boys),  na.rm = TRUE)
+c1010 <- sum(as.numeric(df$limit_stg12sci_girls), na.rm = TRUE)
+
+c0911 <- sum(as.numeric(df$limit_stg12art_boys),  na.rm = TRUE)
+c1011 <- sum(as.numeric(df$limit_stg12art_girls), na.rm = TRUE)
+
+c0912 <- "—"
+c1012 <- "—"
+
+c0913 <- c0901 + c0902 + c0903 + c0904 + c0905 + c0907 + c0908 + c0910 + c0911
+c1013 <- c1001 + c1002 + c1003 + c1004 + c1005 + c1007 + c1008 + c1010 + c1011
+
+
+##############################################################
+# الراسبون - أسباب أخرى
+##############################################################
+
+c1101 <- sum(as.numeric(df$other_stg7_boys),  na.rm = TRUE)
+c1201 <- sum(as.numeric(df$other_stg7_girls), na.rm = TRUE)
+
+c1102 <- sum(as.numeric(df$other_stg8_boys),  na.rm = TRUE)
+c1202 <- sum(as.numeric(df$other_stg8_girls), na.rm = TRUE)
+
+c1103 <- sum(as.numeric(df$other_stg9_boys),  na.rm = TRUE)
+c1203 <- sum(as.numeric(df$other_stg9_girls), na.rm = TRUE)
+
+c1104 <- sum(as.numeric(df$other_stg10sci_boys),  na.rm = TRUE)
+c1204 <- sum(as.numeric(df$other_stg10sci_girls), na.rm = TRUE)
+
+c1105 <- sum(as.numeric(df$other_stg10art_boys),  na.rm = TRUE)
+c1205 <- sum(as.numeric(df$other_stg10art_girls), na.rm = TRUE)
+
+c1106 <- "—"
+c1206 <- "—"
+
+c1107 <- sum(as.numeric(df$other_stg11sci_boys),  na.rm = TRUE)
+c1207 <- sum(as.numeric(df$other_stg11sci_girls), na.rm = TRUE)
+
+c1108 <- sum(as.numeric(df$other_stg11art_boys),  na.rm = TRUE)
+c1208 <- sum(as.numeric(df$other_stg11art_girls), na.rm = TRUE)
+
+c1109 <- "—"
+c1209 <- "—"
+
+c1110 <- sum(as.numeric(df$other_stg12sci_boys),  na.rm = TRUE)
+c1210 <- sum(as.numeric(df$other_stg12sci_girls), na.rm = TRUE)
+
+c1111 <- sum(as.numeric(df$other_stg12art_boys),  na.rm = TRUE)
+c1211 <- sum(as.numeric(df$other_stg12art_girls), na.rm = TRUE)
+
+c1112 <- "—"
+c1212 <- "—"
+
+c1113 <- c1101 + c1102 + c1103 + c1104 + c1105 + c1107 + c1108 + c1110 + c1111
+c1213 <- c1201 + c1202 + c1203 + c1204 + c1205 + c1207 + c1208 + c1210 + c1211
+
+
+##############################################################
+# مجموع الراسبين (بنين، بنات، المجموع)
+##############################################################
+
+c1301 <- c0701 + c0901 + c1101
+c1401 <- c0801 + c1001 + c1201
+c1501 <- c1301 + c1401
+
+c1302 <- c0702 + c0902 + c1102
+c1402 <- c0802 + c1002 + c1202
+c1502 <- c1302 + c1402
+
+c1303 <- c0703 + c0903 + c1103
+c1403 <- c0803 + c1003 + c1203
+c1503 <- c1303 + c1403
+
+c1304 <- c0704 + c0904 + c1104
+c1404 <- c0804 + c1004 + c1204
+c1504 <- c1304 + c1404
+
+c1305 <- c0705 + c0905 + c1105
+c1405 <- c0805 + c1005 + c1205
+c1505 <- c1305 + c1405
+
+c1306 <- "—"
+c1406 <- "—"
+c1506 <- "—"
+
+c1307 <- c0707 + c0907 + c1107
+c1407 <- c0807 + c1007 + c1207
+c1507 <- c1307 + c1407
+
+c1308 <- c0708 + c0908 + c1108
+c1408 <- c0808 + c1008 + c1208
+c1508 <- c1308 + c1408
+
+c1309 <- "—"
+c1409 <- "—"
+c1509 <- "—"
+
+c1310 <- c0710 + c0910 + c1110
+c1410 <- c0810 + c1010 + c1210
+c1510 <- c1310 + c1410
+
+c1311 <- c0711 + c0911 + c1111
+c1411 <- c0811 + c1011 + c1211
+c1511 <- c1311 + c1411
+
+c1312 <- "—"
+c1412 <- "—"
+c1512 <- "—"
+
+c1313 <- c0713 + c0913 + c1113
+c1413 <- c0813 + c1013 + c1213
+c1513 <- c1313 + c1413
 
 
 ```
@@ -65,22 +312,22 @@ c313 <- c113 + c213
 %\resizebox{\textwidth}{!}{%
 \begin{tabular}{|r|ccc|ccc|ccccccccc|}
 \hline
-\multicolumn{1}{|c|}{\multirow{3}{*}{الصف}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة التاركون\\ حسب الصف والجنس\\ للعام الدراسي `r ad(by)`\end{tabular}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة الناجحين للعام\\ الدراسي `r ad(ay)`\\ حسب الصف والجنس\end{tabular}} & \multicolumn{9}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة الراسبين حسب اسباب الرسوب\\ والصف والجنس للعام الدراسي `r ad(ay)`\end{tabular}}                                                                                                             \\ \cline{2-16} 
-\multicolumn{1}{|c|}{}                      & \multicolumn{1}{c|}{\multirow{2}{*}{بنين}}     & \multicolumn{1}{c|}{\multirow{2}{*}{بنات}}     & \multirow{2}{*}{المجموع}    & \multicolumn{1}{c|}{\multirow{2}{*}{بنين}}     & \multicolumn{1}{c|}{\multirow{2}{*}{بنات}}     & \multirow{2}{*}{المجموع}    & \multicolumn{2}{c|}{الفشل في الامتحان}                & \multicolumn{2}{c|}{تجاوز ايام الغياب}                & \multicolumn{2}{c|}{أسباب أخرى}                       & \multicolumn{3}{c|}{المجموع}                                                  \\ \cline{8-16} 
-\multicolumn{1}{|c|}{}                      & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{بنون} & \multicolumn{1}{c|}{بنات} & \multicolumn{1}{c|}{بنون} & \multicolumn{1}{c|}{بنات} & \multicolumn{1}{c|}{بنون} & \multicolumn{1}{c|}{بنات} & \multicolumn{1}{c|}{بنون} & \multicolumn{1}{c|}{بنات} & المجموع               \\ \hline
-الاول المتوسط                               & \multicolumn{1}{c|}{`r ad(c11)`}               & \multicolumn{1}{c|}{`r ad(c21)`}               & `r ad(c31)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الثاني المتوسط                              & \multicolumn{1}{c|}{`r ad(c12)`}               & \multicolumn{1}{c|}{`r ad(c22)`}               & `r ad(c32)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الثالث المتوسط                              & \multicolumn{1}{c|}{`r ad(c13)`}               & \multicolumn{1}{c|}{`r ad(c23)`}               & `r ad(c33)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الرابع العلمي                               & \multicolumn{1}{c|}{`r ad(c14)`}               & \multicolumn{1}{c|}{`r ad(c24)`}               & `r ad(c34)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الرابع الادبي                               & \multicolumn{1}{c|}{`r ad(c15)`}               & \multicolumn{1}{c|}{`r ad(c25)`}               & `r ad(c35)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الرابع الفنون                               & \multicolumn{1}{c|}{`r ad(c16)`}               & \multicolumn{1}{c|}{`r ad(c26)`}               & `r ad(c36)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الخامس العلمي                               & \multicolumn{1}{c|}{`r ad(c17)`}               & \multicolumn{1}{c|}{`r ad(c27)`}               & `r ad(c37)`                 & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     & \multicolumn{1}{c|}{}     &                       \\ \hline
-الخامس الادبي                               & \multicolumn{1}{c|}{`r ad(c18)`}               & \multicolumn{1}{c|}{`r ad(c28)`}               & `r ad(c38)`                 & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
-الخامس الفنون                               & \multicolumn{1}{c|}{`r ad(c19)`}               & \multicolumn{1}{c|}{`r ad(c29)`}               & `r ad(c39)`                 & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
-السادس العلمي                               & \multicolumn{1}{c|}{`r ad(c110)`}              & \multicolumn{1}{c|}{`r ad(c210)`}              & `r ad(c310)`                & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
-السادس الادبي                               & \multicolumn{1}{c|}{`r ad(c111)`}              & \multicolumn{1}{c|}{`r ad(c211)`}              & `r ad(c311)`                & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
-السادس الفنون                               & \multicolumn{1}{c|}{`r ad(c112)`}              & \multicolumn{1}{c|}{`r ad(c212)`}              & `r ad(c312)`                & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
-المجموع                                     & \multicolumn{1}{c|}{`r ad(c113)`}              & \multicolumn{1}{c|}{`r ad(c213)`}              & `r ad(c313)`                & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}                          & \multicolumn{1}{l|}{}       & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{}     & \multicolumn{1}{l|}{} \\ \hline
+\multicolumn{1}{|c|}{\multirow{3}{*}{الصف}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة التاركون\\ حسب الصف والجنس\\ للعام الدراسي `r ad(by)`\end{tabular}} & \multicolumn{3}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة الناجحين للعام\\ الدراسي `r ad(ay)`\\ حسب الصف والجنس\end{tabular}} & \multicolumn{9}{c|}{\begin{tabular}[c]{@{}c@{}}عدد الطلبة الراسبين حسب اسباب الرسوب\\ والصف والجنس للعام الدراسي `r ad(ay)`\end{tabular}}                                                                                                                                                                             \\ \cline{2-16} 
+\multicolumn{1}{|c|}{}                      & \multicolumn{1}{c|}{\multirow{2}{*}{بنين}}     & \multicolumn{1}{c|}{\multirow{2}{*}{بنات}}     & \multirow{2}{*}{المجموع}    & \multicolumn{1}{c|}{\multirow{2}{*}{بنين}}     & \multicolumn{1}{c|}{\multirow{2}{*}{بنات}}     & \multirow{2}{*}{المجموع}    & \multicolumn{2}{c|}{الفشل في الامتحان}                                  & \multicolumn{2}{c|}{تجاوز ايام الغياب}                                  & \multicolumn{2}{c|}{أسباب أخرى}                                         & \multicolumn{3}{c|}{المجموع}                                                            \\ \cline{8-16} 
+\multicolumn{1}{|c|}{}                      & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{}                          & \multicolumn{1}{c|}{}                          &                             & \multicolumn{1}{c|}{بنون}          & \multicolumn{1}{c|}{بنات}          & \multicolumn{1}{c|}{بنون}          & \multicolumn{1}{c|}{بنات}          & \multicolumn{1}{c|}{بنون}          & \multicolumn{1}{c|}{بنات}          & \multicolumn{1}{c|}{بنون}          & \multicolumn{1}{c|}{بنات}          & المجموع       \\ \hline
+الاول المتوسط                               & \multicolumn{1}{c|}{`r ad(c0101)`}             & \multicolumn{1}{c|}{`r ad(c0201)`}             & `r ad(c0301)`               & \multicolumn{1}{c|}{`r ad(c0401)`}             & \multicolumn{1}{c|}{`r ad(c0501)`}             & `r ad(c0601)`               & \multicolumn{1}{c|}{`r ad(c0701)`} & \multicolumn{1}{c|}{`r ad(c0801)`} & \multicolumn{1}{c|}{`r ad(c0901)`} & \multicolumn{1}{c|}{`r ad(c1001)`} & \multicolumn{1}{c|}{`r ad(c1101)`} & \multicolumn{1}{c|}{`r ad(c1201)`} & \multicolumn{1}{c|}{`r ad(c1301)`} & \multicolumn{1}{c|}{`r ad(c1401)`} & `r ad(c1501)` \\ \hline
+الثاني المتوسط                              & \multicolumn{1}{c|}{`r ad(c0102)`}             & \multicolumn{1}{c|}{`r ad(c0202)`}             & `r ad(c0302)`               & \multicolumn{1}{c|}{`r ad(c0402)`}             & \multicolumn{1}{c|}{`r ad(c0502)`}             & `r ad(c0602)`               & \multicolumn{1}{c|}{`r ad(c0702)`} & \multicolumn{1}{c|}{`r ad(c0802)`} & \multicolumn{1}{c|}{`r ad(c0902)`} & \multicolumn{1}{c|}{`r ad(c1002)`} & \multicolumn{1}{c|}{`r ad(c1102)`} & \multicolumn{1}{c|}{`r ad(c1202)`} & \multicolumn{1}{c|}{`r ad(c1302)`} & \multicolumn{1}{c|}{`r ad(c1402)`} & `r ad(c1502)` \\ \hline
+الثالث المتوسط                              & \multicolumn{1}{c|}{`r ad(c0103)`}             & \multicolumn{1}{c|}{`r ad(c0203)`}             & `r ad(c0303)`               & \multicolumn{1}{c|}{`r ad(c0403)`}             & \multicolumn{1}{c|}{`r ad(c0503)`}             & `r ad(c0603)`               & \multicolumn{1}{c|}{`r ad(c0703)`} & \multicolumn{1}{c|}{`r ad(c0803)`} & \multicolumn{1}{c|}{`r ad(c0903)`} & \multicolumn{1}{c|}{`r ad(c1003)`} & \multicolumn{1}{c|}{`r ad(c1103)`} & \multicolumn{1}{c|}{`r ad(c1203)`} & \multicolumn{1}{c|}{`r ad(c1303)`} & \multicolumn{1}{c|}{`r ad(c1403)`} & `r ad(c1503)` \\ \hline
+الرابع العلمي                               & \multicolumn{1}{c|}{`r ad(c0104)`}             & \multicolumn{1}{c|}{`r ad(c0204)`}             & `r ad(c0304)`               & \multicolumn{1}{c|}{`r ad(c0404)`}             & \multicolumn{1}{c|}{`r ad(c0504)`}             & `r ad(c0604)`               & \multicolumn{1}{c|}{`r ad(c0704)`} & \multicolumn{1}{c|}{`r ad(c0804)`} & \multicolumn{1}{c|}{`r ad(c0904)`} & \multicolumn{1}{c|}{`r ad(c1004)`} & \multicolumn{1}{c|}{`r ad(c1104)`} & \multicolumn{1}{c|}{`r ad(c1204)`} & \multicolumn{1}{c|}{`r ad(c1304)`} & \multicolumn{1}{c|}{`r ad(c1404)`} & `r ad(c1504)` \\ \hline
+الرابع الادبي                               & \multicolumn{1}{c|}{`r ad(c0105)`}             & \multicolumn{1}{c|}{`r ad(c0205)`}             & `r ad(c0305)`               & \multicolumn{1}{c|}{`r ad(c0405)`}             & \multicolumn{1}{c|}{`r ad(c0505)`}             & `r ad(c0605)`               & \multicolumn{1}{c|}{`r ad(c0705)`} & \multicolumn{1}{c|}{`r ad(c0805)`} & \multicolumn{1}{c|}{`r ad(c0905)`} & \multicolumn{1}{c|}{`r ad(c1005)`} & \multicolumn{1}{c|}{`r ad(c1105)`} & \multicolumn{1}{c|}{`r ad(c1205)`} & \multicolumn{1}{c|}{`r ad(c1305)`} & \multicolumn{1}{c|}{`r ad(c1405)`} & `r ad(c1505)` \\ \hline
+الرابع الفنون                               & \multicolumn{1}{c|}{`r ad(c0106)`}             & \multicolumn{1}{c|}{`r ad(c0206)`}             & `r ad(c0306)`               & \multicolumn{1}{c|}{`r ad(c0406)`}             & \multicolumn{1}{c|}{`r ad(c0506)`}             & `r ad(c0606)`               & \multicolumn{1}{c|}{`r ad(c0706)`} & \multicolumn{1}{c|}{`r ad(c0806)`} & \multicolumn{1}{c|}{`r ad(c0906)`} & \multicolumn{1}{c|}{`r ad(c1006)`} & \multicolumn{1}{c|}{`r ad(c1106)`} & \multicolumn{1}{c|}{`r ad(c1206)`} & \multicolumn{1}{c|}{`r ad(c1306)`} & \multicolumn{1}{c|}{`r ad(c1406)`} & `r ad(c1506)` \\ \hline
+الخامس العلمي                               & \multicolumn{1}{c|}{`r ad(c0107)`}             & \multicolumn{1}{c|}{`r ad(c0207)`}             & `r ad(c0307)`               & \multicolumn{1}{c|}{`r ad(c0407)`}             & \multicolumn{1}{c|}{`r ad(c0507)`}             & `r ad(c0607)`               & \multicolumn{1}{c|}{`r ad(c0707)`} & \multicolumn{1}{c|}{`r ad(c0807)`} & \multicolumn{1}{c|}{`r ad(c0907)`} & \multicolumn{1}{c|}{`r ad(c1007)`} & \multicolumn{1}{c|}{`r ad(c1107)`} & \multicolumn{1}{c|}{`r ad(c1207)`} & \multicolumn{1}{c|}{`r ad(c1307)`} & \multicolumn{1}{c|}{`r ad(c1407)`} & `r ad(c1507)` \\ \hline
+الخامس الادبي                               & \multicolumn{1}{c|}{`r ad(c0108)`}             & \multicolumn{1}{c|}{`r ad(c0208)`}             & `r ad(c0308)`               & \multicolumn{1}{c|}{`r ad(c0408)`}             & \multicolumn{1}{c|}{`r ad(c0508)`}             & `r ad(c0608)`               & \multicolumn{1}{c|}{`r ad(c0708)`} & \multicolumn{1}{c|}{`r ad(c0808)`} & \multicolumn{1}{c|}{`r ad(c0908)`} & \multicolumn{1}{c|}{`r ad(c1008)`} & \multicolumn{1}{c|}{`r ad(c1108)`} & \multicolumn{1}{c|}{`r ad(c1208)`} & \multicolumn{1}{c|}{`r ad(c1308)`} & \multicolumn{1}{c|}{`r ad(c1408)`} & `r ad(c1508)` \\ \hline
+الخامس الفنون                               & \multicolumn{1}{c|}{`r ad(c0109)`}             & \multicolumn{1}{c|}{`r ad(c0209)`}             & `r ad(c0309)`               & \multicolumn{1}{c|}{`r ad(c0409)`}             & \multicolumn{1}{c|}{`r ad(c0509)`}             & `r ad(c0609)`               & \multicolumn{1}{c|}{`r ad(c0709)`} & \multicolumn{1}{c|}{`r ad(c0809)`} & \multicolumn{1}{c|}{`r ad(c0909)`} & \multicolumn{1}{c|}{`r ad(c1009)`} & \multicolumn{1}{c|}{`r ad(c1109)`} & \multicolumn{1}{c|}{`r ad(c1209)`} & \multicolumn{1}{c|}{`r ad(c1309)`} & \multicolumn{1}{c|}{`r ad(c1409)`} & `r ad(c1509)` \\ \hline
+السادس العلمي                               & \multicolumn{1}{c|}{`r ad(c0110)`}             & \multicolumn{1}{c|}{`r ad(c0210)`}             & `r ad(c0310)`               & \multicolumn{1}{c|}{`r ad(c0410)`}             & \multicolumn{1}{c|}{`r ad(c0510)`}             & `r ad(c0610)`               & \multicolumn{1}{c|}{`r ad(c0710)`} & \multicolumn{1}{c|}{`r ad(c0810)`} & \multicolumn{1}{c|}{`r ad(c0910)`} & \multicolumn{1}{c|}{`r ad(c1010)`} & \multicolumn{1}{c|}{`r ad(c1110)`} & \multicolumn{1}{c|}{`r ad(c1210)`} & \multicolumn{1}{c|}{`r ad(c1310)`} & \multicolumn{1}{c|}{`r ad(c1410)`} & `r ad(c1510)` \\ \hline
+السادس الادبي                               & \multicolumn{1}{c|}{`r ad(c0111)`}             & \multicolumn{1}{c|}{`r ad(c0211)`}             & `r ad(c0311)`               & \multicolumn{1}{c|}{`r ad(c0411)`}             & \multicolumn{1}{c|}{`r ad(c0511)`}             & `r ad(c0611)`               & \multicolumn{1}{c|}{`r ad(c0711)`} & \multicolumn{1}{c|}{`r ad(c0811)`} & \multicolumn{1}{c|}{`r ad(c0911)`} & \multicolumn{1}{c|}{`r ad(c1011)`} & \multicolumn{1}{c|}{`r ad(c1111)`} & \multicolumn{1}{c|}{`r ad(c1211)`} & \multicolumn{1}{c|}{`r ad(c1311)`} & \multicolumn{1}{c|}{`r ad(c1411)`} & `r ad(c1511)` \\ \hline
+السادس الفنون                               & \multicolumn{1}{c|}{`r ad(c0112)`}             & \multicolumn{1}{c|}{`r ad(c0212)`}             & `r ad(c0312)`               & \multicolumn{1}{c|}{`r ad(c0412)`}             & \multicolumn{1}{c|}{`r ad(c0512)`}             & `r ad(c0612)`               & \multicolumn{1}{c|}{`r ad(c0712)`} & \multicolumn{1}{c|}{`r ad(c0812)`} & \multicolumn{1}{c|}{`r ad(c0912)`} & \multicolumn{1}{c|}{`r ad(c1012)`} & \multicolumn{1}{c|}{`r ad(c1112)`} & \multicolumn{1}{c|}{`r ad(c1212)`} & \multicolumn{1}{c|}{`r ad(c1312)`} & \multicolumn{1}{c|}{`r ad(c1412)`} & `r ad(c1512)` \\ \hline
+المجموع                                     & \multicolumn{1}{c|}{`r ad(c0113)`}             & \multicolumn{1}{c|}{`r ad(c0213)`}             & `r ad(c0313)`               & \multicolumn{1}{c|}{`r ad(c0413)`}             & \multicolumn{1}{c|}{`r ad(c0513)`}             & `r ad(c0613)`               & \multicolumn{1}{c|}{`r ad(c0713)`} & \multicolumn{1}{c|}{`r ad(c0813)`} & \multicolumn{1}{c|}{`r ad(c0913)`} & \multicolumn{1}{c|}{`r ad(c1013)`} & \multicolumn{1}{c|}{`r ad(c1113)`} & \multicolumn{1}{c|}{`r ad(c1213)`} & \multicolumn{1}{c|}{`r ad(c1313)`} & \multicolumn{1}{c|}{`r ad(c1413)`} & `r ad(c1513)` \\ \hline
 \end{tabular}
 %}
 \end{table}

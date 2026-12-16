@@ -73,7 +73,7 @@ by <- "2027/2026"
 \newpage
 
 \GovChapterPage{رياض الاطفال}
-\section{التعليم الحكومي}
+\section{الحكومي}
 ```
 ```{r, include=FALSE}
 df <- df_original %>%filter(book_class == "kg", ownership == "gov")
@@ -98,11 +98,15 @@ df <- df_original %>%filter(book_class == "kg", ownership == "gov")
 ```
 ```{r, child='file//kg//table9.Rmd'}
 ```
+```{r, child='file//kg//table10.Rmd'}
+```
+```{r, child='file//kg//table11.Rmd'}
+```
 
 
 ```{=latex}
 \newpage
-\section{التعليم الاهلي}
+\section{الاهلي}
 \setcounter{table}{0}
 ```
 
@@ -129,14 +133,18 @@ df <- df_original %>%filter(book_class == "kg", ownership == "priv")
 ```
 ```{r, child='file//kg//table9.Rmd'}
 ```
+```{r, child='file//kg//table10.Rmd'}
+```
+```{r, child='file//kg//table11.Rmd'}
+```
 
 
 
 
 ```{=latex}
 \newpage
-\GovChapterPage{الابتدائي}
-\section{التعليم الحكومي}
+\GovChapterPage{التعليم الابتدائي}
+\section{الحكومي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -177,7 +185,7 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "pri",ownership ==
 
 ```{=latex}
 \newpage
-\section{التعليم الاهلي}
+\section{الاهلي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -213,6 +221,46 @@ df <- df_original %>%filter(book_class == "pri", sch_class == "pri", ownership =
 ```
 ```{r, child='file//pri//table14.Rmd'}
 ```
+
+```{=latex}
+\newpage
+\section{الوقف الشيعي}
+\setcounter{table}{0}
+```
+```{r, include=FALSE}
+df <- df_original %>%filter(book_class == "pri", sch_class == "pri", ownership == "shia")
+```
+
+
+```{r, child='file//pri//table1.Rmd'}
+```
+```{r, child='file//pri//table2.Rmd'}
+```
+```{r, child='file//pri//table3.Rmd'}
+```
+```{r, child='file//pri//table4.Rmd'}
+```
+```{r, child='file//pri//table5.Rmd'}
+```
+```{r, child='file//pri//table6.Rmd'}
+```
+```{r, child='file//pri//table7.Rmd'}
+```
+```{r, child='file//pri//table8.Rmd'}
+```
+```{r, child='file//pri//table9.Rmd'}
+```
+```{r, child='file//pri//table10.Rmd'}
+```
+```{r, child='file//pri//table11.Rmd'}
+```
+```{r, child='file//pri//table12.Rmd'}
+```
+```{r, child='file//pri//table13.Rmd'}
+```
+```{r, child='file//pri//table14.Rmd'}
+```
+
 
 
 ```{=latex}
@@ -286,10 +334,32 @@ df <- df_original %>%filter(special_cls_btu == "1")
 ```{r, child='file//special_cls//table4.Rmd'}
 ```
 
+
+```{=latex}
+\newpage
+\GovChapterPage{التعليم الاساسي}
+\setcounter{table}{0}
+```
+```{r, include=FALSE}
+df <- df_original %>%filter(book_class == "pri", sch_class == "bas")
+```
+
+```{r, child='file//bas//table1.Rmd'}
+```
+```{r, child='file//bas//table2.Rmd'}
+```
+```{r, child='file//bas//table3.Rmd'}
+```
+```{r, child='file//bas//table4.Rmd'}
+```
+```{r, child='file//bas//table5.Rmd'}
+```
+
+
 ```{=latex}
 \newpage
 \GovChapterPage{الثانوي}
-\section{التعليم الحكومي}
+\section{الحكومي}
 \setcounter{table}{0}
 ```
 ```{r, include=FALSE}
@@ -334,56 +404,12 @@ df <- df_original %>%filter(book_class == "sec", ownership == "gov")
 ```
 
 
-```{=latex}
-\newpage
-\section{التعليم الأهلي}
-\setcounter{table}{0}
-```
-```{r, include=FALSE}
-df <- df_original %>%filter(book_class == "sec", ownership == "priv")
-```
 
-```{r, child='file//sec//table1.Rmd'}
-```
-```{r, child='file//sec//table2.Rmd'}
-```
-```{r, child='file//sec//table3.Rmd'}
-```
-```{r, child='file//sec//table4.Rmd'}
-```
-```{r, child='file//sec//table5.Rmd'}
-```
-```{r, child='file//sec//table6.Rmd'}
-```
-```{r, child='file//sec//table7.Rmd'}
-```
-```{r, child='file//sec//table8.Rmd'}
-```
-```{r, child='file//sec//table9.Rmd'}
-```
-```{r, child='file//sec//table10.Rmd'}
-```
-```{r, child='file//sec//table11.Rmd'}
-```
-```{r, child='file//sec//table12.Rmd'}
-```
-```{r, child='file//sec//table13.Rmd'}
-```
-```{r, child='file//sec//table14.Rmd'}
-```
-```{r, child='file//sec//table15.Rmd'}
-```
-```{r, child='file//sec//table16.Rmd'}
-```
-```{r, child='file//sec//table17.Rmd'}
-```
-```{r, child='file//sec//table18.Rmd'}
-```
 
 
 
 \newpage
-\section{مدارس المتميزين}
+\subsection{مدارس المتميزين}
 \setcounter{table}{0}
 
 ```{r, include=FALSE}
@@ -433,7 +459,7 @@ df <- df_original %>%
 ```
 
 \newpage
-\section{مدارس المتفوقين}
+\subsection{مدارس المتفوقين}
 \setcounter{table}{0}
 
 ```{r, include=FALSE}
@@ -483,12 +509,110 @@ df <- df_original %>%
 ```{r, child='file//sec//table18.Rmd'}
 ```
 
+\newpage
+\subsection{مدارس الموهوبين}
+\setcounter{table}{0}
+
+```{r, include=FALSE}
+df <- df_original %>%
+  filter(
+    book_class == "sec",
+    ownership == "gov",
+    sch_stat_no %in% c(1400753)
+      
+  )
+```
+```{r, child='file//sec//table1.Rmd'}
+```
+```{r, child='file//sec//table2.Rmd'}
+```
+```{r, child='file//sec//table3.Rmd'}
+```
+```{r, child='file//sec//table4.Rmd'}
+```
+```{r, child='file//sec//table5.Rmd'}
+```
+```{r, child='file//sec//table6.Rmd'}
+```
+```{r, child='file//sec//table7.Rmd'}
+```
+```{r, child='file//sec//table8.Rmd'}
+```
+```{r, child='file//sec//table9.Rmd'}
+```
+```{r, child='file//sec//table10.Rmd'}
+```
+```{r, child='file//sec//table11.Rmd'}
+```
+```{r, child='file//sec//table12.Rmd'}
+```
+```{r, child='file//sec//table13.Rmd'}
+```
+```{r, child='file//sec//table14.Rmd'}
+```
+```{r, child='file//sec//table15.Rmd'}
+```
+```{r, child='file//sec//table16.Rmd'}
+```
+```{r, child='file//sec//table17.Rmd'}
+```
+```{r, child='file//sec//table18.Rmd'}
+```
+
+
+```{=latex}
+\newpage
+\section{الأهلي}
+\setcounter{table}{0}
+```
+```{r, include=FALSE}
+df <- df_original %>%filter(book_class == "sec", ownership == "priv")
+```
+
+```{r, child='file//sec//table1.Rmd'}
+```
+```{r, child='file//sec//table2.Rmd'}
+```
+```{r, child='file//sec//table3.Rmd'}
+```
+```{r, child='file//sec//table4.Rmd'}
+```
+```{r, child='file//sec//table5.Rmd'}
+```
+```{r, child='file//sec//table6.Rmd'}
+```
+```{r, child='file//sec//table7.Rmd'}
+```
+```{r, child='file//sec//table8.Rmd'}
+```
+```{r, child='file//sec//table9.Rmd'}
+```
+```{r, child='file//sec//table10.Rmd'}
+```
+```{r, child='file//sec//table11.Rmd'}
+```
+```{r, child='file//sec//table12.Rmd'}
+```
+```{r, child='file//sec//table13.Rmd'}
+```
+```{r, child='file//sec//table14.Rmd'}
+```
+```{r, child='file//sec//table15.Rmd'}
+```
+```{r, child='file//sec//table16.Rmd'}
+```
+```{r, child='file//sec//table17.Rmd'}
+```
+```{r, child='file//sec//table18.Rmd'}
+```
+
+
 
 ```{r, include=FALSE}
 df <- df_original
 ```
 \clearpage
-\GovChapterPage{المؤشرات العامة للمؤسسات التعليمية}
+\GovChapterPage{إحصاءات عامة}
 
 \section{أعداد المؤسسات التعليمية بحسب القضاء والناحية  ونوع العائدية  والجنس}
 \setcounter{table}{0}
@@ -496,22 +620,8 @@ df <- df_original
 ```{r, child='file//sum//ownership//table1.Rmd'}
 ```
 
-\newpage
-\subsection{أعداد المؤسسات التعليمية  بحسب نوع البيئة (حضر، ريف)}
-```{r, child='file//sum//sch_env//table1.Rmd'}
-```
+\section{أعداد المؤسسات التعليمية بحسب التصنيف  ونوع العائدية  والجنس}
 
 ```{r, child='file//sum//ownership//table2.Rmd'}
-```
-
-
-```{r, child='file//sum//sch_env//table2.Rmd'}
-```
-
-\newpage
-\subsection{أعداد المؤسسات التعليمية  بحسب نوع الدوام (صباحاً، ظهراً، صباحاً وظهراً، مساءً)}
-```{r, child='file//sum//shift//table1.Rmd'}
-```
-```{r, child='file//sum//shift//table2.Rmd'}
 ```
 

@@ -1,59 +1,28 @@
 ```{r table6, include=FALSE}
+c11 <- nrow(df[which(df$bld_type == "sch"),])
+c21 <- nrow(df[which(df$bld_type == "non_sch"),])
 
+c31 <- nrow(df[which(df$occupancy == "sgl"),])
+c41 <- nrow(df[which(df$occupancy == "dbl"),])
+c51 <- nrow(df[which(df$occupancy == "multi"),])
+c61 <- c31 + c41 + c51
 
-c11 <- sum(as.numeric(df$staff_state_active_male), na.rm = TRUE)
-c12 <- sum(as.numeric(df$staff_state_scholar_male), na.rm = TRUE)
-c13 <- sum(as.numeric(df$staff_state_study_male), na.rm = TRUE)
-c14 <- sum(as.numeric(df$staff_state_escort_male), na.rm = TRUE)
-c15 <- sum(as.numeric(df$staff_state_unpaid_male), na.rm = TRUE)
-c16 <- sum(as.numeric(df$staff_state_sick_male), na.rm = TRUE)
-c17 <- sum(as.numeric(df$staff_state_maternity_male), na.rm = TRUE)
-c18 <- sum(as.numeric(df$staff_state_seconded_male), na.rm = TRUE)
-c19 <- sum(as.numeric(df$staff_state_leave45_male), na.rm = TRUE)
-c110 <- c11 + c12 + c13 + c14 + c15 + c16 + c17 + c18 + c19
-
-c21 <- sum(as.numeric(df$staff_state_active_female), na.rm = TRUE)
-c22 <- sum(as.numeric(df$staff_state_scholar_female), na.rm = TRUE)
-c23 <- sum(as.numeric(df$staff_state_study_female), na.rm = TRUE)
-c24 <- sum(as.numeric(df$staff_state_escort_female), na.rm = TRUE)
-c25 <- sum(as.numeric(df$staff_state_unpaid_female), na.rm = TRUE)
-c26 <- sum(as.numeric(df$staff_state_sick_female), na.rm = TRUE)
-c27 <- sum(as.numeric(df$staff_state_maternity_female), na.rm = TRUE)
-c28 <- sum(as.numeric(df$staff_state_seconded_female), na.rm = TRUE)
-c29 <- sum(as.numeric(df$staff_state_leave45_female), na.rm = TRUE)
-c210 <- c21 + c22 + c23 + c24 + c25 + c26 + c27 + c28 + c29
-
-c31 <- sum(as.numeric(df$staff_state_active_total_calc), na.rm = TRUE)
-c32 <- sum(as.numeric(df$staff_state_scholar_total_calc), na.rm = TRUE)
-c33 <- sum(as.numeric(df$staff_state_study_total_calc), na.rm = TRUE)
-c34 <- sum(as.numeric(df$staff_state_escort_total_calc), na.rm = TRUE)
-c35 <- sum(as.numeric(df$staff_state_unpaid_total_calc), na.rm = TRUE)
-c36 <- sum(as.numeric(df$staff_state_sick_total_calc), na.rm = TRUE)
-c37 <- sum(as.numeric(df$staff_state_maternity_total_calc), na.rm = TRUE)
-c38 <- sum(as.numeric(df$staff_state_seconded_total_calc), na.rm = TRUE)
-c39 <- sum(as.numeric(df$staff_state_leave45_total_calc), na.rm = TRUE)
-c310 <- c31 + c32 + c33 + c34 + c35 + c36 + c37 + c38 + c39
-
+c71 <- nrow(df[which(df$has_san == "1"),])
+c81 <- nrow(df[which(df$drink_water == "1"),])
+c91 <- nrow(df[which(df$has_sewer == "1"),])
+c101<- nrow(df[which(df$has_fence == "1"),])
 ```
 
 ```{=latex}
 \begin{table}[H]
 \centering
 \Large
-\caption[]{عدد اعضاء الهئية التدريسية حسب الحالة الوظيفية}
-\begin{tabular}{|cc|c|c|c|}
+\caption{عدد الابنية المدرسية ونوع لخدمات}
+\begin{tabular}{|cc|ccc|c|cccc|}
 \hline
-\multicolumn{2}{|c|}{الحالة الوظيفية}                                               & ذكور         & اناث         & المجموع      \\ \hline
-\multicolumn{2}{|c|}{داخل قوة العمل}                                                & `r ad(c11)`  & `r ad(c21)`  & `r ad(c31)`  \\ \hline
-\multicolumn{1}{|c|}{\multirow{8}{*}{خارج قوة العمل}} & بعثة او زمالة دراسية        & `r ad(c12)`  & `r ad(c22)`  & `r ad(c32)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & اجازة دراسية                & `r ad(c13)`  & `r ad(c23)`  & `r ad(c33)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & اجازة مصاحبة                & `r ad(c14)`  & `r ad(c24)`  & `r ad(c34)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & اجازة بدون راتب             & `r ad(c15)`  & `r ad(c25)`  & `r ad(c35)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & اجازة مرضية طويلة           & `r ad(c16)`  & `r ad(c26)`  & `r ad(c36)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & اجازة امومة                 & `r ad(c17)`  & `r ad(c27)`  & `r ad(c37)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & تنسيب الى جهات اخرى         & `r ad(c18)`  & `r ad(c28)`  & `r ad(c38)`  \\ \cline{2-5} 
-\multicolumn{1}{|c|}{}                                & `r ad(4)` - `r ad(5)` سنوات & `r ad(c19)`  & `r ad(c29)`  & `r ad(c39)`  \\ \hline
-\multicolumn{2}{|c|}{المجموع الكلي}                                                 & `r ad(c110)` & `r ad(c210)` & `r ad(c310)` \\ \hline
+\multicolumn{2}{|c|}{عدد الأبنية حسب نوعها}     & \multicolumn{3}{c|}{عدد الابنية التي تشغلها}                                      & \multirow{2}{*}{المجموع الكلي للابنية} & \multicolumn{4}{c|}{عدد الابنية حسب الخدمات}                                                                                                          \\ \cline{1-5} \cline{7-10} 
+\multicolumn{1}{|c|}{مدرسي}       & غير مدرسي   & \multicolumn{1}{c|}{مدرسة واحدة} & \multicolumn{1}{c|}{مدرستان}     & ثلاث فاكثر  &                                        & \multicolumn{1}{c|}{تتوفر فيها مرافق صحية} & \multicolumn{1}{c|}{المزودة بخدمة ماء} & \multicolumn{1}{c|}{المزودة بخدمة مجاري} & تحتوي على سياج مدرسي \\ \hline
+\multicolumn{1}{|c|}{`r ad(c11)`} & `r ad(c21)` & \multicolumn{1}{c|}{`r ad(c31)`} & \multicolumn{1}{c|}{`r ad(c41)`} & `r ad(c51)` & `r ad(c61)`                            & \multicolumn{1}{c|}{`r ad(c71)`}           & \multicolumn{1}{c|}{`r ad(c81)`}       & \multicolumn{1}{c|}{`r ad(c91)`}         & `r ad(c101)`         \\ \hline
 \end{tabular}%
 \end{table}
 ```

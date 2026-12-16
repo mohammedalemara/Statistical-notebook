@@ -42,6 +42,8 @@
 \setdefaultlanguage[numerals=eastern]{arabic}
 \setotherlanguage{english}
 \setfontfamily\arabicfont[Script=Arabic]{Arial}
+% [جديد] خط عربي للنص أحادي المسافة (\texttt، الكود، الروابط) حتى لا يظهر خطأ polyglossia
+\newfontfamily\arabicfonttt[Script=Arabic]{Arial}
 \setmainfont{Arial}
 
 %==================================================
@@ -69,6 +71,12 @@
 %==================================================
 % دعم الخيار [H] لتثبيت الجداول والأشكال في مكانها
 %==================================================
+% [جديد] هامش التجليد العلوي (سبايرول من الأعلى): شريط أبيض فارغ أعلى كل صفحة
+% يُضاف فوق الهامش العلوي في كل الصفحات (العادية، واجهات الفصول، قائمة المحتويات)
+%==================================================
+\newlength{\GovBindTop}
+\setlength{\GovBindTop}{1.5cm}
+%==================================================
 % ضبط هوامش الصفحة وأبعاد الورقة
 %==================================================
 \geometry{
@@ -77,7 +85,7 @@
 	left=1cm,
 	right=1cm,
 	bottom=1.9cm,   % [معدّل] كان 1cm؛ لرفع التذييل عن حافة الورقة
-	top=0.5cm,
+	top=\dimexpr0.5cm+\GovBindTop\relax,   % [معدّل] كان 0.5cm؛ أضيف هامش التجليد
 	includehead,
 	headheight=35pt,
 	headsep=0pt,
@@ -115,14 +123,17 @@
 
 \renewcommand{\sectionmark}[1]{%
 	\gdef\CurrentSection{#1}%
+	\ifdefined\@currentHref\xdef\GovSecHref{\@currentHref}\fi   % [جديد] مرساة القسم للروابط في غلاف الفصل
+	\GovTocWriteSec{#1}%   % [جديد] تسجيل القسم لقائمة المحتويات المصممة
 	\gdef\CurrentSubsection{}%
-	\markright{\chaptername\ \thechapter\ - \CurrentSection}%   % [معدّل] الفصل - القسم
+	% [معدّل] لا يغيّر القسم علامة الرأس: الرأس يعرض الفصل وعنوانه فقط (تُضبط في \GovChapterPage)
 	\protected@write\@auxout{}{\string\GovAddSec{\number\value{chapter}}{#1}{\thepage}}%
 }
 
 \renewcommand{\subsectionmark}[1]{%
+	\GovTocWriteSub{#1}%   % [جديد] تسجيل القسم الفرعي لقائمة المحتويات المصممة
 	\gdef\CurrentSubsection{#1}%
-	\markright{\chaptername\ \thechapter\ - \CurrentSection\ - \CurrentSubsection}%   % [معدّل]
+	% [معدّل] لا يغيّر القسم الفرعي علامة الرأس
 }
 
 \makeatother
@@ -140,7 +151,10 @@
 % \renewcommand{\GovLogoFile}{اسم_آخر.png}   \setlength{\GovLogoHeight}{1cm}
 \newcommand{\GovLogoFile}{image/moe_logo.png}
 \newlength{\GovLogoHeight}
-\setlength{\GovLogoHeight}{1cm}
+\setlength{\GovLogoHeight}{1.4cm}   % [معدّل] كان 1cm: تكبير شعار الرأس
+% [جديد] رفع الشعار إلى الأعلى (قيمة سالبة تُنزله)
+\newlength{\GovLogoRaise}
+\setlength{\GovLogoRaise}{0.25cm}
 % [قديم] بقي معرّفاً للتوافق فقط
 \newcommand{\GovLogo}{}
 % شريط تقدم الصفحات في التذييل (يُقسم الخط إلى لونين): \GovProgresstrue لتفعيله
@@ -158,7 +172,7 @@
 }
 \AddToShipoutPictureBG{%
 	\ifGovTint
-	\AtPageUpperLeft{\raisebox{-\GovHeadBandH}[0pt][0pt]{\color{GovTint}\rule{\paperwidth}{\GovHeadBandH}}}%
+	\AtPageUpperLeft{\raisebox{-\GovHeadBandH}[0pt][0pt]{\color{GovTint}\rule{\paperwidth}{\GovHeadBandH}}}%   % الخلفية متصلة حتى حافة الورقة (تشمل هامش التجليد)
 	\AtPageLowerLeft{\color{GovTint}\rule{\paperwidth}{\GovFootBandH}}%
 	\fi
 }
@@ -179,7 +193,7 @@
 % الرأس: يرفع/يخفض الصندوق ليصبح مركزه في منتصف المسافة بين حافة الورقة العلوية وخط الرأس
 \newcommand{\GovHeadMid}[1]{%
 	\savebox{\GovBoxA}{#1}%
-	\setlength{\GovShiftA}{\dimexpr 0.5\GovHeadBandH-\GovHeadBase-0.5\ht\GovBoxA+0.5\dp\GovBoxA\relax}%
+	\setlength{\GovShiftA}{\dimexpr 0.5\GovHeadBandH-0.5\GovBindTop-\GovHeadBase-0.5\ht\GovBoxA+0.5\dp\GovBoxA\relax}%   % [معدّل] التوسيط تحت هامش التجليد
 	\raisebox{\GovShiftA}[0pt][0pt]{\usebox{\GovBoxA}}%
 }
 % التذييل: يوسّط الصندوق بين أسفل خط التذييل وحافة الورقة السفلية
@@ -205,7 +219,7 @@
 \newcommand{\GovHeadCenter}{%
 	\rule[-8pt]{0pt}{25pt}%
 	\IfFileExists{\GovLogoFile}{%
-		\GovHeadMid{\includegraphics[height=\GovLogoHeight]{\GovLogoFile}}%
+		\raisebox{\GovLogoRaise}[0pt][0pt]{\GovHeadMid{\includegraphics[height=\GovLogoHeight]{\GovLogoFile}}}%   % [معدّل] رفع الشعار
 	}{}%
 }
 % الرأس - يمين: ترويسة رسمية من ثلاثة أسطر مع فاصل رفيع جهة الشعار
@@ -488,12 +502,13 @@
 % - لوحة كحلية مائلة جهة اليسار: أعمدة بيانية صاعدة بمحاور وسنوات + خط اتجاه
 %   + مخطط دائري بنسب + مصفوفة نقاط (مدرّج تكراري) + أرقام شفافة في الخلفية
 % - جهة اليمين: ترويسة رسمية + شارة رقم الفصل + عنوان الفصل
-%   + جدول «أقسام الفصل» بأسطر بيضاء (رقم القسم، العنوان، خط منقّط، الصفحة)
-% - أقسام الفصل تُقرأ تلقائياً من عناوين \section داخل الفصل (تحتاج ترجمتين متتاليتين)
+%   + قائمة «جداول الفصل» مجمّعة تحت عناوين الأقسام (رقم الجدول، عنوانه، خط منقّط، الصفحة)
+% - [معدّل] جداول الفصل تُقرأ تلقائياً من تسميات \caption للجداول داخل الفصل (تحتاج ترجمتين متتاليتين)
 % الاستخدام في الـ Rmd كما هو:  \GovChapterPage{عنوان الفصل}
 % ==================================================
 \usetikzlibrary{shadings,arrows.meta}
 \newcommand{\GovChapterLogoHeight}{2.6cm}   % للتوافق مع الإصدارات السابقة
+\newcommand{\GovChNumGap}{0.15}   % [جديد] المسافة بين شارة رقم الفصل واسمه (سم)
 \newcommand{\GovChapterPalette}{1}          % للتوافق مع الإصدارات السابقة (غير مستخدم)
 
 % ---------- تحويل الأرقام الإنجليزية إلى هندية: \GovHindi{نص أو عدّاد} ----------
@@ -551,19 +566,142 @@
 	\end{scope}\end{scope}%
 }
 
+% ---------- [معدّل] تخزين جداول كل فصل مجمّعة حسب القسم (من تسميات الجداول \caption) ----------
+% كل تسمية جدول تُكتب في قائمة الجداول عبر \addcontentsline{lot}، فنلتقطها ونسجلها في ملف aux مع رقم الفصل،
+% وعند أول جدول في كل قسم يُسجَّل قبله عنوان القسم ورقمه
+\newcommand{\GovAddTabEntry}[2]{% #1 الفصل، #2 العنصر
+	\ifcsname GovTabs@#1\endcsname\else\expandafter\gdef\csname GovTabs@#1\endcsname{}\fi
+	\expandafter\gappto\csname GovTabs@#1\endcsname{#2}%
+}
+% [معدّل] الوسيط الأخير هو مرساة الرابط (للنقر والانتقال). الأسماء القديمة باقية لتجاهل ملف aux سابق
+\newcommand{\GovAddTab}[3]{}
+\newcommand{\GovAddTabSec}[3]{}
+\newcommand{\GovAddTabL}[4]{\GovAddTabEntry{#1}{\GovTabItem{#2}{#3}{#4}}}
+\newcommand{\GovAddTabSecL}[4]{\GovAddTabEntry{#1}{\GovTabSec{#2}{#3}{#4}}}
+\newcommand{\GovTabItem}[3]{}
+\newcommand{\GovTabSec}[3]{}
+\def\GovSecHref{}
+% طريقة كتابة الأرقام (رقم الجدول/القسم/الصفحة) في القائمة: \RL مثل تسميات الجداول وقائمة الجداول
+% (إن أردت الاتجاه المعاكس غيّر \RL إلى \LR)
+\newcommand{\GovNum}[1]{\RL{\GovHindi{#1}}}
+% مع XeLaTeX تحتاج المنطقة الفارغة إلى \XeTeXLinkBox لتصبح قابلة للنقر
+\newcommand{\GovLinkBox}[1]{\ifdefined\XeTeXLinkBox\XeTeXLinkBox{#1}\else#1\fi}
+% رابط يغطي السطر كاملاً: #1 المرساة، #2 العرض، #3 نصف الارتفاع (يُتجاهل إن لم توجد مرساة أو hyperref)
+\newcommand{\GovRowLink}[3]{%
+	\ifdefined\hyperlink\ifx\relax#1\relax\else
+	\node[inner sep=0pt, anchor=east] at (0,0) {\hypersetup{pdfborder={0 0 0}}\hyperlink{#1}{\GovLinkBox{\rule[-\dimexpr#3\relax]{0pt}{2\dimexpr#3\relax}\hspace*{#2}}}};%
+	\fi\fi
+}
+\def\GovLastTabSec{}
+\makeatletter
+\newcommand{\GovWriteTab}[2]{\protected@write\@auxout{}{\string\GovAddTabL{#1}{#2}{\thepage}{\ifdefined\@currentHref\@currentHref\fi}}}
+\newcommand{\GovWriteTabSec}[1]{\protected@write\@auxout{}{\string\GovAddTabSecL{#1}{\thesection}{\CurrentSection}{\GovSecHref}}}
+\let\GovOldACL\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+	\GovOldACL{#1}{#2}{#3}%
+	\edef\GovTmpA{#1}\def\GovTmpB{lot}%
+	\ifx\GovTmpA\GovTmpB
+	\edef\GovTmpCh{\number\value{chapter}}%
+	\edef\GovTmpKey{\number\value{chapter}-\number\value{section}}%
+	\ifnum\value{section}>0
+	\ifx\GovTmpKey\GovLastTabSec\else
+	\expandafter\GovWriteTabSec\expandafter{\GovTmpCh}%
+	\fi
+	\fi
+	\global\let\GovLastTabSec\GovTmpKey
+	\expandafter\GovWriteTab\expandafter{\GovTmpCh}{#3}%
+	\fi
+}
+\makeatother
+% يفصل مدخل الجدول «\numberline{رقم}{عنوان}» إلى رقم الجدول وعنوانه
+\newcommand{\GovSplitTab}[1]{%
+	\gdef\GovTabNum{}\gdef\GovTabTxt{#1}%
+	\setbox0\hbox{\def\numberline##1##2{\gdef\GovTabNum{##1}\gdef\GovTabTxt{##2}}#1}%
+}
+% العدّ: كل جدول وكل عنوان قسم يأخذ سطراً
+\newcounter{GovSecN}
+\newcommand{\GovTabItemCount}[3]{\stepcounter{GovIdx}}
+\newcommand{\GovTabSecCount}[3]{\stepcounter{GovIdx}\stepcounter{GovSecN}}
+% ---------- [معدّل] توزيع القائمة: عمود واحد، وما لا يتسع يكمل في صفحات إضافية ----------
+\newcommand{\GovRowH}{0.95}   % ارتفاع السطر بالسنتيمتر (ثابت)
+\newcommand{\GovTabFont}{\large\bfseries}
+\newcommand{\GovSecGap}{0.3cm}   % المسافة بين رقم القسم وعنوانه في واجهة الفصل
+\newcommand{\GovContTop}{2.6} % بُعد بداية القائمة عن أعلى صفحة التكملة (سم)
+\newcounter{GovPgCur}         % الصفحة التي تُرسم الآن (0 = صفحة الغلاف)
+\newcounter{GovPgMax}         % آخر صفحة تحتاجها القائمة
+% يحوّل رقم السطر العام (GovIdx) إلى رقم الصفحة \GovPg ورقم السطر فيها \GovRow
+\newcommand{\GovSlotToPR}{%
+	\edef\GovS{\number\value{GovIdx}}%
+	\ifnum\GovS<\GovCapA\relax
+	\def\GovPg{0}\let\GovRow\GovS\def\GovLastRow{\number\numexpr\GovCapA-1\relax}%
+	\else
+	\pgfmathtruncatemacro{\GovPg}{1+floor((\GovS-\GovCapA)/\GovCapB)}%
+	\pgfmathtruncatemacro{\GovRow}{mod(\GovS-\GovCapA,\GovCapB)}%
+	\edef\GovLastRow{\number\numexpr\GovCapB-1\relax}%
+	\fi
+}
+% يحجز سطراً (#1=1 لعنوان قسم: لا يُترك وحده في آخر الصفحة) ويحدد هل يُرسم في الصفحة الحالية
+\newif\ifGovDrawIt
+\newcommand{\GovTakeSlot}[1]{%
+	\GovSlotToPR
+	\ifnum#1=1 \ifnum\GovRow=\GovLastRow\relax \stepcounter{GovIdx}\GovSlotToPR\fi\fi
+	\stepcounter{GovIdx}%
+	\ifnum\GovPg>\value{GovPgMax}\setcounter{GovPgMax}{\GovPg}\fi
+	\ifnum\GovPg=\value{GovPgCur}\GovDrawIttrue\else\GovDrawItfalse\fi
+	\pgfmathsetmacro{\GovYoff}{(\GovRow+0.5)*\GovRowH}%
+	\pgfmathsetmacro{\GovHalf}{0.40*\GovRowH}%
+	\pgfmathsetlength{\GovTWl}{(25.7-3.6)*1cm}%
+}
+% سطر جدول: رقم الجدول + عنوانه + خط منقّط + رقم الصفحة (مُزاح قليلاً تحت عنوان قسمه)
+\newcommand{\GovTabItemDraw}[3]{%
+	\GovTakeSlot{0}%
+	\ifGovDrawIt
+	\GovSplitTab{#1}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovYoff)}]
+			\draw[GovBlue, dotted, line width=1.1pt] (-24.7,-0.08) -- (-2.25,-0.08);
+			\fill[GovDeep] (-1.95,-\GovHalf) rectangle (-0.30,\GovHalf);
+			\fill[GovBlue] (-0.40,-\GovHalf) rectangle (-0.30,\GovHalf);
+			\node[text=white, font=\GovTabFont, inner sep=0pt] at (-1.14,0) {\GovNum{\GovTabNum}};
+			\node[anchor=east, fill=white, inner xsep=4pt, inner ysep=1pt, text=GovSlate, font=\GovTabFont] at (-2.10,0) {\adjustbox{max width=\GovTWl}{\RL{\GovTabTxt}}};
+			\node[anchor=west, fill=white, inner xsep=4pt, inner ysep=1pt, text=GovDeep, font=\GovTabFont] at (-25.65,0) {\GovNum{#2}};
+			\GovRowLink{#3}{25.7cm}{\GovHalf cm}
+	\end{scope}\end{scope}%
+	\fi
+}
+% سطر عنوان القسم: شريط فاتح بعرض القائمة + رقم القسم + عنوانه
+\newcommand{\GovTabSecDraw}[3]{%
+	\GovTakeSlot{1}%
+	\ifGovDrawIt
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovYoff)}]
+			\fill[GovLight] (-25.7,-\GovHalf) rectangle (0,\GovHalf);
+			\fill[GovBlue] (-0.12,-\GovHalf) rectangle (0,\GovHalf);
+			\node[anchor=east, text=GovBlue, font=\GovTabFont, inner sep=0pt](GovSN) at (-0.30,0) {\GovNum{#1}};
+			% [معدّل] العنوان يبدأ بعد رقم القسم مباشرة بمسافة \GovSecGap
+			\node[anchor=east, text=GovDeep, font=\GovTabFont, inner sep=0pt] at ([xshift=-\GovSecGap]GovSN.west) {\adjustbox{max width=\GovTWl}{\RL{#2}}};
+			\GovRowLink{#3}{25.7cm}{\GovHalf cm}
+	\end{scope}\end{scope}%
+	\fi
+}
+\newcommand{\GovTabsList}{\ifcsname GovTabs@\number\value{chapter}\endcsname\csname GovTabs@\number\value{chapter}\endcsname\fi}
+% تذييل صفحة الغلاف وصفحات التكملة
+\newcommand{\GovCoverFoot}{%
+	\draw[GovSilver, line width=0.7pt] (0,1.75) -- (\GCW,1.75);
+	\draw[GovDeep, line width=2.2pt] (25.0,1.75) -- (27.7,1.75);
+	\node[anchor=north east, text=GovGray, font=\normalsize\bfseries, inner sep=0pt] at (27.7,1.5) {\RL{\GovYears{\FooterRightNote}}};
+}
+
 % ---------- الغلاف ----------
 \newcommand{\GovChapterBody}[1]{%
 	\xdef\GovChLabel{\thechapter}%
 	\gdef\GovChTitle{#1}%
 	\global\GovTintfalse   % إخفاء خلفية الرأس والتذييل لهذه الصفحة فقط
-	\setcounter{GovIdx}{0}%
-	\let\GovSecItem\GovSecItemCount
-	\ifcsname GovSecs@\number\value{chapter}\endcsname\csname GovSecs@\number\value{chapter}\endcsname\fi
+	% عدّ جداول الفصل وعناوين أقسامها
+	\setcounter{GovIdx}{0}\setcounter{GovSecN}{0}%
+	\let\GovTabItem\GovTabItemCount
+	\let\GovTabSec\GovTabSecCount
+	\GovTabsList
 	\xdef\GovN{\number\value{GovIdx}}%
-	\setcounter{GovIdx}{0}%
-	\pgfmathtruncatemacro{\GovRows}{ifthenelse(\GovN>7,ceil(\GovN/2),\GovN)}%
-	\pgfmathsetmacro{\GovColW}{ifthenelse(\GovN>7,(25.7-0.8)/2,25.7)}%
-	\let\GovSecItem\GovSecItemDraw
+	\setcounter{GovIdx}{0}\setcounter{GovPgCur}{0}\setcounter{GovPgMax}{0}%
 	\newgeometry{margin=0pt,nohead,nofoot}%
 	\thispagestyle{empty}%
 	\noindent
@@ -571,27 +709,61 @@
 		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
 		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
 		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		\let\GCHfull\GCH   % حافة الورقة العليا
+		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % [جديد] المحتوى يبدأ تحت هامش التجليد
 		% ================= المحتوى (يمين) =================
 		% شارة رقم الفصل
 		\fill[GovDeep] (25.3,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
 		\fill[GovBlue] (27.5,{\GCH-4.6}) rectangle (27.7,{\GCH-2.2});
 		\node[text=white, font=\fontsize{46}{50}\selectfont\bfseries, inner sep=0pt] at (26.4,{\GCH-3.4}) {\GovHindi{\arabic{chapter}}};
-		\node[anchor=east, text=GovDeep, font=\fontsize{46}{54}\selectfont\bfseries, inner sep=0pt] at (24.9,{\GCH-3.4}) {\RL{\chaptername\ \GovChLabel}};
+		% [معدّل] اسم الفصل ملاصق لشارة الرقم بمسافة \GovChNumGap فقط (بلا فراغات زائدة حول النص)
+		\node[anchor=east, text=GovDeep, font=\fontsize{46}{54}\selectfont\bfseries, inner sep=0pt] at ({25.3-\GovChNumGap},{\GCH-3.4}) {\RL{\ignorespaces\chaptername\ \GovChLabel\unskip}};
 		% عنوان الفصل
 		\node[anchor=north east, text=GovBlue, font=\fontsize{30}{40}\selectfont\bfseries, inner sep=0pt, text width=25.7cm, align=right](GCT) at (27.7,{\GCH-5.15}){\RL{\GovChTitle}};
-		% أقسام الفصل
+		% جداول الفصل
 		\ifnum\GovN>0
-		\node[anchor=north east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at ([yshift=-0.7cm]GCT.south east){\RL{أقسام الفصل}};
+		\node[anchor=north east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at ([yshift=-0.7cm]GCT.south east){\RL{جداول الفصل}};
 		\draw[GovSilver, line width=0.7pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-25.7,0);
 		\draw[GovBlue, line width=2.2pt] ([yshift=-0.22cm]GovLbl.south east) -- ++(-2.4,0);
 		\coordinate (GovLT) at ([yshift=-0.55cm]GovLbl.south east);
-		\GovSecsList
+		% عدد الأسطر التي تتسع لها صفحة الغلاف (CapA) وكل صفحة تكملة (CapB)
+		\path (GovLT); \pgfgetlastxy{\GovLx}{\GovLy}%
+		\pgfmathtruncatemacro{\GovTmpCap}{max(0,floor((\GovLy/28.45274-2.15)/\GovRowH))}%
+		\xdef\GovCapA{\GovTmpCap}%
+		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-\GovContTop-2.15)/\GovRowH))}%
+		\xdef\GovCapB{\GovTmpCap}%
+		\let\GovTabItem\GovTabItemDraw
+		\let\GovTabSec\GovTabSecDraw
+		\GovTabsList
 		\fi
-		% تذييل
-		\draw[GovSilver, line width=0.7pt] (0,1.75) -- (\GCW,1.75);
-		\draw[GovDeep, line width=2.2pt] (25.0,1.75) -- (27.7,1.75);
-		\node[anchor=north east, text=GovGray, font=\normalsize\bfseries, inner sep=0pt] at (27.7,1.5) {\RL{\GovYears{\FooterRightNote}}};
+		\GovCoverFoot
 	\end{tikzpicture}%
+	% صفحات التكملة إن لم تتسع صفحة الغلاف لكل الجداول
+	\ifnum\GovN>0
+	\let\GovTabItem\GovTabItemDraw
+	\let\GovTabSec\GovTabSecDraw
+	\loop\ifnum\value{GovPgCur}<\value{GovPgMax}%
+	\stepcounter{GovPgCur}%
+	\setcounter{GovIdx}{0}%
+	\clearpage
+	\thispagestyle{empty}%
+	\noindent
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
+		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
+		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		\let\GCHfull\GCH   % حافة الورقة العليا
+		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % [جديد] المحتوى يبدأ تحت هامش التجليد
+		\fill[GovDeep] (27.5,{\GCH-1.95}) rectangle (27.7,{\GCH-1.05});
+		\node[anchor=east, text=GovDeep, font=\Large\bfseries, inner sep=0pt](GovLbl) at (27.3,{\GCH-1.5}){\RL{\chaptername\ \GovChLabel\ \textbullet\ جداول الفصل (تابع)}};
+		\draw[GovSilver, line width=0.7pt] (27.7,{\GCH-2.15}) -- ++(-25.7,0);
+		\draw[GovBlue, line width=2.2pt] (27.7,{\GCH-2.15}) -- ++(-2.4,0);
+		\coordinate (GovLT) at (27.7,{\GCH-\GovContTop});
+		\GovTabsList
+		\GovCoverFoot
+	\end{tikzpicture}%
+	\repeat
+	\fi
 	\restoregeometry
 	\global\GovTinttrue%
 }
@@ -601,7 +773,10 @@
 \newcommand{\GovChapterPage}[1]{%
 	\clearpage
 	\refstepcounter{chapter}%
+	\gdef\CurrentSection{}\gdef\CurrentSubsection{}%   % [جديد] تصفير القسم السابق حتى لا يبقى «الوقف الشيعي» في الفصول التالية
+	\markright{\chaptername\ \thechapter\ - #1}%        % [جديد] علامة الرأس = الفصل وعنوانه فقط (لا تتغير بالأقسام)
 	\addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}%
+	\GovTocWriteCh{#1}%   % [جديد] تسجيل الفصل لقائمة المحتويات المصممة
 	\GovChapterBody{#1}%
 }
 
@@ -628,11 +803,191 @@
 	\global\GovTinttrue
 	\endgroup
 }
+%==================================================
+% [جديد] قائمة المحتويات المصممة (بأسلوب واجهة الفصل مع هوية مختلفة)
+% - ترويسة كحلية بعرض الصفحة + أشرطة كحلية للفصول + شارات زرقاء للأقسام + أقسام فرعية مُزاحة
+% - كل سطر رابط قابل للنقر، وما لا يتسع يكمل في صفحات «(تابع)»
+% - تُقرأ من ملف aux (تحتاج ترجمتين متتاليتين). العرض يتبع \GovTocSideMargin
+%==================================================
+\newcommand{\GovTocList}{}
+\newcommand{\GovTocAddCh}[5]{\gappto\GovTocList{\GovTocCh{#1}{#2}{#3}{#4}{#5}}}
+\newcommand{\GovTocAddSec}[4]{\gappto\GovTocList{\GovTocSec{#1}{#2}{#3}{#4}}}
+\newcommand{\GovTocAddSub}[4]{\gappto\GovTocList{\GovTocSub{#1}{#2}{#3}{#4}}}
+\newcommand{\GovTocCh}[5]{}
+\newcommand{\GovTocSec}[4]{}
+\newcommand{\GovTocSub}[4]{}
+\newcommand{\GovTocRowH}{0.9}   % ارتفاع السطر (سم)
+% [جديد] لون خلفية شريط الفصل في قائمة المحتويات (ألوان هادئة من لوحة المستند)
+\colorlet{GovTocChBg}{GovTrack}   % [معدّل] لون صف الإجمالي الفرعي في الجداول (D5DFE9)
+% [جديد] ألوان تدرج خلفية رأس قائمة المحتويات (يسار ← وسط ← يمين)
+\colorlet{GovTocGradL}{GovBlue}   % 1F78B4
+\definecolor{GovTocGradM}{HTML}{1A659A}   % أزرق متوسط (أعمدة «إجمالي»)
+\colorlet{GovTocGradR}{GovDeep}   % 0F3A5F
+% [معدّل] عرض مربع «الفصل الأول/الثاني...» في قائمة المحتويات يُحسب تلقائياً من أطول اسم فصل
+% فتكون المربعات كلها بعرض واحد مناسب للنص. \GovTocChLabelPad = المسافة الداخلية من كل جهة
+\newcommand{\GovTocChLabelPad}{0.35cm}
+\newlength{\GovTocChLabelWd}
+\newcommand{\GovGobbleFour}[4]{}
+\newcommand{\GovTocChMeasure}[5]{%
+	\settowidth{\dimen0}{\GovTocChNumFont\RL{#2}}%
+	\ifdim\dimen0>\GovTocChLabelWd\global\GovTocChLabelWd=\dimen0\fi
+}
+% [جديد] حجم خط الترقيم في قائمة المحتويات
+\newcommand{\GovTocChNumFont}{\Large\bfseries}    % «الفصل الأول» ورقم صفحته في شريط الفصل
+\newcommand{\GovTocSecNumFont}{\Large\bfseries}   % رقم القسم داخل الشارة الزرقاء
+\newcommand{\GovTocSubNumFont}{\Large\bfseries}   % رقم القسم الفرعي
+\newcommand{\GovTocPageFont}{\GovTocChNumFont}    % [جديد] أرقام الصفحات في كل الأسطر (بحجم خط الفصول)
+% [جديد] حجم خط التسميات (العناوين) في قائمة المحتويات
+\newcommand{\GovTocChTitleFont}{\Large\bfseries}    % عنوان الفصل
+\newcommand{\GovTocSecTitleFont}{\Large\bfseries}   % عنوان القسم
+\newcommand{\GovTocSubTitleFont}{\Large\bfseries}   % عنوان القسم الفرعي (كان \normalsize)
+\newif\ifGovTocSubs              % إظهار الأقسام الفرعية: \GovTocSubsfalse لإخفائها
+\GovTocSubstrue
+\makeatletter
+\newcommand{\GovTocWriteCh}[1]{\protected@write\@auxout{}{\string\GovTocAddCh{\number\value{chapter}}{\chaptername\ \thechapter}{#1}{\thepage}{\ifdefined\@currentHref\@currentHref\fi}}}
+\newcommand{\GovTocWriteSec}[1]{\protected@write\@auxout{}{\string\GovTocAddSec{\thesection}{#1}{\thepage}{\GovSecHref}}}
+\newcommand{\GovTocWriteSub}[1]{\protected@write\@auxout{}{\string\GovTocAddSub{\thesubsection}{#1}{\thepage}{\ifdefined\@currentHref\@currentHref\fi}}}
+\makeatother
+% ألوان مأخوذة من جداول المستند
+\definecolor{GovMid}{HTML}{1A659A}    % أزرق متوسط: أعمدة «إجمالي» في الجداول
+\definecolor{GovCell}{HTML}{C3CED7}   % رمادي مزرق: خلايا الإجمالي الفرعي
+% لون خلفية السطر (تظليل متناوب خفيف مثل صفوف الجداول)
+\newcommand{\GovTocZebra}{%
+	\pgfmathtruncatemacro{\GovOdd}{mod(\GovRow,2)}%
+	\ifnum\GovOdd=1 \colorlet{GovRowBg}{GovTint}\else\colorlet{GovRowBg}{white}\fi
+}
+% سطر الفصل: مثل صف «الإجمالي» في الجدول: خلية كحلية للاسم + شريط رمادي مزرق + خلية رقم الصفحة
+\newcommand{\GovTocChDraw}[5]{%
+	\GovTakeSlot{1}%
+	\ifGovDrawIt
+	\pgfmathsetlength{\GovTWl}{(\GovTocW-9)*1cm}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovYoff)}]
+			\fill[GovTocChBg] (-\GovTocW,-\GovHalf) rectangle (0,\GovHalf);
+			\fill[GovCell] (-\GovTocW,-\GovHalf) rectangle ({-\GovTocW+1.4},\GovHalf);
+			\fill[GovBlue] (-0.12,-\GovHalf) rectangle (0,\GovHalf);
+			\node[anchor=east, fill=GovDeep, text=white, font=\GovTocChNumFont, inner xsep=0pt, inner ysep=0pt, minimum height={2*\GovHalf cm}, minimum width=\GovTocChLabelWd, align=center](GovTC) at (-0.12,0) {\RL{#2}};
+			\fill[GovMid] ([xshift=-0.1cm]GovTC.north west) rectangle (GovTC.south west);
+			\node[anchor=east, text=GovDeep, font=\GovTocChTitleFont, inner sep=0pt] at ([xshift=-0.45cm]GovTC.west) {\adjustbox{max width=\GovTWl}{\RL{#3}}};
+			\node[text=GovDeep, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovNum{#4}};
+			\GovRowLink{#5}{\GovTocW cm}{\GovHalf cm}
+	\end{scope}\end{scope}%
+	\fi
+}
+% سطر القسم: شارة بلون أعمدة الإجمالي + العنوان + خط منقّط + خلية فاتحة لرقم الصفحة
+\newcommand{\GovTocSecDraw}[4]{%
+	\GovTakeSlot{0}%
+	\ifGovDrawIt
+	\colorlet{GovRowBg}{white}%   % [معدّل] بلا لون خلفية لسطر القسم
+	\pgfmathsetlength{\GovTWl}{(\GovTocW-5)*1cm}%
+	\pgfmathsetmacro{\GovHb}{0.92*\GovHalf}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovYoff)}]
+			\draw[GovSilver, dotted, line width=1.1pt] ({-\GovTocW+1.6},-0.08) -- (-2.6,-0.08);
+			\fill[GovMid] (-2.25,-\GovHb) rectangle (-0.45,\GovHb);
+			\fill[GovBlue] (-0.55,-\GovHb) rectangle (-0.45,\GovHb);
+			\node[text=white, font=\GovTocSecNumFont, inner sep=0pt] at (-1.38,0) {\GovNum{#1}};
+			\node[anchor=east, fill=GovRowBg, inner xsep=4pt, inner ysep=1pt, text=GovSlate, font=\GovTocSecTitleFont] at (-2.4,0) {\adjustbox{max width=\GovTWl}{\RL{#2}}};
+			\fill[GovLight] (-\GovTocW,-\GovHb) rectangle ({-\GovTocW+1.4},\GovHb);
+			\node[text=GovDeep, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovNum{#3}};
+			\GovRowLink{#4}{\GovTocW cm}{\GovHalf cm}
+	\end{scope}\end{scope}%
+	\fi
+}
+% سطر القسم الفرعي: مُزاح، رقم بلون عناوين «إجمالي» (أزرق) + عنوان رمادي
+\newcommand{\GovTocSubDraw}[4]{%
+	\ifGovTocSubs
+	\GovTakeSlot{0}%
+	\ifGovDrawIt
+	\colorlet{GovRowBg}{white}%   % [معدّل] بلا تظليل خلفي لسطر القسم الفرعي (كان \GovTocZebra)
+	\pgfmathsetlength{\GovTWl}{(\GovTocW-6.5)*1cm}%
+	\begin{scope}[shift={(GovLT)}]\begin{scope}[shift={(0,-\GovYoff)}]
+			% [معدّل] حُذف الشريط الخلفي الممتد حتى رقم الصفحة
+			\draw[GovSilver, dotted, line width=1.1pt] ({-\GovTocW+1.6},-0.08) -- (-3.2,-0.08);
+			\draw[GovBlue!50, line width=1pt] (-1.38,{\GovHalf}) -- (-1.38,0) -- (-2.2,0);
+			\node[anchor=east, fill=GovRowBg, inner xsep=3pt, inner ysep=1pt, text=GovBlue, font=\GovTocSubNumFont](GovSN) at (-2.3,0) {\GovNum{#1}};
+			\node[anchor=east, fill=GovRowBg, inner xsep=4pt, inner ysep=1pt, text=black, font=\GovTocSubTitleFont] at ([xshift=-0.1cm]GovSN.west) {\adjustbox{max width=\GovTWl}{\RL{#2}}};
+			\node[text=black, font=\GovTocPageFont, inner sep=0pt] at ({-\GovTocW+0.7},0) {\GovNum{#3}};   % [معدّل] كان GovGray
+			\GovRowLink{#4}{\GovTocW cm}{\GovHalf cm}
+	\end{scope}\end{scope}%
+	\fi
+	\fi
+}
+% صفحة واحدة من القائمة (الصفحة الأولى بترويسة كبيرة، والبقية بترويسة «تابع»)
+\newcommand{\GovTocOnePage}{%
+	\setcounter{GovIdx}{0}%
+	\thispagestyle{empty}%
+	\noindent
+	\begin{tikzpicture}[x=1cm, y=1cm]
+		\pgfmathsetmacro{\GCW}{\paperwidth/28.45274}
+		\pgfmathsetmacro{\GCH}{(\paperheight-2pt)/28.45274}
+		\pgfmathsetmacro{\GovTocM}{\GovTocSideMargin/28.45274}
+		\pgfmathsetmacro{\GovTocR}{\GCW-\GovTocM}
+		\pgfmathsetmacro{\GovTocW}{\GCW-2*\GovTocM}
+		\useasboundingbox (0,0) rectangle (\GCW,\GCH);
+		\let\GCHfull\GCH   % حافة الورقة العليا
+		\pgfmathsetmacro{\GCH}{\GCH-\GovBindTop/28.45274}   % [جديد] المحتوى يبدأ تحت هامش التجليد
+		\ifnum\value{GovPgCur}=0
+		% ترويسة كبيرة
+		% [معدّل] خلفية متدرجة من ألوان الجدول: كحلي (جهة العنوان) ← أزرق متوسط ← أزرق
+		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-2.0}) rectangle (\GCW,\GCHfull);   % [معدّل] متصلة حتى حافة الورقة
+		\fill[GovBlue] (0,{\GCH-2.0}) rectangle (\GCW,{\GCH-2.25});
+		\fill[GovMid] ({\GovTocR-3.2},{\GCH-2.0}) rectangle (\GovTocR,{\GCH-2.25});
+		\node[anchor=east, text=white, font=\fontsize{36}{42}\selectfont\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-1.0}) {\RL{\contentsname}};
+		\coordinate (GovLT) at (\GovTocR,{\GCH-2.85});
+		% عدد الأسطر في الصفحة الأولى وفي صفحات التكملة
+		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-2.85-1.3)/\GovRowH))}\xdef\GovCapA{\GovTmpCap}%
+		\pgfmathtruncatemacro{\GovTmpCap}{max(1,floor((\GCH-2.5-1.3)/\GovRowH))}\xdef\GovCapB{\GovTmpCap}%
+		\else
+		% ترويسة صفحات التكملة
+		\shade[left color=GovTocGradL, middle color=GovTocGradM, right color=GovTocGradR] (0,{\GCH-1.6}) rectangle (\GCW,\GCHfull);
+		\fill[GovBlue] (0,{\GCH-1.6}) rectangle (\GCW,{\GCH-1.8});
+		\node[anchor=east, text=white, font=\LARGE\bfseries, inner sep=0pt] at (\GovTocR,{\GCH-0.8}) {\RL{\contentsname\ (تابع)}};
+		\coordinate (GovLT) at (\GovTocR,{\GCH-2.5});
+		\fi
+		\GovTocList
+		% تذييل: شريط كحلي رفيع بعرض الصفحة
+		\fill[GovBlue] (0,0.45) rectangle (\GCW,0.62);
+		\fill[GovDeep] (0,0) rectangle (\GCW,0.45);
+	\end{tikzpicture}%
+}
+\newcommand{\GovTocPage}{%
+	\clearpage
+	\begingroup
+	\global\GovTintfalse
+	\let\GovRowH\GovTocRowH
+	\let\GovTocCh\GovTocChDraw
+	\let\GovTocSec\GovTocSecDraw
+	\let\GovTocSub\GovTocSubDraw
+	% قياس أطول اسم فصل لتوحيد عرض المربعات
+	\global\GovTocChLabelWd=0pt
+	\begingroup\let\GovTocCh\GovTocChMeasure\let\GovTocSec\GovGobbleFour\let\GovTocSub\GovGobbleFour\GovTocList\endgroup
+	\global\advance\GovTocChLabelWd by 2\dimexpr\GovTocChLabelPad\relax
+	\setcounter{GovPgCur}{0}\setcounter{GovPgMax}{0}%
+	\newgeometry{margin=0pt,nohead,nofoot}%
+	\GovTocOnePage
+	\loop\ifnum\value{GovPgCur}<\value{GovPgMax}%
+	\stepcounter{GovPgCur}%
+	\clearpage
+	\GovTocOnePage
+	\repeat
+	\clearpage
+	\restoregeometry
+	\global\GovTinttrue
+	\endgroup
+}
+
+% [جديد] هوامش صفحات قائمة المحتويات فقط (غيّر القيم كما تشاء)
+\newlength{\GovTocSideMargin}   % الهامش الأيمن والأيسر (يحدد عرض قائمة المحتويات المصممة)
+\setlength{\GovTocSideMargin}{2cm}   % [معدّل] مثل واجهة الفصل (القائمة فيها تبدأ وتنتهي على بُعد 2سم من الحافتين)
+\newlength{\GovTocTopMargin}    % الهامش العلوي (لم يعد مستخدماً مع التصميم الجديد)
+\setlength{\GovTocTopMargin}{1.5cm}
+\newlength{\GovTocBottomMargin} % الهامش السفلي
+\setlength{\GovTocBottomMargin}{1.5cm}
 \AtBeginDocument{%
 	\let\GovTocOrig\tableofcontents
 	\let\GovLotOrig\listoftables
 	\let\GovLofOrig\listoffigures
-	\renewcommand{\tableofcontents}{\GovBare{\GovTocOrig}}%
+	% [معدّل] قائمة المحتويات بالتصميم الجديد (للعودة إلى القائمة القديمة: \GovBare{\GovTocOrig})
+	\renewcommand{\tableofcontents}{\GovTocPage}%
 	\renewcommand{\listoftables}{\GovBare{\GovLotOrig}}%
 	\renewcommand{\listoffigures}{\GovBare{\GovLofOrig}}%
 }

@@ -12,8 +12,8 @@ c32 <- nrow(df[which(df$gender  == "mixed" & df$sch_env == "rur"), ])
 c33 <- c31 + c32
 
 c41 <- c11 + c21 + c31 
-c42 <- c21 + c22 + c32
-c43 <- c41 + c42
+c42 <- c12 + c22 + c32
+c43 <- c13 + c23 + c33
 
 c51 <- sum(as.numeric(df$new_g1_total_boys_calc[df$sch_env == "urb"]), na.rm = TRUE)
 c52 <- sum(as.numeric(df$new_g1_total_boys_calc[df$sch_env == "rur"]), na.rm = TRUE)

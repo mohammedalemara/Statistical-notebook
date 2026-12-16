@@ -1,0 +1,27 @@
+```{r table2, include=FALSE}
+
+
+```
+\begin{table}[H]
+\centering
+\Large
+%\renewcommand{\arraystretch}{1.6}
+\caption{عدد الشعب حسب الصف والجنس}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+الصف    & بنين & بنات & مختلط & المجموع \\ \hline
+الاول   & 17   & 13   & 1     & 31      \\ \hline
+الثاني  & 14   & 12   & 1     & 27      \\ \hline
+الثالث  & 15   & 12   & 1     & 28      \\ \hline
+الرابع  & 15   & 11   & 1     & 27      \\ \hline
+الخامس  & 18   & 12   & 1     & 31      \\ \hline
+السادس  & 16   & 11   & 1     & 28      \\ \hline
+المجموع & 95   & 71   & 6     & 172     \\ \hline
+السابع  & 27   & 15   & 1     & 43      \\ \hline
+الثامن  & 23   & 12   & 1     & 36      \\ \hline
+التاسع  & 17   & 8    & 1     & 26      \\ \hline
+المجموع & 67   & 35   & 3     & 105     \\ \hline
+\end{tabular}
+\end{table}
+
+
